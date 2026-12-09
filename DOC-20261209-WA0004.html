@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="NOVA AI — مساعد ذكاء اصطناعي شخصي">
+<title>NOVA AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239c8cff'/%3E%3Cstop offset='1' stop-color='%235caaff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23101326'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b1020;--glow:#17213a;--side:#0c1324;--panel:#111b2e;--panel2:#17243a;--hover:#1a263b;
+  --line:#22304a;--line2:#34425d;--text:#edf3ff;--soft:#d5deee;--muted:#8f9db5;--faint:#64738c;
+  --accent:#9b8cff;--user1:#514b91;--user2:#355f91;--code:#0a1222;
+  --danger-bg:#44272f;--danger:#ffb8c2;--danger-line:#74414c;--ok:#65d6a7;--warn-bg:#3d321c;--warn:#ffd48a;--warn-line:#6b5730;--shadow:0 20px 70px #0007;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",Tahoma,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+}
+[data-theme="light"]{
+  --bg:#f4f6fb;--glow:#e3e8ff;--side:#edf0f7;--panel:#fff;--panel2:#f1f4fa;--hover:#e3e8f4;
+  --line:#dce2ed;--line2:#c8d0df;--text:#151c2e;--soft:#1f2940;--muted:#5d6b85;--faint:#8590a6;
+  --user1:#6a5fd6;--user2:#3f7cc9;--code:#f3f5fa;--danger-bg:#ffe9ec;--danger:#b4283e;--danger-line:#f2b8c2;--ok:#22a06b;--warn-bg:#fff4dc;--warn:#7a5200;--warn-line:#f0d28f;--shadow:0 20px 60px #1b254b26;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-tap-highlight-color:transparent}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.app{height:100dvh;display:flex;overflow:hidden;background:radial-gradient(ellipse at 60% 0%,var(--glow) 0,transparent 45%),var(--bg)}
+
+/* Sidebar */
+.sidebar{width:280px;flex:0 0 280px;background:var(--side);border-inline-end:1px solid var(--line);padding:16px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 18px}
+.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(140deg,#9c8cff,#5caaff);color:#101326;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.brand-name{font-weight:800;font-size:18px;letter-spacing:1.2px;flex:1;direction:ltr;text-align:start}
+.brand-name span{color:var(--accent);margin-inline-start:3px}
+.new-chat{height:46px;border:1px solid var(--line2);background:var(--panel2);border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 13px;font-weight:600}
+.new-chat b{font-size:20px;color:var(--accent);font-weight:500}
+.search{margin-top:10px;width:100%;height:40px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 12px;font-size:14px;outline:none}
+.search:focus{border-color:var(--accent)}
+.side-label{font-size:11px;letter-spacing:1px;color:var(--faint);font-weight:700;margin:18px 10px 8px}
+.history{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1;min-height:0}
+.history-empty{color:var(--faint);font-size:13px;padding:8px 11px}
+.h-row{display:flex;align-items:center;border-radius:9px}
+.h-row:hover,.h-row.active{background:var(--hover)}
+.h-item{flex:1;min-width:0;border:0;background:none;color:var(--muted);text-align:start;padding:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.h-row.active .h-item{color:var(--text)}
+.h-del{border:0;background:none;color:var(--faint);width:38px;height:38px;border-radius:8px;font-size:16px;opacity:0;flex:0 0 auto}
+.h-row:hover .h-del,.h-row.active .h-del{opacity:1}
+.h-del:hover{color:var(--danger);background:var(--danger-bg)}
+@media (pointer:coarse){.h-del{opacity:.85}}
+.account{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:11px;display:flex;gap:10px;align-items:center;margin-top:12px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#40577d,#8375c9);color:#fff;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.account-text{flex:1;min-width:0}
+.account-text strong,.account-text small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-text strong{font-size:13px}
+.account-text small{font-size:11px;color:var(--muted);margin-top:2px}
+.small-btn{border:1px solid var(--line2);background:var(--panel2);border-radius:9px;padding:8px 11px;font-size:12px;white-space:nowrap}
+.side-links{display:flex;gap:6px;margin-top:8px}
+.side-links button{flex:1}
+.scrim{position:fixed;inset:0;background:#0009;z-index:25}
+
+/* Main */
+.main{min-width:0;flex:1;display:flex;flex-direction:column}
+.topbar{height:58px;flex:0 0 58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 16px;backdrop-filter:blur(18px)}
+.top-side{display:flex;align-items:center;gap:6px;min-width:0}
+.icon-btn{border:0;background:none;color:var(--muted);font-size:19px;width:40px;height:40px;border-radius:10px;display:inline-grid;place-items:center;flex:0 0 auto}
+.icon-btn:hover{background:var(--hover);color:var(--text)}
+.icon-btn.del:hover{color:var(--danger);background:var(--danger-bg)}
+.menu-btn,.close-side{display:none}
+.model{appearance:none;-webkit-appearance:none;border:1px solid var(--line2);background-color:var(--panel);border-radius:10px;padding:8px 28px 8px 11px;font-weight:700;font-size:14px;max-width:200px;min-width:0;direction:ltr;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+.model option{background:var(--panel);color:var(--text)}
+.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:30px;padding:6px 11px;background:none;white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:0 0 auto}
+.status.on i{background:var(--ok);box-shadow:0 0 9px var(--ok)}
+.status.off i{background:#f0b45a}
+
+.workspace{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.banner{width:min(790px,calc(100% - 24px));margin:12px auto 0;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);padding:11px 14px;border-radius:12px;font-size:13px;line-height:1.7;display:flex;gap:10px;align-items:flex-start}
+.banner.error{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-line)}
+.banner p{margin:0;flex:1}
+.banner button{border:0;background:none;color:inherit;font-size:18px;padding:0 4px}
+
+/* Welcome */
+.welcome{width:min(760px,calc(100% - 32px));margin:auto;padding:26px 0;text-align:center}
+.orb-wrap{width:104px;height:104px;margin:0 auto 14px;position:relative;display:grid;place-items:center}
+.orb{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#e4dcff 0,#9e8dff 16%,#5c6ed8 42%,#283b77 70%,#111a35 100%);box-shadow:0 0 35px #8174ff55,inset -9px -10px 20px #0a163c;display:grid;place-items:center;animation:float 5s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #8d8bff55;border-radius:50%;width:100px;height:42px;transform:rotate(-28deg)}
+.orb:after{transform:rotate(52deg);width:94px;height:36px;border-color:#6eafff66}
+.orb-core{width:22px;height:22px;border-radius:50%;background:#f5f0ff;filter:blur(1px);box-shadow:0 0 22px 9px #d4c5ff}
+@keyframes float{50%{transform:translateY(-5px)}}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.welcome h1{font-weight:750;font-size:clamp(27px,4vw,40px);line-height:1.25;margin:10px 0 8px}
+.welcome h1 em{font-style:normal;background:linear-gradient(90deg,#a998ff,#79baff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome>p{color:var(--muted);font-size:15px;margin:0 auto 22px;max-width:520px;line-height:1.6}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sug{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);background:var(--panel);border-radius:13px;text-align:start;transition:transform .2s,border-color .2s}
+.sug:hover{transform:translateY(-2px);border-color:var(--accent)}
+.sug-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.c1{background:#292449;color:#b6a5ff}.c2{background:#1d3451;color:#8ec1ff}.c3{background:#1c3b3b;color:#79dec1}.c4{background:#44351f;color:#ffcb83}
+.sug b,.sug small{display:block}
+.sug b{font-size:14px}
+.sug small{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* Messages */
+.conversation{width:min(800px,calc(100% - 24px));margin:0 auto;flex:1;padding:20px 0 26px}
+.messages{display:flex;flex-direction:column;gap:18px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg.user{justify-content:flex-end}
+.msg .mark{width:28px;height:28px;border-radius:9px;font-size:12px;margin-top:2px}
+.body{display:flex;flex-direction:column;align-items:flex-start;min-width:0;max-width:100%}
+.msg.user .body{align-items:flex-end;max-width:85%}
+.msg.assistant .body{flex:1}
+.bubble{font-size:15.5px;line-height:1.75;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.user .bubble{background:linear-gradient(135deg,var(--user1),var(--user2));color:#fff;padding:10px 15px;border-radius:18px;border-start-end-radius:5px;white-space:pre-wrap}
+.assistant .bubble{color:var(--soft);padding:2px 0;width:100%}
+.atts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;justify-content:flex-end}
+.att-img{width:120px;height:120px;object-fit:cover;border-radius:12px;border:1px solid var(--line2);display:block;background:var(--panel2)}
+.file-chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:7px 10px;font-size:12px;color:var(--muted);max-width:220px}
+.file-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gen-img{max-width:min(100%,420px);border-radius:14px;border:1px solid var(--line2);display:block;background:var(--panel2)}
+.actions{display:flex;gap:2px;margin-top:4px;flex-wrap:wrap;align-items:center}
+.act{border:0;background:none;color:var(--muted);font-size:12px;padding:7px 8px;border-radius:7px;text-decoration:none}
+.act:hover{background:var(--hover);color:var(--text)}
+.act.on{color:var(--accent)}
+.model-tag{font-size:11px;color:var(--faint);padding:0 6px;direction:ltr}
+.err{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-line);padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.6}
+.thinking{display:inline-flex;gap:5px;padding:12px 0;align-items:center}
+.thinking span{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.thinking span:nth-child(2){animation-delay:.2s}.thinking span:nth-child(3){animation-delay:.4s}
+.thinking em{font-style:normal;font-size:13px;color:var(--muted);margin-inline-start:6px}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.cursor>*:last-child:after,.cursor:empty:after{content:"▍";color:var(--accent);animation:blink 1s infinite;margin-inline-start:2px}
+
+/* Agent steps */
+.steps{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13px;color:var(--muted);width:100%}
+.steps summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary:before{content:"▸";transition:transform .2s}
+.steps[open] summary:before{transform:rotate(90deg)}
+[dir="rtl"] .steps summary:before{content:"◂"}
+[dir="rtl"] .steps[open] summary:before{transform:rotate(-90deg)}
+.step{display:flex;gap:7px;padding:4px 0;align-items:flex-start;line-height:1.5;overflow-wrap:anywhere}
+.step a{color:#8ec1ff;text-decoration:none}
+.step.fail{color:var(--danger)}
+.step.live:after{content:"…";animation:blink 1s infinite}
+
+/* Markdown */
+.md>*:first-child{margin-top:0}.md>*:last-child{margin-bottom:0}
+.md p{margin:0 0 .8em}
+.md h1,.md h2,.md h3,.md h4{line-height:1.4;margin:1.1em 0 .5em;color:var(--text)}
+.md h1{font-size:1.35em}.md h2{font-size:1.2em}.md h3{font-size:1.08em}
+.md ul,.md ol{margin:0 0 .8em;padding-inline-start:1.5em}
+.md li{margin:.25em 0}
+.md a{color:#8ec1ff}
+.md strong{color:var(--text)}
+.md blockquote{margin:0 0 .8em;padding:.2em 1em;border-inline-start:3px solid var(--accent);color:var(--muted)}
+.md hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}
+.md table{border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 .9em;font-size:14px;max-width:100%}
+.md th,.md td{border:1px solid var(--line2);padding:7px 10px;text-align:start}
+.md th{background:var(--panel2)}
+.md code{font-family:var(--mono);font-size:.88em;background:var(--panel2);border:1px solid var(--line);padding:.1em .35em;border-radius:5px;direction:ltr;unicode-bidi:isolate}
+.code-wrap{margin:0 0 .9em;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--code);direction:ltr}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:5px 8px 5px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);font-family:var(--mono)}
+.code-head button{border:0;background:none;color:var(--muted);font-size:12px;padding:6px 9px;border-radius:6px;font-family:var(--font)}
+.code-head button:hover{background:var(--hover);color:var(--text)}
+.md pre{margin:0;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.6}
+.md pre code{background:none;border:0;padding:0;font-size:inherit}
+
+/* Composer */
+.composer-area{width:min(820px,calc(100% - 16px));margin:0 auto;padding:6px 0 calc(10px + env(safe-area-inset-bottom))}
+.composer{border:1px solid var(--line2);background:var(--panel);border-radius:20px;padding:9px 9px 7px;box-shadow:0 12px 40px #0002}
+.composer:focus-within{border-color:var(--accent)}
+.composer.imgmode{border-color:#ffcb83}
+.pending{display:flex;gap:8px;flex-wrap:wrap;padding:2px 4px 8px}
+.p-item{position:relative}
+.p-item .att-img{width:64px;height:64px}
+.p-item .file-chip{height:64px;max-width:170px}
+.p-x{position:absolute;top:-7px;inset-inline-end:-7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--text);font-size:13px;display:grid;place-items:center;padding:0}
+.mode-pill{display:inline-flex;align-items:center;gap:6px;margin:0 4px 6px;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);border-radius:20px;padding:4px 10px;font-size:12px}
+.mode-pill button{border:0;background:none;color:inherit;padding:0 2px;font-size:14px}
+.composer textarea{display:block;width:100%;resize:none;max-height:180px;min-height:30px;border:0;outline:0;background:none;padding:4px 6px 8px;font-size:16px;line-height:1.5}
+.composer textarea::placeholder{color:var(--faint)}
+.composer-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tools{display:flex;gap:2px;min-width:0}
+.tool{border:0;background:none;color:var(--muted);font-size:13px;padding:8px 9px;border-radius:10px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tool:hover{background:var(--hover);color:var(--text)}
+.tool.on{color:#ffcb83;background:var(--warn-bg)}
+.tool.toggle.on{color:#79dec1;background:#1c3b3b}
+[data-theme="light"] .tool.toggle.on{color:#0f6b52;background:#dff5ec}
+.tool.rec{color:#ff7b8a;background:var(--danger-bg);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.send{width:42px;height:42px;border:0;border-radius:13px;background:linear-gradient(135deg,#a89aff,#72baff);color:#10162a;font-size:20px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
+.send:disabled{opacity:.35}
+.send.stop{background:var(--text);color:var(--bg);font-size:14px}
+.disclaimer{text-align:center;color:var(--faint);font-size:11px;padding:8px 5px 0;line-height:1.5}
+
+/* Modal & viewer */
+.modal-bg{position:fixed;inset:0;background:#030712b8;backdrop-filter:blur(8px);z-index:40;display:grid;place-items:center;padding:16px}
+.modal{width:min(500px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--panel);border:1px solid var(--line2);border-radius:19px;padding:20px;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.modal-head h2{margin:4px 0 0;font-size:22px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.row b,.row small{display:block}
+.row b{font-size:14px}
+.row small{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.row select{background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:9px;max-width:160px}
+.danger{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger-line);border-radius:9px;padding:9px 11px;font-size:12px;white-space:nowrap}
+.note{background:var(--panel2);color:var(--muted);padding:12px;border-radius:10px;font-size:12px;line-height:1.7;margin-top:15px}
+.modal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--faint);font-size:11px}
+.primary{border:0;border-radius:10px;background:var(--accent);color:#101326;font-weight:700;padding:10px 20px}
+.viewer{position:fixed;inset:0;background:#000d;z-index:50;display:grid;place-items:center;padding:16px}
+.viewer img{max-width:100%;max-height:85dvh;border-radius:12px}
+.viewer .icon-btn{position:absolute;top:12px;inset-inline-end:12px;color:#fff;font-size:24px}
+
+.toast{position:fixed;left:50%;bottom:calc(130px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .sidebar{position:fixed;inset-block:0;inset-inline-start:0;width:292px;transform:translateX(-105%);box-shadow:var(--shadow)}
+  [dir="rtl"] .sidebar{transform:translateX(105%)}
+  .ready .sidebar{transition:transform .25s}
+  .sidebar.open,[dir="rtl"] .sidebar.open{transform:none}
+  .menu-btn,.close-side{display:inline-grid}
+  .topbar{padding:0 6px}
+  .status span{display:none}
+  .status{padding:9px}
+  .model{max-width:150px;font-size:13px}
+  .suggestions{grid-template-columns:1fr}
+  .tool span{display:none}
+  .tool{font-size:18px;padding:7px 6px}
+  .tools{gap:0}
+}
+@media (prefers-reduced-motion:reduce){.orb,.tool.rec{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark">N</div>
+      <div class="brand-name">NOVA<span>AI</span></div>
+      <button class="icon-btn close-side" id="closeSide" aria-label="Close">×</button>
+    </div>
+    <button class="new-chat" id="newChat"><b>＋</b><span data-i18n="newChat"></span></button>
+    <input class="search" id="search" type="search" dir="auto">
+    <div class="side-label" data-i18n="recent"></div>
+    <div class="history" id="history"></div>
+    <div class="account">
+      <div class="avatar" id="avatar">؟</div>
+      <div class="account-text"><strong id="accName"></strong><small id="accSub"></small></div>
+      <button class="small-btn" id="accBtn"></button>
+    </div>
+    <div class="side-links"><button class="small-btn" id="openSettings" data-i18n="settings"></button></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-side">
+        <button class="icon-btn menu-btn" id="openSide" aria-label="Menu">☰</button>
+        <select class="model" id="model" aria-label="Model"></select>
+      </div>
+      <div class="top-side">
+        <button class="status" id="status"><i></i><span id="statusText"></span></button>
+        <button class="icon-btn del" id="delCurrent" aria-label="Delete chat" hidden>🗑</button>
+        <button class="icon-btn" id="settingsTop" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section class="workspace" id="workspace">
+      <div class="banner" id="banner" hidden><p id="bannerText"></p><button id="bannerX" aria-label="Close">×</button></div>
+      <div class="welcome" id="welcome">
+        <div class="orb-wrap"><div class="orb"><div class="orb-core"></div></div></div>
+        <div class="eyebrow" data-i18n="eyebrow"></div>
+        <h1><span data-i18n="greeting"></span> <em data-i18n="today"></em></h1>
+        <p data-i18n="welcomeText"></p>
+        <div class="suggestions">
+          <button class="sug" data-s="s1"><span class="sug-icon c1">▦</span><span><b data-i18n="s1t"></b><small data-i18n="s1d"></small></span></button>
+          <button class="sug" data-s="s2"><span class="sug-icon c2">📷</span><span><b data-i18n="s2t"></b><small data-i18n="s2d"></small></span></button>
+          <button class="sug" data-s="s3"><span class="sug-icon c3">🌐</span><span><b data-i18n="s3t"></b><small data-i18n="s3d"></small></span></button>
+          <button class="sug" data-s="s4"><span class="sug-icon c4">🎨</span><span><b data-i18n="s4t"></b><small data-i18n="s4d"></small></span></button>
+        </div>
+      </div>
+      <div class="conversation" id="conversation" hidden><div class="messages" id="messages"></div></div>
+    </section>
+
+    <footer class="composer-area">
+      <div class="composer" id="composer">
+        <div class="mode-pill" id="modePill" hidden>🎨 <span data-i18n="imageMode"></span><button id="modeX" aria-label="Close">×</button></div>
+        <div class="pending" id="pending" hidden></div>
+        <textarea id="input" rows="1" dir="auto"></textarea>
+        <div class="composer-row">
+          <div class="tools">
+            <button class="tool" id="photoBtn">📷 <span data-i18n="photo"></span></button>
+            <button class="tool" id="fileBtn">📎 <span data-i18n="file"></span></button>
+            <button class="tool" id="voiceBtn">🎤 <span data-i18n="voice"></span></button>
+            <button class="tool" id="drawBtn">🎨 <span data-i18n="draw"></span></button>
+            <button class="tool toggle" id="webBtn">🌐 <span data-i18n="web"></span></button>
+            <button class="tool toggle" id="deepBtn">🔬 <span data-i18n="deep"></span></button>
+          </div>
+          <button class="send" id="send" aria-label="Send" disabled>↑</button>
+        </div>
+      </div>
+      <div class="disclaimer" data-i18n="disclaimer"></div>
+      <input type="file" id="photoInput" hidden accept="image/*" multiple>
+      <input type="file" id="fileInput" hidden multiple>
+      <input type="file" id="audioInput" hidden accept="audio/*" capture>
+    </footer>
+  </main>
+</div>
+
+<div class="modal-bg" id="settings" hidden>
+  <section class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><div><div class="eyebrow" data-i18n="workspaceSettings"></div><h2 data-i18n="settings"></h2></div><button class="icon-btn" id="closeSettings" aria-label="Close">×</button></div>
+    <label class="row"><span><b data-i18n="language"></b><small data-i18n="languageDesc"></small></span>
+      <select id="langSel"><option value="auto" data-i18n="automatic"></option><option value="ar">العربية</option><option value="en">English</option></select></label>
+    <label class="row"><span><b data-i18n="appearance"></b><small data-i18n="appearanceDesc"></small></span>
+      <select id="themeSel"><option value="dark" data-i18n="dark"></option><option value="light" data-i18n="light"></option></select></label>
+    <label class="row"><span><b data-i18n="style"></b><small data-i18n="styleDesc"></small></span>
+      <select id="styleSel"><option value="balanced" data-i18n="styleBalanced"></option><option value="short" data-i18n="styleShort"></option><option value="detailed" data-i18n="styleDetailed"></option></select></label>
+    <div class="row"><span><b data-i18n="chatHistory"></b><small data-i18n="historyDesc"></small></span><button class="danger" id="deleteAll" data-i18n="deleteAll"></button></div>
+    <div class="note" data-i18n="privacyNote"></div>
+    <div class="modal-foot"><span>NOVA AI · v4.0</span><button class="primary" id="doneSettings" data-i18n="done"></button></div>
+  </section>
+</div>
+<div class="viewer" id="viewer" hidden><img id="viewerImg" alt=""><button class="icon-btn" id="viewerX" aria-label="Close">×</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Libraries: AI (Puter.js), Markdown (marked), HTML sanitizer (DOMPurify) -->
+<script src="https://js.puter.com/v2/"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+(() => {
+"use strict";
+
+/* ===================== Config ===================== */
+const KEY_CHATS = "nova_v2_chats";        // same key as v2: old chats are kept
+const KEY_SETTINGS = "nova_v2_settings";
+const MAX_CONTEXT = 30;                    // messages sent to the model
+const MEDIA_TURNS = 4;                     // only the last N user messages re-send their images/files
+const MAX_ATTACH = 4, MAX_FILE_MB = 20, MAX_TEXT_CHARS = 120000;
+const MODELS = [
+  { id: "claude-fable-5-2",  key: "mFable",  tag: "Fable 5.2" },
+  { id: "claude-opus-5-5",   key: "mOpus",   tag: "Opus 5.5" },
+  { id: "claude-sonnet-5-5", key: "mSonnet", tag: "Sonnet 5.5" },
+  { id: "claude-haiku-5-5",  key: "mHaiku",  tag: "Haiku 5.5" }
+];
+const TEXT_EXT = /\.(txt|md|csv|tsv|json|js|mjs|ts|tsx|jsx|py|html?|css|scss|java|c|h|cpp|hpp|cs|php|xml|ya?ml|sql|sh|bat|kt|swift|go|rs|dart|rb|lua|r|ini|env|log|srt|vtt|toml)$/i;
+const $ = id => document.getElementById(id);
+
+/* ===================== Text ===================== */
+const T = {
+ ar:{newChat:"محادثة جديدة",search:"ابحث في المحادثات…",recent:"المحادثات",noChats:"لا توجد محادثات",guest:"غير مسجّل",guestSub:"سجّل الدخول لتشغيل الذكاء الاصطناعي",signIn:"دخول",signOut:"خروج",signedSub:"حساب Puter",settings:"الإعدادات",workspaceSettings:"إعدادات NOVA",language:"لغة الواجهة",languageDesc:"NOVA يرد دائمًا بلغة رسالتك",appearance:"المظهر",appearanceDesc:"داكن أو فاتح",dark:"داكن",light:"فاتح",automatic:"تلقائي",style:"أسلوب الإجابة",styleDesc:"طول وتفصيل الردود",styleBalanced:"متوازن",styleShort:"مختصر",styleDetailed:"مفصّل",chatHistory:"سجل المحادثات",historyDesc:"محفوظ في هذا المتصفح فقط",deleteAll:"حذف الكل",confirmDelete:"حذف كل المحادثات؟ لا يمكن التراجع.",deleted:"تم حذف كل المحادثات",deleteChat:"حذف المحادثة",confirmDeleteChat:"حذف هذه المحادثة؟",chatDeleted:"تم حذف المحادثة",done:"تم",
+  eyebrow:"ذكاء شخصي",greeting:"كيف يمكنني مساعدتك",today:"اليوم؟",welcomeText:"يبحث في الإنترنت ويقرأ أي موقع، يحلّل الصور والملفات، يسمعك، ويرسم — بذكاء اصطناعي حقيقي.",
+  s1t:"خطة مذاكرة",s1d:"نظّم أسبوعك الدراسي",s1p:"ساعدني أضع خطة مذاكرة عملية لهذا الأسبوع. اسألني أولًا عن موادي ووقتي المتاح.",
+  s2t:"حلّ من صورة",s2d:"صوّر سؤالًا أو درسًا",s3t:"أخبار اليوم",s3d:"يبحث في الإنترنت الآن",s3p:"ابحث في الإنترنت عن أهم أخبار التقنية والذكاء الاصطناعي اليوم، واعرض لي ملخصًا مرتبًا مع روابط المصادر.",
+  s4t:"أنشئ صورة",s4d:"صف ما تريد وسأرسمه",
+  placeholder:"اكتب رسالتك إلى NOVA…",placeholderImg:"صف الصورة التي تريدها…",placeholderPhoto:"اكتب سؤالك عن الصورة…",photo:"صورة",file:"ملف",voice:"صوت",draw:"رسم",imageMode:"وضع إنشاء الصور",
+  listening:"أستمع… تكلّم ثم اضغط 🎤 للإيقاف",recording:"يسجّل… اضغط 🎤 للإيقاف",transcribing:"جارٍ تحويل الصوت إلى نص…",voiceFail:"تعذّر استخدام الميكروفون. اختر تسجيلًا صوتيًا بدلًا منه.",voiceEmpty:"لم أسمع شيئًا، حاول مرة أخرى.",
+  disclaimer:"قد يخطئ NOVA. تحقّق من المعلومات المهمة.",copy:"نسخ",copied:"تم النسخ",copyCode:"نسخ الكود",regenerate:"إعادة",retry:"حاول مرة أخرى",edit:"تعديل",speak:"استماع",stopSpeak:"إيقاف",download:"تنزيل",stopped:"(تم الإيقاف)",
+  online:"متصل",offline:"غير متصل",signInNeeded:"سجّل الدخول",
+  uploading:"جارٍ رفع المرفقات…",thinking:"يفكّر…",drawing:"يرسم الصورة…",genCaption:"تفضّل، هذه الصورة:",
+  errGeneric:"حدث خطأ أثناء الاتصال بالذكاء الاصطناعي.",errCredits:"انتهى الرصيد المجاني في حساب Puter. اختر Haiku (أرخص) أو انتظر تجدد الرصيد.",errRate:"طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.",errOffline:"لا يوجد اتصال بالإنترنت.",errNoPuter:"تعذّر تحميل خدمة الذكاء الاصطناعي (Puter). تأكد من الإنترنت ثم أعد تحميل الصفحة.",errSignIn:"لم يكتمل تسجيل الدخول. اضغط «دخول» وحاول مرة أخرى.",errUpload:"تعذّر رفع المرفق.",errImage:"تعذّر إنشاء الصورة. حاول وصفًا آخر.",switched:"تم التبديل تلقائيًا إلى",
+  fileTooBig:"الملف أكبر من 20 ميغابايت.",tooMany:"الحد الأقصى 4 مرفقات في الرسالة.",
+  localWarn:"أنت تفتح NOVA كملف من الجوال. لتعمل كل الميزات (تسجيل الدخول، الميكروفون، الصور) ارفعه على رابط https مثل GitHub Pages.",
+  mFable:"Fable 5.2 · الأعلى (أغلى)",mOpus:"Opus 5.5 · قوي جدًا",web:"إنترنت",deep:"بحث معمّق",webOn:"البحث في الإنترنت مفعّل 🌐",webOff:"البحث في الإنترنت متوقف",deepOn:"البحث المعمّق مفعّل: سيقرأ مصادر أكثر (أبطأ وأدق)",deepOff:"البحث المعمّق متوقف",searching:"بحث",reading:"قراءة",wikiL:"ويكيبيديا",weatherL:"الطقس",currencyL:"العملات",calcL:"حساب",timeL:"الوقت",toolsUsed:"خطوات البحث",toolFail:"تعذّر",mSonnet:"Sonnet 5.5 · أسرع",mHaiku:"Haiku 5.5 · الأسرع",
+  privacyNote:"المحادثات تُحفظ في متصفحك على هذا الجهاز فقط. الرسائل والمرفقات تُرسل إلى خدمة Puter (وتُحفظ المرفقات في مساحة حسابك على Puter) لتوليد الردود. لا ترسل كلمات مرور أو معلومات حساسة.",analyzeDefault:"حلّل هذا المرفق واشرح ما فيه.",newChatTitle:"محادثة جديدة",imageLabel:"صورة",fileLabel:"ملف مرفق",genLabel:"صورة تم إنشاؤها"},
+ en:{newChat:"New chat",search:"Search chats…",recent:"Chats",noChats:"No conversations",guest:"Not signed in",guestSub:"Sign in to power the AI",signIn:"Sign in",signOut:"Sign out",signedSub:"Puter account",settings:"Settings",workspaceSettings:"NOVA SETTINGS",language:"Interface language",languageDesc:"NOVA always replies in your message's language",appearance:"Appearance",appearanceDesc:"Dark or light",dark:"Dark",light:"Light",automatic:"Automatic",style:"Answer style",styleDesc:"Length and detail of replies",styleBalanced:"Balanced",styleShort:"Concise",styleDetailed:"Detailed",chatHistory:"Chat history",historyDesc:"Stored only in this browser",deleteAll:"Delete all",confirmDelete:"Delete all conversations? This can't be undone.",deleted:"All conversations deleted",deleteChat:"Delete chat",confirmDeleteChat:"Delete this conversation?",chatDeleted:"Conversation deleted",done:"Done",
+  eyebrow:"PERSONAL INTELLIGENCE",greeting:"What can I help you",today:"with today?",welcomeText:"Searches the web and reads any site, analyzes photos and files, listens, and draws — with real AI.",
+  s1t:"Study plan",s1d:"Organize your week",s1p:"Help me make a practical study plan for this week. First ask me about my subjects and available time.",
+  s2t:"Solve from a photo",s2d:"Snap a question or lesson",s3t:"Today's news",s3d:"Searches the web live",s3p:"Search the web for today's most important tech and AI news and give me an organized summary with source links.",
+  s4t:"Create an image",s4d:"Describe it and I'll draw it",
+  placeholder:"Message NOVA…",placeholderImg:"Describe the image you want…",placeholderPhoto:"Ask something about the image…",photo:"Photo",file:"File",voice:"Voice",draw:"Draw",imageMode:"Image creation mode",
+  listening:"Listening… speak, then tap 🎤 to stop",recording:"Recording… tap 🎤 to stop",transcribing:"Converting speech to text…",voiceFail:"Couldn't use the microphone. Pick an audio recording instead.",voiceEmpty:"I didn't hear anything. Try again.",
+  disclaimer:"NOVA can make mistakes. Verify important information.",copy:"Copy",copied:"Copied",copyCode:"Copy code",regenerate:"Regenerate",retry:"Try again",edit:"Edit",speak:"Listen",stopSpeak:"Stop",download:"Download",stopped:"(stopped)",
+  online:"Online",offline:"Offline",signInNeeded:"Sign in",
+  uploading:"Uploading attachments…",thinking:"Thinking…",drawing:"Drawing the image…",genCaption:"Here's your image:",
+  errGeneric:"Something went wrong while contacting the AI.",errCredits:"Your free Puter credit has run out. Choose Haiku (cheaper) or wait for credit to renew.",errRate:"Too many requests. Wait a minute and try again.",errOffline:"No internet connection.",errNoPuter:"Couldn't load the AI service (Puter). Check your internet and reload.",errSignIn:"Sign-in wasn't completed. Tap “Sign in” and try again.",errUpload:"Couldn't upload the attachment.",errImage:"Couldn't create the image. Try another description.",switched:"Switched automatically to",
+  fileTooBig:"File is larger than 20 MB.",tooMany:"Up to 4 attachments per message.",
+  localWarn:"You're opening NOVA as a local file. For every feature (sign-in, microphone, images) host it on an https link such as GitHub Pages.",
+  mFable:"Fable 5.2 · Top (costly)",mOpus:"Opus 5.5 · Very strong",web:"Web",deep:"Deep research",webOn:"Web access on 🌐",webOff:"Web access off",deepOn:"Deep research on: reads more sources (slower, more thorough)",deepOff:"Deep research off",searching:"Search",reading:"Read",wikiL:"Wikipedia",weatherL:"Weather",currencyL:"Currency",calcL:"Calculate",timeL:"Time",toolsUsed:"Research steps",toolFail:"Failed",mSonnet:"Sonnet 5.5 · Faster",mHaiku:"Haiku 5.5 · Fastest",
+  privacyNote:"Chats are saved only in this browser on this device. Messages and attachments are sent to the Puter service (attachments are stored in your Puter account space) to generate replies. Don't send passwords or sensitive data.",analyzeDefault:"Analyze this attachment and explain what it contains.",newChatTitle:"New conversation",imageLabel:"Image",fileLabel:"Attached file",genLabel:"Generated image"}
+};
+
+/* ===================== State ===================== */
+let chats = load(KEY_CHATS, []); if (!Array.isArray(chats)) chats = [];
+let settings = Object.assign({ language: "auto", theme: "dark", model: "claude-opus-5-5", style: "balanced", web: true, deep: false }, load(KEY_SETTINGS, {}));
+if (!MODELS.some(m => m.id === settings.model)) settings.model = "claude-opus-5-5";
+let currentId = null, busy = false, controller = null, pending = [], imageMode = false, query = "";
+let recognition = null, recorder = null, speaking = null, toastTimer = null;
+const hasPuter = typeof window.puter !== "undefined" && !!(puter.ai && puter.auth);
+const canMarkdown = typeof window.marked !== "undefined" && typeof window.DOMPurify !== "undefined";
+const isTouch = matchMedia("(pointer: coarse)").matches;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function load(k, fb) { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } }
+function store(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); return; } catch {}
+  pruneMedia(); // storage full: drop old thumbnails, then retry once
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch { toast("⚠️ Storage full"); }
+}
+function pruneMedia() {
+  sorted().slice(3).forEach(c => c.messages.forEach(m => {
+    (m.atts || []).forEach(a => delete a.thumb);
+    if (m.image && String(m.image.src).startsWith("data:")) m.image.src = "";
+  }));
+}
+const save = () => store(KEY_CHATS, chats);
+const saveSettings = () => store(KEY_SETTINGS, settings);
+const lang = () => settings.language === "auto" ? ((navigator.language || "ar").startsWith("ar") ? "ar" : "en") : settings.language;
+const t = k => T[lang()][k] ?? T.en[k] ?? k;
+const modelTag = id => (MODELS.find(m => m.id === id) || {}).tag || id;
+
+/* ===================== Look & language ===================== */
+function applyLanguage() {
+  const l = lang(), root = document.documentElement;
+  root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  $("search").placeholder = t("search");
+  $("langSel").value = settings.language; $("styleSel").value = settings.style;
+  $("model").textContent = "";
+  MODELS.forEach(m => { const o = document.createElement("option"); o.value = m.id; o.textContent = t(m.key); $("model").appendChild(o); });
+  $("model").value = settings.model;
+  setPlaceholder(); applyToggles(); updateAccount(); renderHistory(); renderMessages();
+  if (location.protocol === "file:") banner(t("localWarn"));
+}
+function applyToggles() {
+  $("webBtn").classList.toggle("on", !!settings.web); $("deepBtn").classList.toggle("on", !!settings.deep);
+  $("webBtn").title = settings.web ? t("webOn") : t("webOff"); $("deepBtn").title = settings.deep ? t("deepOn") : t("deepOff");
+}
+function applyTheme() {
+  document.documentElement.dataset.theme = settings.theme;
+  $("themeSel").value = settings.theme;
+  document.querySelector('meta[name="theme-color"]').content = settings.theme === "light" ? "#f4f6fb" : "#0b1020";
+}
+function setPlaceholder() {
+  $("input").placeholder = imageMode ? t("placeholderImg") : pending.some(p => p.kind === "image") ? t("placeholderPhoto") : t("placeholder");
+}
+function banner(text, isError) {
+  $("bannerText").textContent = text; $("banner").hidden = false;
+  $("banner").classList.toggle("error", !!isError);
+}
+
+/* ===================== Account (Puter) ===================== */
+const signedIn = () => { try { return hasPuter && puter.auth.isSignedIn(); } catch { return false; } };
+async function updateAccount() {
+  const st = $("status");
+  if (!hasPuter) { st.className = "status off"; $("statusText").textContent = t("offline"); setAccount(null); return; }
+  let user = null; const s = signedIn();
+  if (s) { try { user = await puter.auth.getUser(); } catch {} }
+  st.className = "status " + (s ? "on" : "off");
+  $("statusText").textContent = s ? t("online") : t("signInNeeded");
+  setAccount(s ? (user && user.username) || "Puter" : null);
+}
+function setAccount(name) {
+  $("accName").textContent = name || t("guest");
+  $("accSub").textContent = name ? t("signedSub") : t("guestSub");
+  $("avatar").textContent = name ? name[0].toUpperCase() : "؟";
+  $("accBtn").textContent = name ? t("signOut") : t("signIn");
+  $("accBtn").dataset.signed = name ? "1" : "";
+}
+async function ensureSignIn() {
+  if (!hasPuter) { banner(t("errNoPuter"), true); return false; }
+  if (signedIn()) return true;
+  try { await puter.auth.signIn(); } catch { toast(t("errSignIn")); return false; }
+  await updateAccount(); return signedIn();
+}
+
+/* ===================== Chats ===================== */
+const current = () => chats.find(c => c.id === currentId);
+const sorted = () => [...chats].sort((a, b) => (b.updated || 0) - (a.updated || 0));
+const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2);
+function createChat() { const c = { id: newId(), title: t("newChatTitle"), messages: [], updated: Date.now() }; chats.unshift(c); currentId = c.id; return c; }
+function openChat(id) { if (busy) stop(); currentId = id; renderHistory(); renderMessages(); closeSide(); scrollDown(true); }
+function deleteChat(id) {
+  if (!id || !confirm(t("confirmDeleteChat"))) return;
+  if (busy && currentId === id) stop();
+  chats = chats.filter(c => c.id !== id); save();
+  if (currentId === id) currentId = null;
+  renderHistory(); renderMessages(); toast(t("chatDeleted"));
+}
+function renderHistory() {
+  const box = $("history"); box.textContent = "";
+  const q = query.trim().toLowerCase();
+  const list = sorted().filter(c => !q || c.title.toLowerCase().includes(q) || c.messages.some(m => (m.text || "").toLowerCase().includes(q))).slice(0, 80);
+  if (!list.length) { const e = document.createElement("div"); e.className = "history-empty"; e.textContent = t("noChats"); box.appendChild(e); return; }
+  for (const c of list) {
+    const row = document.createElement("div"); row.className = "h-row" + (c.id === currentId ? " active" : "");
+    const b = document.createElement("button"); b.className = "h-item"; b.dir = "auto"; b.textContent = c.title; b.title = c.title;
+    b.onclick = () => openChat(c.id);
+    const d = document.createElement("button"); d.className = "h-del"; d.textContent = "🗑"; d.setAttribute("aria-label", t("deleteChat"));
+    d.onclick = e => { e.stopPropagation(); deleteChat(c.id); };
+    row.append(b, d); box.appendChild(row);
+  }
+}
+
+/* ===================== Rendering ===================== */
+function renderMarkdown(el, text) {
+  if (!canMarkdown) { el.textContent = text; el.style.whiteSpace = "pre-wrap"; return; }
+  el.innerHTML = DOMPurify.sanitize(marked.parse(text, { gfm: true, breaks: true }), { FORBID_TAGS: ["img", "style", "form", "input", "button", "iframe", "video", "audio"] });
+  el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+  el.querySelectorAll("p,li,h1,h2,h3,h4,blockquote,td,th").forEach(n => n.dir = "auto");
+  el.querySelectorAll("pre").forEach(pre => {
+    const code = pre.querySelector("code");
+    const langName = ((code && code.className.match(/language-(\S+)/)) || [])[1] || "code";
+    const wrap = document.createElement("div"); wrap.className = "code-wrap";
+    const head = document.createElement("div"); head.className = "code-head";
+    const name = document.createElement("span"); name.textContent = langName;
+    const btn = document.createElement("button"); btn.textContent = t("copyCode");
+    btn.onclick = () => copyText(code ? code.textContent : pre.textContent);
+    head.append(name, btn); pre.replaceWith(wrap); wrap.append(head, pre);
+  });
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function row(role) {
+  const r = el("div", "msg " + role);
+  if (role === "assistant") r.appendChild(el("div", "mark", "N"));
+  const body = el("div", "body"); r.appendChild(body);
+  return [r, body];
+}
+function attView(a) {
+  if (a.kind === "image" && a.thumb) { const i = el("img", "att-img"); i.src = a.thumb; i.alt = a.name; i.onclick = () => view(a.thumb); return i; }
+  const chip = el("div", "file-chip"); chip.appendChild(el("span", null, (a.kind === "image" ? "🖼 " : "📄 ") + a.name)); return chip;
+}
+function action(label, fn, cls) { const b = el("button", "act" + (cls ? " " + cls : ""), label); b.onclick = fn; return b; }
+function addUser(m, isLastUser) {
+  const [r, body] = row("user");
+  if (m.atts && m.atts.length) { const box = el("div", "atts"); m.atts.forEach(a => box.appendChild(attView(a))); body.appendChild(box); }
+  if (m.text) { const b = el("div", "bubble", m.text); b.dir = "auto"; body.appendChild(b); }
+  if (isLastUser && !busy) { const acts = el("div", "actions"); acts.appendChild(action(t("edit"), editLast)); acts.appendChild(action(t("copy"), () => copyText(m.text || ""))); body.appendChild(acts); }
+  $("messages").appendChild(r);
+}
+function renderSteps(box, steps) {
+  box.hidden = !steps.length; box.textContent = "";
+  const sum = el("summary", null, `${t("toolsUsed")} (${steps.length})`); box.appendChild(sum);
+  steps.forEach(st => {
+    const line = el("div", "step" + (st.fail ? " fail" : "") + (st.live ? " live" : ""));
+    line.appendChild(el("span", null, st.fail ? "⚠️" : st.icon));
+    const txt = el("span"); txt.dir = "auto";
+    if (st.url) { const a = el("a", null, st.label); a.href = st.url; a.target = "_blank"; a.rel = "noopener noreferrer"; txt.appendChild(a); }
+    else txt.textContent = st.label;
+    line.appendChild(txt); box.appendChild(line);
+  });
+}
+function addAssistant(m, isLast) {
+  const [r, body] = row("assistant");
+  if (m.steps && m.steps.length) { const d = el("details", "steps"); renderSteps(d, m.steps); body.appendChild(d); }
+  if (m.error) body.appendChild(el("div", "err", m.text));
+  else if (m.image) {
+    if (m.text) { const cap = el("div", "bubble md"); renderMarkdown(cap, m.text); body.appendChild(cap); }
+    if (m.image.src) { const img = el("img", "gen-img"); img.src = m.image.src; img.alt = m.image.prompt || ""; img.onclick = () => view(m.image.src); body.appendChild(img); }
+  } else { const b = el("div", "bubble md"); renderMarkdown(b, m.text); body.appendChild(b); }
+  const acts = el("div", "actions");
+  if (!m.error && m.text && !m.image) {
+    acts.appendChild(action(t("copy"), () => copyText(m.text)));
+    const sp = action(speaking === m ? t("stopSpeak") : t("speak"), () => speak(m, sp), speaking === m ? "on" : "");
+    acts.appendChild(sp);
+  }
+  if (m.image && m.image.src) { const a = el("a", "act", t("download")); a.href = m.image.src; a.download = "nova-image.png"; a.target = "_blank"; a.rel = "noopener"; acts.appendChild(a); }
+  if (isLast && !busy) acts.appendChild(action(m.error ? t("retry") : t("regenerate"), regenerate));
+  if (m.model) acts.appendChild(el("span", "model-tag", modelTag(m.model)));
+  body.appendChild(acts);
+  $("messages").appendChild(r);
+}
+function renderMessages() {
+  const c = current(), has = !!(c && c.messages.length);
+  $("welcome").hidden = has; $("conversation").hidden = !has; $("delCurrent").hidden = !c;
+  $("messages").textContent = "";
+  if (!has) return;
+  let lastUser = -1; c.messages.forEach((m, i) => { if (m.role === "user") lastUser = i; });
+  c.messages.forEach((m, i) => m.role === "user" ? addUser(m, i === lastUser) : addAssistant(m, i === c.messages.length - 1));
+}
+function nearBottom() { const w = $("workspace"); return w.scrollHeight - w.scrollTop - w.clientHeight < 160; }
+function scrollDown(force) { const w = $("workspace"); if (force || nearBottom()) w.scrollTop = w.scrollHeight; }
+function view(src) { $("viewerImg").src = src; $("viewer").hidden = false; }
+
+/* ===================== Attachments ===================== */
+function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+async function shrink(blob, max, quality = 0.85) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await loadImg(url);
+    const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise(r => c.toBlob(r, "image/jpeg", quality));
+  } finally { URL.revokeObjectURL(url); }
+}
+const toDataURL = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(b); });
+const readText = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || "")); r.onerror = rej; r.readAsText(f); });
+const isText = f => (f.type && (f.type.startsWith("text/") || /json|xml|javascript|csv|yaml|x-sh|x-python/.test(f.type))) || TEXT_EXT.test(f.name);
+
+async function addFiles(list, forceImage) {
+  for (const f of Array.from(list || [])) {
+    if (pending.length >= MAX_ATTACH) { toast(t("tooMany")); break; }
+    if (f.size > MAX_FILE_MB * 1048576) { toast(t("fileTooBig")); continue; }
+    const name = f.name || "file";
+    if (forceImage || (f.type && f.type.startsWith("image/"))) {
+      let blob = f, thumb = "";
+      try { blob = await shrink(f, 1600) || f; thumb = await toDataURL(await shrink(f, 320, 0.7)); } catch { /* e.g. HEIC: send original */ }
+      pending.push({ kind: "image", name, blob, thumb });
+    } else if (isText(f) && f.size < 2e6) {
+      let text = await readText(f).catch(() => "");
+      if (text.includes("\u0000")) pending.push({ kind: "file", name, blob: f });
+      else { if (text.length > MAX_TEXT_CHARS) text = text.slice(0, MAX_TEXT_CHARS) + "\n…[truncated]"; pending.push({ kind: "text", name, text }); }
+    } else pending.push({ kind: "file", name, blob: f });
+  }
+  if (pending.length && imageMode) setImageMode(false);
+  renderPending();
+}
+function renderPending() {
+  const box = $("pending"); box.textContent = ""; box.hidden = !pending.length;
+  pending.forEach((p, i) => {
+    const w = el("div", "p-item");
+    w.appendChild(attView(p));
+    const x = el("button", "p-x", "×"); x.setAttribute("aria-label", "Remove"); x.onclick = () => { pending.splice(i, 1); renderPending(); };
+    w.appendChild(x); box.appendChild(w);
+  });
+  setPlaceholder(); setSendState();
+}
+async function upload(blob, name) {
+  const ext = (name.split(".").pop() || "bin").replace(/[^a-z0-9]/gi, "").slice(0, 6) || "bin";
+  const file = await puter.fs.write(`nova_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`, blob);
+  return file.path;
+}
+
+/* ===================== Internet tools ===================== */
+const TOOL_DEFS = [
+  { type: "function", function: { name: "web_search", description: "Search the internet (live). Returns a list of results with title, url and snippet. Use for anything current or uncertain.", parameters: { type: "object", properties: { query: { type: "string", description: "Search query. Use the language most likely to find good results." }, count: { type: "integer", description: "Number of results (1-10), default 6" } }, required: ["query"] } } },
+  { type: "function", function: { name: "open_url", description: "Open any web page or API URL and return its readable text (or JSON). Use after web_search to read sources, or when the user gives a link.", parameters: { type: "object", properties: { url: { type: "string", description: "Full http(s) URL" } }, required: ["url"] } } },
+  { type: "function", function: { name: "wikipedia", description: "Look up a topic on Wikipedia and return the article text.", parameters: { type: "object", properties: { query: { type: "string" }, lang: { type: "string", description: "Wikipedia language code, e.g. ar, en. Default: user's language." } }, required: ["query"] } } },
+  { type: "function", function: { name: "weather", description: "Current weather and 5-day forecast for a city or place.", parameters: { type: "object", properties: { location: { type: "string", description: "City or place name, e.g. Sanaa" } }, required: ["location"] } } },
+  { type: "function", function: { name: "currency", description: "Live currency exchange rates and conversion.", parameters: { type: "object", properties: { amount: { type: "number" }, from: { type: "string", description: "ISO code, e.g. USD" }, to: { type: "string", description: "ISO code, e.g. YER" } }, required: ["from", "to"] } } },
+  { type: "function", function: { name: "calculate", description: "Evaluate a math expression exactly. Supports + - * / % ^ ( ) and functions like sqrt, sin, cos, tan, log, ln, abs, round, pi, e.", parameters: { type: "object", properties: { expression: { type: "string" } }, required: ["expression"] } } },
+  { type: "function", function: { name: "current_time", description: "Current date and time, optionally in an IANA timezone (e.g. Asia/Aden).", parameters: { type: "object", properties: { timezone: { type: "string" } } } } }
+];
+const MAX_TOOL_CHARS = 14000;
+const clip = (x, n = MAX_TOOL_CHARS) => { const s = typeof x === "string" ? x : JSON.stringify(x, null, 1); return s.length > n ? s.slice(0, n) + "\n…[truncated]" : s; };
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+
+// Any website: Puter's CORS-free fetch first, normal fetch as backup.
+async function netFetch(url, opts) {
+  if (hasPuter && puter.net && puter.net.fetch) {
+    try { const r = await withTimeout(puter.net.fetch(url, opts), 25000); if (r) return r; } catch (e) { console.warn("puter.net.fetch failed", url, e); }
+  }
+  return withTimeout(fetch(url, opts), 20000);
+}
+// Public APIs that allow browsers directly (faster), Puter as backup.
+async function apiJSON(url) {
+  try { const r = await withTimeout(fetch(url), 15000); if (r.ok) return await r.json(); } catch {}
+  const r = await netFetch(url); return JSON.parse(await r.text());
+}
+const parseHTML = html => new DOMParser().parseFromString(html, "text/html");
+
+async function searchDDG(q) {
+  const r = await netFetch("https://html.duckduckgo.com/html/?q=" + encodeURIComponent(q));
+  const doc = parseHTML(await r.text());
+  return [...doc.querySelectorAll(".result:not(.result--ad)")].map(n => {
+    const a = n.querySelector("a.result__a"); if (!a) return null;
+    let href = a.getAttribute("href") || ""; const m = href.match(/[?&]uddg=([^&]+)/); if (m) href = decodeURIComponent(m[1]);
+    if (href.startsWith("//")) href = "https:" + href;
+    const sn = n.querySelector(".result__snippet");
+    return { title: a.textContent.trim(), url: href, snippet: sn ? sn.textContent.trim() : "" };
+  }).filter(x => x && /^https?:\/\//.test(x.url) && !/duckduckgo\.com\/y\.js/.test(x.url));
+}
+async function searchBing(q) {
+  const r = await netFetch("https://www.bing.com/search?q=" + encodeURIComponent(q) + "&setlang=" + lang());
+  const doc = parseHTML(await r.text());
+  return [...doc.querySelectorAll("li.b_algo")].map(n => {
+    const a = n.querySelector("h2 a"); if (!a) return null;
+    const p = n.querySelector(".b_caption p, p");
+    return { title: a.textContent.trim(), url: a.getAttribute("href") || "", snippet: p ? p.textContent.trim() : "" };
+  }).filter(x => x && /^https?:\/\//.test(x.url));
+}
+async function searchAI(q) { // last resort: Puter's built-in AI web search (OpenAI models)
+  const r = await withTimeout(puter.ai.chat(`Search the web and give a factual summary with source URLs for: ${q}`, { model: "openai/gpt-6-luna", tools: [{ type: "web_search" }] }), 45000);
+  const m = r && r.message; const txt = m && (typeof m.content === "string" ? m.content : Array.isArray(m.content) ? m.content.map(p => p.text || "").join("") : "");
+  return txt || String(r || "");
+}
+async function webSearch(q, count) {
+  const n = Math.min(Math.max(parseInt(count) || 6, 1), 10);
+  let results = [];
+  try { results = await searchDDG(q); } catch (e) { console.warn("ddg", e); }
+  if (results.length < 3) { try { const b = await searchBing(q); const seen = new Set(results.map(r => r.url)); b.forEach(r => !seen.has(r.url) && results.push(r)); } catch (e) { console.warn("bing", e); } }
+  if (results.length) return { query: q, results: results.slice(0, n) };
+  return { query: q, ai_search_summary: await searchAI(q) };
+}
+function readable(html, url) {
+  const doc = parseHTML(html);
+  doc.querySelectorAll("script,style,noscript,svg,iframe,nav,footer,header,aside,form,button,template").forEach(n => n.remove());
+  const title = (doc.querySelector("meta[property='og:title']") || {}).content || doc.title || "";
+  const desc = (doc.querySelector("meta[name='description'],meta[property='og:description']") || {}).content || "";
+  const root = doc.querySelector("article") || doc.querySelector("main") || doc.body;
+  const lines = [];
+  (root ? root.querySelectorAll("h1,h2,h3,h4,p,li,pre,blockquote,td,th,dt,dd,figcaption") : []).forEach(n => {
+    const s = n.textContent.replace(/\s+/g, " ").trim(); if (s.length > 1) lines.push(/^H\d$/.test(n.tagName) ? "## " + s : s);
+  });
+  let text = [...new Set(lines)].join("\n");
+  if (text.length < 80 && root) {
+    const parts = [], w = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { const v = w.currentNode.nodeValue.replace(/\s+/g, " ").trim(); if (v) parts.push(v); }
+    text = parts.join(" ");
+  }
+  return { url, title: title.trim(), description: desc.trim(), text: text.slice(0, 12000) };
+}
+async function openUrl(url) {
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url.replace(/^\/+/, "");
+  const r = await netFetch(url, { headers: { "Accept-Language": lang() === "ar" ? "ar,en;q=0.8" : "en" } });
+  const ct = (r.headers && r.headers.get && r.headers.get("content-type")) || "";
+  const body = await r.text();
+  if (/json/.test(ct) || /^\s*[\[{]/.test(body) && !/<html/i.test(body.slice(0, 500))) { try { return { url, json: JSON.parse(body) }; } catch {} }
+  if (/html|xml/.test(ct) || /<html|<body|<p[ >]/i.test(body.slice(0, 3000))) return readable(body, url);
+  return { url, text: body.slice(0, 12000) };
+}
+async function wikipedia(q, L) {
+  L = (L || lang()).slice(0, 3);
+  const s = await apiJSON(`https://${L}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&format=json&origin=*&srlimit=4`);
+  const hits = (s.query && s.query.search || []).map(x => x.title);
+  if (!hits.length) return { query: q, result: "no results" };
+  const ex = await apiJSON(`https://${L}.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(hits[0])}&format=json&origin=*&redirects=1`);
+  const page = Object.values(ex.query.pages)[0] || {};
+  return { title: page.title || hits[0], url: `https://${L}.wikipedia.org/wiki/${encodeURIComponent((page.title || hits[0]).replace(/ /g, "_"))}`, other_articles: hits.slice(1), text: (page.extract || "").slice(0, 12000) };
+}
+const WMO = { 0: "clear sky", 1: "mainly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "rime fog", 51: "light drizzle", 53: "drizzle", 55: "dense drizzle", 61: "light rain", 63: "rain", 65: "heavy rain", 71: "light snow", 73: "snow", 75: "heavy snow", 80: "rain showers", 81: "heavy showers", 82: "violent showers", 95: "thunderstorm", 96: "thunderstorm with hail", 99: "severe thunderstorm with hail" };
+async function weather(loc) {
+  const g = await apiJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(loc)}&count=1&language=${lang()}`);
+  const p = g.results && g.results[0]; if (!p) return { location: loc, result: "place not found" };
+  const w = await apiJSON(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`);
+  const d = w.daily || {};
+  return { place: `${p.name}, ${p.country || ""}`, source: "https://open-meteo.com", units: "°C, km/h, %",
+    now: w.current && { time: w.current.time, temp: w.current.temperature_2m, feels_like: w.current.apparent_temperature, humidity: w.current.relative_humidity_2m, wind: w.current.wind_speed_10m, sky: WMO[w.current.weather_code] || w.current.weather_code },
+    days: (d.time || []).map((day, i) => ({ day, max: d.temperature_2m_max[i], min: d.temperature_2m_min[i], rain_chance: d.precipitation_probability_max && d.precipitation_probability_max[i], sky: WMO[d.weather_code[i]] || d.weather_code[i] })) };
+}
+async function currency(amount, from, to) {
+  from = String(from || "USD").toUpperCase(); to = String(to || "USD").toUpperCase(); amount = Number(amount) || 1;
+  const j = await apiJSON(`https://open.er-api.com/v6/latest/${from}`);
+  const rate = j.rates && j.rates[to]; if (!rate) return { error: `rate ${from}->${to} not available` };
+  return { amount, from, to, rate, result: +(amount * rate).toFixed(4), updated: j.time_last_update_utc, source: "https://www.exchangerate-api.com", note: "Official/market rates; local street rates may differ." };
+}
+function calculate(expr) {
+  const src = String(expr || "").replace(/×/g, "*").replace(/÷/g, "/").replace(/\^/g, "**").replace(/\bln\(/g, "log(").replace(/\blog10\(/g, "LOG10(");
+  const allowed = { sqrt: 1, sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1, log: 1, LOG10: 1, abs: 1, round: 1, floor: 1, ceil: 1, pow: 1, min: 1, max: 1, exp: 1, cbrt: 1, pi: 1, e: 1, PI: 1, E: 1 };
+  if (!/^[\d\s+\-*/%().,a-zA-Z0-9_]*$/.test(src)) throw new Error("invalid characters");
+  const words = src.match(/[a-zA-Z_]\w*/g) || [];
+  if (words.some(w => !allowed[w])) throw new Error("unknown name: " + words.find(w => !allowed[w]));
+  const scope = { ...Object.fromEntries(Object.getOwnPropertyNames(Math).map(k => [k, Math[k]])), pi: Math.PI, e: Math.E, LOG10: Math.log10 };
+  const fn = new Function(...Object.keys(scope), `"use strict"; return (${src});`);
+  const v = fn(...Object.values(scope));
+  if (typeof v !== "number" || !isFinite(v)) throw new Error("not a finite number");
+  return { expression: expr, result: v };
+}
+function currentTime(tz) {
+  const opts = { dateStyle: "full", timeStyle: "long" };
+  try { return { timezone: tz || Intl.DateTimeFormat().resolvedOptions().timeZone, now: new Date().toLocaleString("en-GB", { ...opts, timeZone: tz || undefined }) }; }
+  catch { return { timezone: "local", now: new Date().toLocaleString("en-GB", opts) }; }
+}
+
+async function runTool(name, a, addStep) {
+  const meta = {
+    web_search: () => ({ icon: "🔎", label: `${t("searching")}: ${a.query || ""}` }),
+    open_url: () => ({ icon: "🌐", label: `${t("reading")}: ${host(a.url || "")}`, url: /^https?:/i.test(a.url || "") ? a.url : undefined }),
+    wikipedia: () => ({ icon: "📚", label: `${t("wikiL")}: ${a.query || ""}` }),
+    weather: () => ({ icon: "⛅", label: `${t("weatherL")}: ${a.location || ""}` }),
+    currency: () => ({ icon: "💱", label: `${t("currencyL")}: ${a.amount || 1} ${a.from || ""} → ${a.to || ""}` }),
+    calculate: () => ({ icon: "🧮", label: `${t("calcL")}: ${a.expression || ""}` }),
+    current_time: () => ({ icon: "🕒", label: t("timeL") })
+  }[name];
+  const st = addStep(Object.assign(meta ? meta() : { icon: "🛠", label: name }, { live: true }));
+  try {
+    let out;
+    if (name === "web_search") out = await webSearch(a.query || "", a.count);
+    else if (name === "open_url") out = await openUrl(a.url || "");
+    else if (name === "wikipedia") out = await wikipedia(a.query || "", a.lang);
+    else if (name === "weather") out = await weather(a.location || "");
+    else if (name === "currency") out = await currency(a.amount, a.from, a.to);
+    else if (name === "calculate") out = calculate(a.expression);
+    else if (name === "current_time") out = currentTime(a.timezone);
+    else throw new Error("unknown tool");
+    st.live = false; addStep.refresh && addStep.refresh();
+    return clip(out);
+  } catch (e) {
+    st.live = false; st.fail = true; st.label = `${t("toolFail")} — ${st.label}`;
+    return `ERROR: ${e && e.message || e}. Try a different query, another source, or answer with what you know and say the tool failed.`;
+  } finally { addStep.refresh && addStep.refresh(); }
+}
+
+/* ===================== AI ===================== */
+function systemPrompt() {
+  const today = new Date().toLocaleDateString("en-CA");
+  const style = { short: "Keep answers brief and to the point unless the user asks for more.", detailed: "Give thorough, detailed answers with examples.", balanced: "Match length to the question: short for simple questions, thorough for complex ones." }[settings.style];
+  const webRules = settings.web
+    ? "- You have live internet tools. Use web_search for anything current or that may have changed (news, prices, people in roles, sports, releases, laws) and whenever you are not sure; then use open_url to read the most relevant pages before answering. If the user gives a link, open it. Use wikipedia for encyclopedic facts, weather for forecasts, currency for exchange rates, calculate for any non-trivial arithmetic, current_time for dates/times. You may call several tools in one turn.\n- Base answers on what the tools returned, and cite sources as Markdown links [site name](url) right after the facts they support. If tools fail or find nothing, say so honestly.\n"
+    : "- Internet access is turned off, so very recent events may be unknown to you; say so when relevant.\n";
+  const deepRules = settings.web && settings.deep
+    ? "- DEEP RESEARCH MODE: run several different searches, open and read at least 4-6 good sources, cross-check facts, note disagreements, and write a thorough, well-structured report with a sources list at the end.\n"
+    : "";
+  return `You are NOVA, a brilliant, warm and honest personal AI assistant inside the NOVA AI app.
+- Reply in the same language as the user's latest message. For Arabic use clear Modern Standard Arabic unless the user writes in a dialect, then you may mirror it lightly.
+- Think carefully and give accurate, complete, well-organized answers. Use Markdown (short headings, bullet or numbered lists, tables, fenced code blocks with a language tag) when it helps. ${style}
+- When the user sends images, look at them closely (text, math, diagrams, objects) and answer about them. When they attach files, read them fully before answering.
+- For homework, teach: explain the steps and the reasoning so the user learns, then give the answer.
+- For code, write complete, working, well-commented code and explain how to run it (the user often works from a phone).
+${webRules}${deepRules}- If you are unsure, say so. Never invent facts, sources or links.
+- Be kind and safe; decline clearly harmful requests politely.
+Today's date: ${today}.`;
+}
+function userContent(m, withMedia) {
+  let text = m.text || "";
+  const parts = [];
+  for (const a of m.atts || []) {
+    if (a.kind === "text") text += `\n\n[${t("fileLabel")}: ${a.name}]\n\`\`\`\n${a.text}\n\`\`\``;
+    else if (withMedia && a.path) parts.push({ type: "file", puter_path: a.path });
+    else text += `\n\n[${a.kind === "image" ? t("imageLabel") : t("fileLabel")}: ${a.name}]`;
+  }
+  text = text.trim() || (parts.length ? t("analyzeDefault") : "");
+  return parts.length ? [...parts, { type: "text", text }] : text;
+}
+function buildMessages(c) {
+  const list = c.messages.filter(m => !m.error).slice(-MAX_CONTEXT);
+  const userIdx = list.map((m, i) => m.role === "user" ? i : -1).filter(i => i >= 0);
+  const mediaFrom = userIdx.length > MEDIA_TURNS ? userIdx[userIdx.length - MEDIA_TURNS] : 0;
+  return [{ role: "system", content: systemPrompt() }, ...list.map((m, i) => m.role === "user"
+    ? { role: "user", content: userContent(m, i >= mediaFrom) }
+    : { role: "assistant", content: m.image ? `[${t("genLabel")}: ${m.image.prompt || ""}]` : (m.text || "") })];
+}
+function friendlyError(e) {
+  const s = String((e && (e.message || e.code || e.error && (e.error.message || e.error))) || e || "").toLowerCase();
+  if (!navigator.onLine || s.includes("network") || s.includes("failed to fetch")) return t("errOffline");
+  if (s.includes("429") || s.includes("rate")) return t("errRate");
+  if (/insufficient|credit|fund|balance|402|usage limit|quota/.test(s)) return t("errCredits");
+  if (/auth|sign|401|403/.test(s)) return t("errSignIn");
+  return t("errGeneric");
+}
+const isFatal = e => /network|failed to fetch|auth|sign|401|403|429|rate/.test(String((e && (e.message || e.code)) || e).toLowerCase()) || !navigator.onLine;
+
+async function streamChat(args, onText, signal, onTool) {
+  const resp = await puter.ai.chat(...args);
+  if (!resp || typeof resp[Symbol.asyncIterator] !== "function") {
+    const msg = resp && resp.message;
+    if (msg && Array.isArray(msg.tool_calls) && msg.tool_calls.length && onTool) {
+      msg.tool_calls.forEach(tc => { let input = {}; try { input = typeof tc.function.arguments === "string" ? JSON.parse(tc.function.arguments || "{}") : (tc.function.arguments || {}); } catch {} onTool({ id: tc.id, name: tc.function.name, input }); });
+    }
+    const txt = msg && Array.isArray(msg.content) ? msg.content.map(p => p.text || "").join("") : (resp && (resp.text || msg && typeof msg.content === "string" && msg.content)) || (msg ? "" : String(resp || ""));
+    if (txt) onText(txt); return;
+  }
+  for await (const part of resp) {
+    if (signal.aborted) break;
+    if (!part) continue;
+    if (part.type === "error") throw new Error(part.message || "stream error");
+    if (part.type === "tool_use" && onTool) { onTool({ id: part.id, name: part.name, input: part.input || {} }); continue; }
+    if (typeof part.text === "string" && part.type !== "reasoning") onText(part.text);
+  }
+}
+
+function thinkingRow(label) {
+  renderMessages(); $("welcome").hidden = true; $("conversation").hidden = false;
+  const [r, body] = row("assistant");
+  const bubble = el("div", "bubble md");
+  const dots = el("div", "thinking"); dots.innerHTML = "<span></span><span></span><span></span>";
+  const em = el("em", null, label); dots.appendChild(em);
+  bubble.appendChild(dots); body.appendChild(bubble); $("messages").appendChild(r); scrollDown(true);
+  return { bubble, body, setLabel: s => em.textContent = s };
+}
+function startBusy() { busy = true; controller = new AbortController(); setSendState(); }
+function endBusy(c) { busy = false; controller = null; setSendState(); c.updated = Date.now(); save(); if (currentId === c.id) { renderMessages(); scrollDown(); } renderHistory(); }
+
+async function runAgent(c, model, useTools, onText, addStep, signal) {
+  const messages = buildMessages(c);
+  const maxSteps = settings.deep ? 14 : 8;
+  for (let step = 0; step <= maxSteps; step++) {
+    const calls = []; let stepText = "";
+    const opts = { model, stream: true, signal };
+    if (useTools) opts.tools = TOOL_DEFS;
+    if (useTools && step === maxSteps) messages.push({ role: "user", content: "(Answer now using the information gathered. Do not call more tools.)" });
+    await streamChat([messages, opts], s => { stepText += s; onText(s); }, signal, tc => calls.push(tc));
+    if (!calls.length || signal.aborted || step === maxSteps) return;
+    if (stepText.trim()) onText("\n\n");
+    messages.push({ role: "assistant", content: stepText, tool_calls: calls.map(tc => ({ id: tc.id, type: "function", function: { name: tc.name, arguments: JSON.stringify(tc.input || {}) } })) });
+    const results = await Promise.all(calls.map(tc => runTool(tc.name, tc.input || {}, addStep)));
+    if (signal.aborted) return;
+    calls.forEach((tc, i) => messages.push({ role: "tool", tool_call_id: tc.id, content: results[i] }));
+  }
+}
+
+async function ask(c) {
+  startBusy();
+  const ui = thinkingRow(t("thinking"));
+  const signal = controller.signal;
+  let text = "", frame = 0, error = null, usedModel = settings.model;
+  const steps = [];
+  const stepsBox = el("details", "steps"); stepsBox.open = true; stepsBox.hidden = true;
+  ui.bubble.parentNode.insertBefore(stepsBox, ui.bubble);
+  const addStep = st => { steps.push(st); renderSteps(stepsBox, steps); ui.setLabel(st.label); scrollDown(); return st; };
+  addStep.refresh = () => renderSteps(stepsBox, steps);
+  const paint = () => { frame = 0; renderMarkdown(ui.bubble, text); ui.bubble.classList.add("cursor"); scrollDown(); };
+  const onText = s => { text += s; if (!frame) frame = requestAnimationFrame(paint); };
+
+  // Attempts: chosen model (with internet tools) → same model without tools → media fallback → cheaper models.
+  const chain = MODELS.map(m => m.id); const start = chain.indexOf(settings.model);
+  const models = chain.slice(start < 0 ? 0 : start);
+  const lastUser = [...c.messages].reverse().find(m => m.role === "user");
+  const mediaPath = lastUser && (lastUser.atts || []).filter(a => a.path).map(a => a.path)[0];
+  const attempts = [];
+  models.forEach((m, i) => {
+    if (settings.web) attempts.push({ model: m, mode: "agent", tools: true });
+    attempts.push({ model: m, mode: "agent", tools: false });
+    if (i === 0 && mediaPath) attempts.push({ model: m, mode: "media" });
+  });
+
+  for (const at of attempts) {
+    if (signal.aborted) break;
+    try {
+      usedModel = at.model;
+      if (at.mode === "agent") await runAgent(c, at.model, at.tools, onText, addStep, signal);
+      else {
+        const prompt = systemPrompt() + "\n\nUser: " + userContent(lastUser, false);
+        await streamChat([prompt, mediaPath, { model: at.model, stream: true, signal }], onText, signal);
+      }
+      error = null; break;
+    } catch (e) {
+      if (signal.aborted) break;
+      error = e; console.warn("NOVA attempt failed:", at, e);
+      if (text || isFatal(e)) break;
+      const next = attempts[attempts.indexOf(at) + 1];
+      if (next && next.model !== at.model) toast(`${t("switched")} ${modelTag(next.model)}`);
+    }
+  }
+  if (frame) cancelAnimationFrame(frame);
+  steps.forEach(st => st.live = false);
+  const savedSteps = steps.map(({ icon, label, url, fail }) => ({ icon, label, url, fail }));
+  if (signal.aborted && text) text += "\n\n" + t("stopped");
+  if (text && !error) c.messages.push({ role: "assistant", text, model: usedModel, steps: savedSteps, at: Date.now() });
+  else if (error || !signal.aborted) c.messages.push({ role: "assistant", text: (text ? text + "\n\n" : "") + friendlyError(error), error: true, steps: savedSteps, at: Date.now() });
+  endBusy(c);
+}
+
+async function draw(c, prompt) {
+  startBusy();
+  thinkingRow(t("drawing"));
+  try {
+    const img = await puter.ai.txt2img(prompt);
+    if (controller.signal.aborted) throw new Error("aborted");
+    let src = img && (img.src || String(img));
+    if (src && src.startsWith("data:") && src.length > 900000) { try { src = await toDataURL(await shrink(await (await fetch(src)).blob(), 1024, 0.88)); } catch {} }
+    if (!src) throw new Error("no image");
+    c.messages.push({ role: "assistant", text: t("genCaption"), image: { src, prompt }, at: Date.now() });
+  } catch (e) {
+    if (!controller.signal.aborted) { console.warn("NOVA image failed:", e); c.messages.push({ role: "assistant", text: isFatal(e) ? friendlyError(e) : t("errImage"), error: true, at: Date.now() }); }
+  }
+  endBusy(c);
+}
+
+function stop() { if (controller) controller.abort(); if (busy && !controller) busy = false; }
+function regenerate() {
+  const c = current(); if (!c || busy) return;
+  const last = c.messages[c.messages.length - 1];
+  if (last && last.role === "assistant") c.messages.pop();
+  const u = [...c.messages].reverse().find(m => m.role === "user"); if (!u) return;
+  save(); u.mode === "image" ? draw(c, u.text) : ask(c);
+}
+function editLast() {
+  const c = current(); if (!c || busy) return;
+  let i = c.messages.length - 1; while (i >= 0 && c.messages[i].role !== "user") i--;
+  if (i < 0) return;
+  const u = c.messages[i]; c.messages.splice(i);
+  $("input").value = u.text || ""; autoGrow(); save(); renderMessages(); $("input").focus();
+}
+
+/* ===================== Sending ===================== */
+async function send(textArg) {
+  if (busy) { stop(); return; }
+  const text = (textArg ?? $("input").value).trim();
+  if (!text && !pending.length) return;
+  if (!(await ensureSignIn())) return;
+  const c = current() || createChat();
+  const atts = pending; pending = []; renderPending();
+  const mode = imageMode && text ? "image" : "chat";
+  const msg = { role: "user", text, at: Date.now(), mode, atts: atts.map(a => ({ kind: a.kind, name: a.name, thumb: a.thumb, text: a.text })) };
+  c.messages.push(msg);
+  if (c.messages.length === 1) { const base = text || atts[0].name; c.title = base.slice(0, 42) + (base.length > 42 ? "…" : ""); }
+  c.updated = Date.now(); save();
+  $("input").value = ""; autoGrow(); renderHistory();
+  if (mode === "image") { setImageMode(false); return draw(c, text); }
+
+  // Upload images/files to Puter storage so the model can read them.
+  const toUpload = atts.map((a, i) => [a, msg.atts[i]]).filter(([a]) => a.blob);
+  if (toUpload.length) {
+    startBusy(); const ui = thinkingRow(t("uploading"));
+    try { for (const [a, saved] of toUpload) saved.path = await upload(a.blob, a.name); }
+    catch (e) { console.warn("upload failed", e); toast(t("errUpload")); }
+    busy = false; controller = null; ui.bubble.closest(".msg").remove(); save();
+  }
+  await ask(c);
+}
+function setSendState() {
+  const s = $("send");
+  if (busy) { s.disabled = false; s.classList.add("stop"); s.textContent = "■"; s.setAttribute("aria-label", "Stop"); }
+  else { s.classList.remove("stop"); s.textContent = imageMode ? "🎨" : "↑"; s.setAttribute("aria-label", "Send"); s.disabled = !$("input").value.trim() && !pending.length; }
+}
+function autoGrow() { const i = $("input"); i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 180) + "px"; setSendState(); }
+function setImageMode(on) {
+  imageMode = on; $("drawBtn").classList.toggle("on", on); $("composer").classList.toggle("imgmode", on); $("modePill").hidden = !on;
+  if (on && pending.length) { pending = []; renderPending(); }
+  setPlaceholder(); setSendState(); if (on) $("input").focus();
+}
+
+/* ===================== Voice ===================== */
+function voiceUI(on, msg) { $("voiceBtn").classList.toggle("rec", on); if (msg) toast(msg); }
+function insertText(s) { s = (s || "").trim(); if (!s) { toast(t("voiceEmpty")); return; } const i = $("input"); i.value = (i.value ? i.value.trimEnd() + " " : "") + s; autoGrow(); i.focus(); }
+async function voice() {
+  if (recognition) { recognition.stop(); return; }
+  if (recorder) { recorder.stop(); return; }
+  if (SR && window.isSecureContext) return liveDictation();
+  return recordAudio();
+}
+function liveDictation() {
+  recognition = new SR();
+  recognition.lang = lang() === "ar" ? "ar-SA" : "en-US";
+  recognition.interimResults = true; recognition.continuous = true;
+  const base = $("input").value; let finalText = "", failed = false;
+  recognition.onresult = ev => {
+    let interim = "";
+    for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript; }
+    $("input").value = (base ? base.trimEnd() + " " : "") + finalText + interim; autoGrow();
+  };
+  recognition.onerror = e => { failed = ["not-allowed", "service-not-allowed", "network", "audio-capture", "language-not-supported"].includes(e.error); };
+  recognition.onend = () => { recognition = null; voiceUI(false); if (failed) recordAudio(); };
+  try { recognition.start(); voiceUI(true, t("listening")); } catch { recognition = null; recordAudio(); }
+}
+async function recordAudio() {
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) { $("audioInput").value = ""; $("audioInput").click(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { toast(t("voiceFail")); $("audioInput").value = ""; $("audioInput").click(); return; }
+  const chunks = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+  recorder.onstop = () => { stream.getTracks().forEach(tr => tr.stop()); recorder = null; voiceUI(false); transcribe(new Blob(chunks, { type: chunks[0] ? chunks[0].type : "audio/webm" })); };
+  recorder.start(); voiceUI(true, t("recording"));
+}
+async function transcribe(blob) {
+  if (!blob || blob.size < 1200) { toast(t("voiceEmpty")); return; }
+  if (!(await ensureSignIn())) return;
+  toast(t("transcribing"));
+  try {
+    const r = await puter.ai.speech2txt(blob, { language: lang() === "ar" ? "ar" : "en" });
+    insertText(typeof r === "string" ? r : r && r.text);
+  } catch (e) { console.warn("speech2txt failed", e); toast(friendlyError(e)); }
+}
+function speak(m, btn) {
+  const synth = window.speechSynthesis; if (!synth) return;
+  if (speaking === m) { synth.cancel(); speaking = null; btn.textContent = t("speak"); btn.classList.remove("on"); return; }
+  synth.cancel();
+  const plain = m.text.replace(/```[\s\S]*?```/g, " ").replace(/[#*_`>|~-]+/g, " ").replace(/\[(.*?)\]\(.*?\)/g, "$1");
+  const u = new SpeechSynthesisUtterance(plain);
+  u.lang = /[؀-ۿ]/.test(plain) ? "ar-SA" : "en-US";
+  u.onend = u.onerror = () => { if (speaking === m) { speaking = null; btn.textContent = t("speak"); btn.classList.remove("on"); } };
+  speaking = m; btn.textContent = t("stopSpeak"); btn.classList.add("on");
+  synth.speak(u);
+}
+
+/* ===================== Helpers ===================== */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch {} ta.remove(); }
+  toast(t("copied"));
+}
+function toast(msg) { const e = $("toast"); e.textContent = msg; e.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => e.classList.remove("show"), 3400); }
+function openSide() { $("sidebar").classList.add("open"); $("scrim").hidden = false; }
+function closeSide() { $("sidebar").classList.remove("open"); $("scrim").hidden = true; }
+function openSettings() { closeSide(); $("settings").hidden = false; }
+function closeSettings() { $("settings").hidden = true; }
+
+/* ===================== Events ===================== */
+$("send").onclick = () => send();
+$("input").addEventListener("input", autoGrow);
+$("input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !isTouch) { e.preventDefault(); send(); } });
+$("input").addEventListener("paste", e => { const files = [...(e.clipboardData && e.clipboardData.files || [])]; if (files.length) { e.preventDefault(); addFiles(files); } });
+$("newChat").onclick = () => { if (busy) stop(); currentId = null; renderHistory(); renderMessages(); closeSide(); $("input").focus(); };
+$("search").addEventListener("input", e => { query = e.target.value; renderHistory(); });
+document.querySelectorAll(".sug").forEach(b => b.onclick = () => {
+  const s = b.dataset.s;
+  if (s === "s2") { $("photoInput").value = ""; $("photoInput").click(); }
+  else if (s === "s4") setImageMode(true);
+  else send(t(s + "p"));
+});
+$("model").onchange = e => { settings.model = e.target.value; saveSettings(); };
+$("status").onclick = () => { if (!signedIn()) ensureSignIn(); };
+$("accBtn").onclick = async () => { if ($("accBtn").dataset.signed) { try { puter.auth.signOut(); } catch {} updateAccount(); } else ensureSignIn(); };
+$("delCurrent").onclick = () => deleteChat(currentId);
+$("openSide").onclick = openSide; $("closeSide").onclick = closeSide; $("scrim").onclick = closeSide;
+$("openSettings").onclick = openSettings; $("settingsTop").onclick = openSettings;
+$("closeSettings").onclick = closeSettings; $("doneSettings").onclick = closeSettings;
+$("settings").onclick = e => { if (e.target === $("settings")) closeSettings(); };
+$("langSel").onchange = e => { settings.language = e.target.value; saveSettings(); applyLanguage(); };
+$("themeSel").onchange = e => { settings.theme = e.target.value; saveSettings(); applyTheme(); };
+$("styleSel").onchange = e => { settings.style = e.target.value; saveSettings(); };
+$("deleteAll").onclick = () => { if (!confirm(t("confirmDelete"))) return; if (busy) stop(); chats = []; currentId = null; save(); renderHistory(); renderMessages(); closeSettings(); toast(t("deleted")); };
+$("photoBtn").onclick = () => { $("photoInput").value = ""; $("photoInput").click(); };
+$("fileBtn").onclick = () => { $("fileInput").value = ""; $("fileInput").click(); };
+$("photoInput").onchange = e => addFiles(e.target.files, true);
+$("fileInput").onchange = e => addFiles(e.target.files);
+$("audioInput").onchange = e => { const f = e.target.files && e.target.files[0]; if (f) transcribe(f); };
+$("voiceBtn").onclick = voice;
+$("drawBtn").onclick = () => setImageMode(!imageMode);
+$("webBtn").onclick = () => { settings.web = !settings.web; if (!settings.web) settings.deep = false; saveSettings(); applyToggles(); toast(settings.web ? t("webOn") : t("webOff")); };
+$("deepBtn").onclick = () => { settings.deep = !settings.deep; if (settings.deep) settings.web = true; saveSettings(); applyToggles(); toast(settings.deep ? t("deepOn") : t("deepOff")); };
+$("modeX").onclick = () => setImageMode(false);
+$("bannerX").onclick = () => $("banner").hidden = true;
+$("viewer").onclick = () => { $("viewer").hidden = true; $("viewerImg").src = ""; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSettings(); closeSide(); $("viewer").hidden = true; } });
+window.addEventListener("online", updateAccount); window.addEventListener("offline", updateAccount);
+const ws = $("workspace");
+ws.addEventListener("dragover", e => e.preventDefault());
+ws.addEventListener("drop", e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+
+/* ===================== Start ===================== */
+applyTheme();
+if (chats.length) currentId = sorted()[0].id;
+applyLanguage();
+if (!hasPuter) banner(t("errNoPuter"), true);
+scrollDown(true); setSendState();
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
+})();
+</script>
+</body>
+</html>
