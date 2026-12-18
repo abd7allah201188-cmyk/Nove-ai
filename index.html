@@ -6,6 +6,13 @@
 <meta name="theme-color" content="#0b1020">
 <meta name="description" content="NOVA AI — a personal AI assistant that builds projects, searches the web and speaks 50 languages. Developed by Abdullah Adel Al-Salwi.">
 <meta name="author" content="Abdullah Adel Al-Salwi">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NOVA AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="NOVA AI">
 <title>NOVA AI</title>
 <link rel="preconnect" href="https://js.puter.com" crossorigin>
 <link rel="preconnect" href="https://api.puter.com" crossorigin>
@@ -77,6 +84,7 @@ button:disabled{cursor:default}
 .small-btn:hover{border-color:var(--accent)}
 .side-links{display:flex;gap:6px;margin-top:8px}
 .side-links button{flex:1}
+@media (display-mode: standalone){.topbar{padding-top:env(safe-area-inset-top);height:calc(56px + env(safe-area-inset-top));flex-basis:calc(56px + env(safe-area-inset-top))}}
 .scrim{position:fixed;inset:0;background:#0009;z-index:25}
 
 /* ---------- Main ---------- */
@@ -335,7 +343,7 @@ button:disabled{cursor:default}
       <div class="account-text"><strong id="accName"></strong><small id="accSub"></small></div>
       <button class="small-btn" id="accBtn"></button>
     </div>
-    <div class="side-links"><button class="small-btn" id="openSettings" data-i18n="settings"></button></div>
+    <div class="side-links"><button class="small-btn" id="installBtn" hidden>📲 <span data-i18n="install"></span></button><button class="small-btn" id="openSettings" data-i18n="settings"></button></div>
     <div class="credit" id="credit"></div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
@@ -485,7 +493,7 @@ const T = {
   project:"المشروع",openProject:"فتح المشروع",preview:"معاينة",files:"الملفات",fixErrors:"أصلحها",errorsFound:"خطأ في المعاينة",noPreview:"لا توجد صفحة ويب للمعاينة في هذا المشروع. افتح تبويب «الملفات».",zipped:"تم تنزيل المشروع",
   fixPrompt:"ظهرت هذه الأخطاء عند تشغيل المشروع في المعاينة. أصلحها وأعد كتابة الملفات التي تغيّرت كاملة:",
   privacyNote:"المحادثات تُحفظ في متصفحك على هذا الجهاز فقط. الرسائل والمرفقات تُرسل إلى خدمة Puter (وتُحفظ المرفقات في مساحة حسابك على Puter) لتوليد الردود. معاينة المشاريع تعمل في صندوق معزول لا يصل إلى محادثاتك. لا ترسل كلمات مرور أو معلومات حساسة.",analyzeDefault:"حلّل هذا المرفق واشرح ما فيه.",newChatTitle:"محادثة جديدة",imageLabel:"صورة",fileLabel:"ملف مرفق",genLabel:"صورة تم إنشاؤها",
-  pinned:"مثبّتة",pin:"تثبيت",unpin:"إلغاء التثبيت",rename:"إعادة تسمية",renamePrompt:"الاسم الجديد للمحادثة:",exportChat:"تصدير المحادثة",chatExported:"تم تصدير المحادثة",continue:"متابعة",continuePrompt:"تابع من حيث توقفت بالضبط، دون تكرار ما كتبته.",fontSize:"حجم الخط",fontDesc:"حجم نص الرسائل",fontS:"صغير",fontM:"متوسط",fontL:"كبير",enterSend:"Enter للإرسال",enterSendDesc:"عند الإيقاف: Enter ينزل سطرًا جديدًا",customTitle:"تعليمات مخصصة",customDesc:"عرّف NOVA بنفسك أو بطريقة الرد التي تفضّلها، وسيتذكرها في كل محادثة.",customPh:"مثال: اسمي عبدالله، طالب برمجة. أجبني بالعربية وبأمثلة عملية.",developedBy:"تطوير {name}",poweredBy:"يعمل بنماذج ذكاء اصطناعي عبر Puter",translating:"جارٍ إكمال ترجمة الواجهة…",editedNote:"عدّلتُ ملفات المشروع يدويًا في المحرر، وهذه نسخها الحالية:",edited:"معدَّل",device:"حجم الجوال"},
+  pinned:"مثبّتة",pin:"تثبيت",unpin:"إلغاء التثبيت",rename:"إعادة تسمية",renamePrompt:"الاسم الجديد للمحادثة:",exportChat:"تصدير المحادثة",chatExported:"تم تصدير المحادثة",continue:"متابعة",continuePrompt:"تابع من حيث توقفت بالضبط، دون تكرار ما كتبته.",fontSize:"حجم الخط",fontDesc:"حجم نص الرسائل",fontS:"صغير",fontM:"متوسط",fontL:"كبير",enterSend:"Enter للإرسال",enterSendDesc:"عند الإيقاف: Enter ينزل سطرًا جديدًا",customTitle:"تعليمات مخصصة",customDesc:"عرّف NOVA بنفسك أو بطريقة الرد التي تفضّلها، وسيتذكرها في كل محادثة.",customPh:"مثال: اسمي عبدالله، طالب برمجة. أجبني بالعربية وبأمثلة عملية.",developedBy:"تطوير {name}",poweredBy:"يعمل بنماذج ذكاء اصطناعي عبر Puter",translating:"جارٍ إكمال ترجمة الواجهة…",editedNote:"عدّلتُ ملفات المشروع يدويًا في المحرر، وهذه نسخها الحالية:",edited:"معدَّل",device:"حجم الجوال",install:"تثبيت التطبيق",installed:"تم تثبيت NOVA على جهازك 🎉",installIOS:"للتثبيت على iPhone: اضغط زر المشاركة ⬆️ في Safari ثم «إضافة إلى الشاشة الرئيسية».",installHow:"للتثبيت: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",updated:"تم تحديث NOVA إلى أحدث إصدار ✨"},
  en:{newChat:"New chat",search:"Search chats…",recent:"Chats",noChats:"No conversations",guest:"Not signed in",guestSub:"Sign in to power the AI",signIn:"Sign in",signOut:"Sign out",signedSub:"Puter account",settings:"Settings",workspaceSettings:"NOVA SETTINGS",language:"Interface language",languageDesc:"NOVA always replies in your message's language",appearance:"Appearance",appearanceDesc:"Dark or light",dark:"Dark",light:"Light",automatic:"Automatic",style:"Answer style",styleDesc:"Length and detail of replies",styleBalanced:"Balanced",styleShort:"Concise",styleDetailed:"Detailed",chatHistory:"Chat history",historyDesc:"Stored only in this browser",deleteAll:"Delete all",exportAll:"Export",importAll:"Import",exported:"Chats exported",imported:"Chats imported",importFail:"Invalid file",copyFail:"Couldn't copy",confirmDelete:"Delete all conversations? This can't be undone.",deleted:"All conversations deleted",deleteChat:"Delete chat",confirmDeleteChat:"Delete this conversation?",chatDeleted:"Conversation deleted",done:"Done",
   eyebrow:"PERSONAL INTELLIGENCE",greeting:"What can I help you",today:"with today?",welcomeText:"Builds complete sites and apps you can see running instantly, searches the web, analyzes photos and files, listens, and draws.",
   s1t:"Build an app",s1d:"A full project, running instantly",s1p:"Build me a beautiful, modern web app for daily tasks: add, edit and delete, categories, automatic saving in the browser, dark and light mode, and great on mobile.",
@@ -505,7 +513,7 @@ const T = {
   project:"Project",openProject:"Open project",preview:"Preview",files:"Files",fixErrors:"Fix them",errorsFound:"error(s) in preview",noPreview:"This project has no web page to preview. Open the Files tab.",zipped:"Project downloaded",
   fixPrompt:"These errors appeared when running the project in the preview. Fix them and rewrite every changed file in full:",
   privacyNote:"Chats are saved only in this browser on this device. Messages and attachments are sent to the Puter service (attachments are stored in your Puter account space) to generate replies. Project previews run in an isolated sandbox that can't reach your chats. Don't send passwords or sensitive data.",analyzeDefault:"Analyze this attachment and explain what it contains.",newChatTitle:"New conversation",imageLabel:"Image",fileLabel:"Attached file",genLabel:"Generated image",
-  pinned:"Pinned",pin:"Pin",unpin:"Unpin",rename:"Rename",renamePrompt:"New name for this chat:",exportChat:"Export chat",chatExported:"Chat exported",continue:"Continue",continuePrompt:"Continue exactly where you stopped, without repeating what you already wrote.",fontSize:"Text size",fontDesc:"Size of message text",fontS:"Small",fontM:"Medium",fontL:"Large",enterSend:"Enter to send",enterSendDesc:"When off, Enter adds a new line",customTitle:"Custom instructions",customDesc:"Tell NOVA about yourself or how you like answers; it remembers this in every chat.",customPh:"Example: I'm a programming student. Answer with practical examples.",developedBy:"Developed by {name}",poweredBy:"Powered by AI models through Puter",translating:"Completing the interface translation…",editedNote:"I edited project files by hand in the editor; here are their current versions:",edited:"edited",device:"Phone size"}
+  pinned:"Pinned",pin:"Pin",unpin:"Unpin",rename:"Rename",renamePrompt:"New name for this chat:",exportChat:"Export chat",chatExported:"Chat exported",continue:"Continue",continuePrompt:"Continue exactly where you stopped, without repeating what you already wrote.",fontSize:"Text size",fontDesc:"Size of message text",fontS:"Small",fontM:"Medium",fontL:"Large",enterSend:"Enter to send",enterSendDesc:"When off, Enter adds a new line",customTitle:"Custom instructions",customDesc:"Tell NOVA about yourself or how you like answers; it remembers this in every chat.",customPh:"Example: I'm a programming student. Answer with practical examples.",developedBy:"Developed by {name}",poweredBy:"Powered by AI models through Puter",translating:"Completing the interface translation…",editedNote:"I edited project files by hand in the editor; here are their current versions:",edited:"edited",device:"Phone size",install:"Install app",installed:"NOVA is installed on your device 🎉",installIOS:"To install on iPhone: tap Share ⬆️ in Safari, then “Add to Home Screen”.",installHow:"To install: open the browser menu ⋮, then “Install app” or “Add to Home screen”.",updated:"NOVA was updated to the newest version ✨"}
 };
 
 /* ============================ 50 languages ============================ */
@@ -1835,11 +1843,38 @@ $("toBottom").onclick = () => { ws.scrollTo({ top: ws.scrollHeight, behavior: "s
 ws.addEventListener("dragover", e => e.preventDefault());
 ws.addEventListener("drop", e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
 
+/* ============================ App (install, offline, shortcuts, sharing) ============================ */
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let installEvent = null;
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  const hadController = !!navigator.serviceWorker.controller;
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("NOVA: offline mode unavailable", e)));
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) toast(t("updated")); });
+}
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; $("installBtn").hidden = false; });
+window.addEventListener("appinstalled", () => { installEvent = null; $("installBtn").hidden = true; toast(t("installed")); });
+if (!standalone() && isIOS) $("installBtn").hidden = false;
+$("installBtn").onclick = async () => {
+  if (installEvent) { installEvent.prompt(); const r = await installEvent.userChoice.catch(() => null); if (r && r.outcome === "accepted") $("installBtn").hidden = true; installEvent = null; }
+  else toast(isIOS ? t("installIOS") : t("installHow"));
+};
+// Home-screen shortcuts (?new=1, &build=1) and text shared to NOVA from other apps (?text=…&url=…).
+function handleLaunch() {
+  const q = new URLSearchParams(location.search);
+  if (![...q.keys()].length) return;
+  if (q.get("new") === "1") { currentId = null; renderHistory(); renderMessages(); }
+  if (q.get("build") === "1" && !settings.build) { settings.build = true; saveSettings(); applyToggles(); }
+  const shared = [q.get("title"), q.get("text"), q.get("url")].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join("\n");
+  if (shared) { currentId = null; renderHistory(); renderMessages(); $("input").value = shared.slice(0, 20000); autoGrow(); $("input").focus(); }
+  history.replaceState(null, "", location.pathname);
+}
+
 /* ============================ Start ============================ */
 applyTheme(); applyFont(); applyLanguage(); setSendState();
 const domReady = new Promise(r => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", r, { once: true }) : r());
 const chatsLoaded = loadChats().then(list => { chats = list; if (chats.length) currentId = sorted()[0].id; });
-Promise.all([chatsLoaded, domReady]).then(() => { renderHistory(); renderMessages(); scrollDown(true); });
+Promise.all([chatsLoaded, domReady]).then(() => { renderHistory(); renderMessages(); scrollDown(true); handleLaunch(); });
 window.addEventListener("load", () => { if (!P()) updateAccount(); });
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
 })();
