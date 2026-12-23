@@ -1,27 +1,38 @@
-/* NOVA AI service worker: makes the app installable, fast to open, and able to open without internet.
-   The page itself is always fetched fresh when online, so new versions arrive immediately. */
-const CACHE = "nova-app-v6.1";
-const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
-const CDN = [
-  "https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js",
-  "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"
-];
+/* NOVA AI service worker: opens instantly from the saved copy, works without internet, updates quietly.
+   A new index.html is noticed in the background and the page is told, so nobody waits for a download. */
+const CACHE = "nova-app-v7.5";
+const PAGE = "./index.html";
+const SHELL = [PAGE, "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+const LIBS = /^https:\/\/cdn\.jsdelivr\.net\/npm\/codemirror@/; // the code editor: fixed version, safe to keep
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(SHELL);
-    await Promise.all(CDN.map(u => cache.add(new Request(u, { mode: "cors" })).catch(() => {})));
+    await cache.add(new Request(PAGE, { cache: "reload" }));
+    // A missing icon must not stop the app from installing.
+    await Promise.all(SHELL.slice(1).map(u => cache.add(new Request(u, { cache: "reload" })).catch(() => {})));
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+    for (const key of await caches.keys()) if (key.startsWith("nova-app-") && key !== CACHE) await caches.delete(key);
     await self.clients.claim();
   })());
 });
+
+// Asks the server for the page; "no-cache" costs almost nothing when it has not changed.
+async function refreshPage(notify) {
+  const res = await fetch(PAGE, { cache: "no-cache" });
+  if (!res.ok) return res;
+  const cache = await caches.open(CACHE), old = await cache.match(PAGE);
+  const fresh = await res.clone().text();
+  if (old && (await old.text()) === fresh) return res;
+  await cache.put(PAGE, res.clone());
+  if (old && notify) for (const c of await self.clients.matchAll({ type: "window" })) c.postMessage({ type: "nova-update" });
+  return res;
+}
 
 self.addEventListener("fetch", event => {
   const req = event.request;
@@ -29,30 +40,34 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    // The page: network first (always the newest version), saved copy when offline.
-    if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html")) {
+    const scope = new URL(self.registration.scope).pathname;
+    if (req.mode === "navigate" && (url.pathname === scope || url.pathname === scope + "index.html")) {
       event.respondWith((async () => {
-        try {
-          const res = await fetch(req, { cache: "no-store" });
-          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put("./index.html", copy)); }
-          return res;
-        } catch {
-          return (await caches.match("./index.html")) || (await caches.match("./")) || Response.error();
-        }
+        const hit = await (await caches.open(CACHE)).match(PAGE);
+        if (!hit) return refreshPage(false);
+        event.waitUntil(new Promise(r => setTimeout(r, 1500)).then(() => refreshPage(true)).catch(() => {}));
+        return hit;
       })());
       return;
     }
-    // Icons, manifest: saved copy first, refreshed in the background.
+    if (!url.pathname.startsWith(scope) || req.mode === "navigate") return;
+    // Icons and manifest: saved copy first, refreshed in the background.
     event.respondWith((async () => {
-      const hit = await caches.match(req);
-      const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }).catch(() => hit);
-      return hit || net;
+      const cache = await caches.open(CACHE), hit = await cache.match(req, { ignoreSearch: true });
+      const net = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()); return res; });
+      if (!hit) return net;
+      event.waitUntil(net.catch(() => {}));
+      return hit;
     })());
     return;
   }
-
-  // Markdown and sanitizer libraries: saved copy, so chats render offline. Everything else (AI, web) goes to the network.
-  if (CDN.includes(req.url)) {
-    event.respondWith(caches.match(req.url).then(hit => hit || fetch(req)));
+  if (LIBS.test(req.url)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE), hit = await cache.match(req.url);
+      if (hit) return hit;
+      const res = await fetch(req.url, { mode: "cors" });
+      if (res.ok) await cache.put(req.url, res.clone());
+      return res;
+    })());
   }
 });
