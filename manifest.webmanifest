@@ -1,0 +1,9 @@
+{
+  "name": "NOVA AI",
+  "short_name": "NOVA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "description": "Personal AI assistant prototype"
+}
