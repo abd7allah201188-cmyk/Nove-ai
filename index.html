@@ -683,6 +683,37 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
 .qz-why{margin:14px 4px;line-height:1.75;color:var(--soft)}.qz-next{display:block;width:100%;min-height:52px;margin-top:10px;font-size:16.5px}
 .qz-score{font-size:76px;font-weight:800;text-align:center;line-height:1.1;margin-top:6vh}.qz-word{text-align:center;font-size:18px;color:var(--soft);margin:8px 0 26px}
 .tabs button{font-size:11.5px;letter-spacing:-.1px}
+
+/* ===== v9: a dark top, one rounded sheet, one message pill ===== */
+:root{--top:#0c0c0b;--bg:#191918;--panel:#222221;--panel2:#2e2e2c;--hover:#363634;--line:#30302e;--sel:#6fa8ff}[data-theme="light"]{--top:#ece9e1;--bg:#faf9f5;--panel:#fff;--panel2:#f0eee6;--hover:#e8e5db;--line:#e2dfd5;--sel:#1f63d0}
+body,.app,.main,.topbar,.lite .topbar{background:var(--top)}.main{background-image:none!important}
+.topbar{height:64px;flex-basis:64px;padding:0 14px}.topbar .icon-btn{width:46px;height:46px;background:var(--panel2);border:0;color:var(--text)}.topbar .icon-btn.on{background:var(--text);color:var(--bg)}
+.sec-h{padding:4px 20px 18px;background:var(--top)}.sec-h h2{margin:0;font-size:33px;font-weight:750;letter-spacing:-.4px;line-height:1.25}.sec-h input{width:100%;margin-top:12px;height:46px;border:0;border-radius:23px;background:var(--panel2);color:var(--text);padding:0 18px;font-size:16px;outline:none}
+.workspace,.view{background:var(--bg);border-radius:30px 30px 0 0;border-top:1px solid var(--line)}
+.main::after{content:"";position:absolute;inset:auto 0 0;height:190px;background:var(--bg);z-index:-1}.composer-area,.foot,.tabs{background:var(--bg)}.composer-area{width:100%;max-width:none;padding-inline:max(8px,calc(50% - 410px))}
+.view .view-inner{padding-top:20px}.view .side-label{font-size:15px;margin:6px 6px 8px;text-transform:none;letter-spacing:0}
+.foot{position:relative;flex:0 0 auto;padding:6px max(14px,calc(50% - 360px)) 8px}.foot .plus-menu{inset-inline-start:14px}
+.pill{display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line2);background:var(--panel);border-radius:32px;padding:8px}.pill textarea{flex:1;min-width:0;border:0;background:none;color:var(--text);outline:none;resize:none;font-size:16.5px;line-height:1.5;padding:10px 4px;max-height:160px;height:45px}.pill .cb.rec{background:#e5484d;color:#fff}
+.fab{display:flex;align-items:center;gap:10px;margin-inline-start:auto;border:0;border-radius:32px;background:var(--text);color:var(--bg);font-size:17px;font-weight:650;min-height:58px;padding:0 24px;box-shadow:0 6px 22px #0006}
+.foot .m-progress{margin:0 8px 10px}.foot .pending{margin-bottom:8px}
+.proj-grid{display:block}.pcard{display:flex;flex-direction:row;align-items:center;border:0;background:none;border-radius:0;overflow:visible}.pcard:hover{transform:none;box-shadow:none}.pc-open{flex:1;min-width:0;border:0;background:none;color:var(--text);text-align:start;padding:14px 6px;display:flex}.pc-open b,.g-cap b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc-open small,.g-cap small{color:var(--muted);font-size:13.5px}.more{border:0;background:none;color:var(--muted)}
+.sp-row{border-bottom:0;padding:16px 6px}.sp-row b{font-size:17.5px}div.sp-empty small{max-width:300px;font-size:15.5px}
+.gallery{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}.gallery .sp-empty{grid-column:1/-1}.g-item{margin:0;border:1px solid var(--line2);border-radius:28px;padding:7px;background:var(--panel);box-shadow:none}.g-pic{height:210px;border-radius:21px;overflow:hidden;background:var(--panel2)}.g-item .g-pic img,.g-item .g-pic video{width:100%;height:100%;object-fit:cover}.g-item .g-pic video{object-fit:contain}
+.g-page{display:block;position:relative;width:100%;height:100%;border:0;padding:0;background:#fff;overflow:hidden}.g-page iframe{position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:0 0;pointer-events:none}.g-cap{display:flex;align-items:center;gap:6px;padding:12px 10px 8px}
+.pg{position:absolute;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}.pg-h{display:flex;align-items:center;gap:6px;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;background:var(--top)}.pg-h b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;padding:0 6px}.pg-h .icon-btn{width:44px;height:44px;border:0;background:var(--panel2);color:var(--text)}[dir="rtl"] #pgBack svg,[dir="rtl"] .bk svg{transform:scaleX(-1)}
+#pgFrame{flex:1;min-height:0;width:100%;border:0;background:#fff}#pgState{display:block;color:var(--muted);padding:0 10px 6px;font-size:13.5px}#pgState:empty{display:none}.pg .foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#pgGo.stop{animation:recpulse 1.2s infinite}
+.bs-dim{position:absolute;inset:0;background:#000a;z-index:50}.bs{position:absolute;inset:auto 0 0;margin:0 auto;max-width:620px;max-height:88%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:32px 32px 0 0;border-top:1px solid var(--line2);z-index:51;padding:14px 12px calc(18px + env(safe-area-inset-bottom));animation:bsIn .2s ease-out}@keyframes bsIn{from{transform:translateY(40px);opacity:0}}@media(prefers-reduced-motion:reduce){.bs{animation:none}}
+.bs-h{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;margin-bottom:12px}.bs-h b{text-align:center;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bs-h .icon-btn{width:46px;height:46px;border:0;background:none;color:var(--text)}
+.bs-g{border-radius:22px;overflow:hidden;margin-bottom:12px;display:grid;gap:2px}.bs .lv,.bs-row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 16px;border:0;border-radius:4px;background:var(--panel);color:var(--text);text-align:start}.bs-row b{flex:1;min-width:0;font-size:17px;font-weight:550;overflow:hidden;text-overflow:ellipsis}.bs-row b em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--panel2);border-radius:99px;padding:3px 10px;margin-inline-start:10px}.bs-row small{color:var(--muted);font-size:15px;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs-row.on b,.bs .lv.on b,.bs .lv.on small,.bs .lv em,.ck{color:var(--sel)}.ck{font-style:normal;font-size:20px;font-weight:700}.go{width:9px;height:9px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg);flex:0 0 9px}[dir="rtl"] .go{transform:rotate(-135deg)}.bs-row.bad{color:#ff7b7b}[data-theme="light"] .bs-row.bad{color:#c62828}.bs-note{color:var(--muted);font-size:14px;line-height:1.6;margin:2px 10px 6px}.bs .lv .lv-t small{font-size:13.5px}
+#lvlEff{color:var(--muted);font-weight:500;margin-inline-start:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lvlEff:empty{display:none}
+.sd-grade{min-height:44px;background:var(--panel2);border:0}
+[dir="rtl"] textarea:placeholder-shown,[dir="rtl"] input:placeholder-shown{direction:rtl}.sd-grade{padding-inline:16px 12px}
+.bs-row b,.bs-row small,.bs-h b,.pc-open b,.g-cap b,.sp-row b{line-height:1.75}@media(max-width:480px){#lvlEff{display:none}}
+/* answers that are easy to scan */
+.assistant .md{line-height:1.8}.md>*:first-child{margin-top:0}.md p{margin:0 0 1em}.md h1,.md h2,.md h3{font-weight:750;margin:1.5em 0 .55em}.md h1{font-size:1.42em}.md h2{font-size:1.28em}.md h3{font-size:1.12em}.md li{margin:.5em 0;padding-inline-start:.2em}.md li::marker{color:var(--sel);font-weight:700}.md ul,.md ol{margin-bottom:1.1em}
+.md table{width:fit-content;max-width:100%;border:1px solid var(--line2);border-radius:14px;font-size:14.5px;border-collapse:separate;border-spacing:0}.md th,.md td{border:0;border-bottom:1px solid var(--line);padding:10px 13px;vertical-align:top;min-width:84px}.md tr:last-child td{border-bottom:0}.md th{font-weight:700;color:var(--text)}
+@media (max-height:560px){.sec-h{padding-bottom:10px}.sec-h h2{font-size:25px}.topbar{height:54px;flex-basis:54px}}
 </style>
 </head>
 <body>
@@ -720,9 +751,11 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
         <button class="icon-btn chat-only" id="exportChat" aria-label="Export chat" hidden>⤓</button>
         <button class="icon-btn del chat-only" id="delCurrent" aria-label="Delete chat" hidden>🗑</button>
         <button class="icon-btn" id="settingsTop" aria-label="Settings">⚙</button>
-        <button class="icon-btn new-top" id="newTop" aria-label="New chat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button class="icon-btn" id="findBtn" aria-label="Search" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <button class="icon-btn new-top chat-only" id="newTop" aria-label="New chat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
       </div>
     </header>
+    <div class="sec-h" id="secH" hidden><h2 id="secT"></h2><input id="findQ" type="search" dir="auto" autocomplete="off" hidden></div>
 
     <section class="workspace" id="workspace">
       <div class="banner" id="banner" hidden><p id="bannerText"></p><button id="bannerX" aria-label="Close">×</button></div>
@@ -736,9 +769,8 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
     </section>
     <section class="view" id="studyView" hidden>
       <div class="view-inner slim" id="sdHome">
-        <div class="view-head"><h2 data-i18n="navStudy"></h2><select id="sdGrade" class="sd-grade"></select></div>
-        <div class="box main"><div class="pending" id="sdPics" hidden></div><textarea id="sdText" rows="3" dir="auto"></textarea>
-          <div class="box-row"><button class="cb" id="sdCam" aria-label="Camera"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5a2 2 0 0 1 2-2h1.8L9.3 4.5h5.4l1.5 2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.7" r="3.3"/></svg></button><button class="cb" id="sdPic" aria-label="Photos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><circle cx="14.8" cy="9.2" r="1.7"/><path d="m4.5 16.5 4.3-4.3 6.7 7.3"/></svg></button></div>
+                <div class="box main"><div class="pending" id="sdPics" hidden></div><textarea id="sdText" rows="3" dir="auto"></textarea>
+          <div class="box-row"><button class="cb" id="sdCam" aria-label="Camera"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5a2 2 0 0 1 2-2h1.8L9.3 4.5h5.4l1.5 2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.7" r="3.3"/></svg></button><button class="cb" id="sdPic" aria-label="Photos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><circle cx="14.8" cy="9.2" r="1.7"/><path d="m4.5 16.5 4.3-4.3 6.7 7.3"/></svg></button><span class="grow"></span><select id="sdGrade" class="sd-grade"></select></div>
           <div class="sd-acts"><button id="sdExplain" data-i18n="sdExplain"></button><button id="sdSolve" data-i18n="sdSolve"></button><button id="sdQuiz"></button></div>
         </div>
         <div id="sdList"></div>
@@ -752,7 +784,6 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
     </section>
     <section class="view" id="projectsView" hidden>
       <div class="view-inner slim" id="spHome">
-        <div class="view-head"><h2 data-i18n="navProjects"></h2><button class="round" id="newProject" aria-label="New project"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
         <form class="box" id="spForm" hidden><input id="spName" maxlength="80" dir="auto" autocomplete="off"><textarea id="spGoal" rows="3" dir="auto"></textarea><div class="box-row"><button type="button" class="small-btn" id="spCancel" data-i18n="cancel"></button><span class="grow"></span><button class="primary" data-i18n="createSp"></button></div></form>
         <div id="spList"></div>
       </div>
@@ -769,31 +800,27 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
       <input type="file" id="spFile" hidden multiple>
     </section>
     <section class="view" id="createView" hidden>
-      <div class="view-inner slim">
-        <div class="view-head"><h2 data-i18n="navCreate"></h2></div>
-        <div class="box main"><textarea id="cPrompt" rows="3" dir="auto"></textarea>
-          <div class="box-row"><button class="cb" id="cPlus" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="grow"></span><button class="send" id="cGo" aria-label="Build"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
-          <div class="plus-menu down" id="cMenu" hidden></div>
-        </div>
-        <div class="proj-grid" id="projGrid"></div>
-      </div>
+      <div class="view-inner slim"><div class="proj-grid" id="projGrid"></div></div>
       <input type="file" id="projImport" hidden multiple>
     </section>
     <section class="view" id="studioView" hidden>
-      <div class="view-inner slim">
-        <div class="view-head"><h2 data-i18n="navStudio"></h2><div class="seg" id="mKind"><button data-k="image" class="on" data-i18n="kImage"></button><button data-k="video" data-i18n="kVideo"></button></div></div>
-        <div class="box main"><textarea id="mPrompt" rows="3" dir="auto"></textarea>
-          <div class="box-row"><button class="cb" id="mMore" aria-label="Options" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button><span class="grow"></span><button class="send" id="mGo" aria-label="Create"></button></div>
-          <div class="m-progress" id="mProg" hidden><div class="bar"><i id="mBar"></i></div><small id="mProgText"></small></div>
-          <div id="mOpts" hidden>
-            <div class="opt-row"><small data-i18n="ratio"></small><div class="chips" id="mRatio"></div></div>
-            <div class="opt-row"><small data-i18n="mStyleL"></small><div class="chips" id="mStyle"></div></div>
-            <div class="opt-row" id="mDurRow" hidden><small data-i18n="duration"></small><div class="chips" id="mDur"></div></div>
-            <div class="m-actions"><button class="small-btn" id="mEnhance" data-i18n="enhance"></button></div>
-          </div>
-        </div>
-        <div class="gallery" id="gallery"></div>
-      </div>
+      <div class="view-inner slim"><div class="gallery" id="gallery"></div></div>
+      <input type="file" id="stFile" hidden multiple>
+    </section>
+    <div class="foot" id="projFoot" hidden><button class="fab" id="newProject"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="newProject"></span></button></div>
+    <div class="foot" id="codeFoot" hidden>
+      <div class="pill"><button class="cb" id="cPlus" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="cPrompt" rows="1" dir="auto"></textarea><button class="cb" id="cMic" aria-label="Dictate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="cGo" aria-label="Build"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+      <div class="plus-menu" id="cMenu" hidden></div>
+    </div>
+    <div class="foot" id="studioFoot" hidden>
+      <div class="m-progress" id="mProg" hidden><div class="bar"><i id="mBar"></i></div><small id="mProgText"></small></div>
+      <div class="pending" id="stAtts" hidden></div>
+      <div class="pill"><button class="cb" id="stPlus" aria-label="Add photo or file"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><textarea id="mPrompt" rows="1" dir="auto"></textarea><button class="cb" id="mMic" aria-label="Dictate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="mGo" aria-label="Create"></button></div>
+    </div>
+    <section class="pg" id="pgView" hidden>
+      <div class="pg-h"><button class="icon-btn" id="pgBack" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b id="pgTitle" dir="auto"></b><button class="small-btn" id="pgFix" data-i18n="pgFix" hidden></button><button class="icon-btn" id="pgUndo" aria-label="Undo" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4"/><path d="M4 9h9.5a5.5 5.5 0 0 1 0 11H9"/></svg></button><button class="icon-btn" id="pgMore" aria-label="More"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="2.8"/></svg></button></div>
+      <iframe id="pgFrame" title="Result" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-pointer-lock allow-downloads"></iframe>
+      <div class="foot"><small id="pgState" role="status"></small><div class="pill"><textarea id="pgAsk" rows="1" dir="auto"></textarea><button class="cb" id="pgMic" aria-label="Dictate"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" id="pgGo" aria-label="Change"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div></div>
     </section>
     <button class="to-bottom" id="toBottom" aria-label="Scroll down" hidden>↓</button>
 
@@ -804,13 +831,12 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
         <textarea id="input" rows="1" dir="auto"></textarea>
         <div class="composer-row">
           <button class="cb" id="plusBtn" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-          <button class="mpill" id="lvlBtn" aria-haspopup="true" aria-expanded="false"><span id="lvlIcon"></span><span id="lvlName" dir="ltr"></span></button>
+          <button class="mpill" id="lvlBtn" aria-haspopup="true" aria-expanded="false"><span id="lvlIcon"></span><span id="lvlName" dir="ltr"></span><small id="lvlEff"></small></button>
           <span class="grow"></span>
           <button class="cb" id="talkBtn" aria-label="Voice conversation"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button>
           <button class="cb" id="voiceBtn" aria-label="Dictate"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
           <button class="send" id="send" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </div>
-        <div class="plus-menu lvl-menu" id="lvlMenu" hidden></div>
         <div class="plus-menu" id="plusMenu" hidden>
           <div id="pmMain">
             <button class="pm-row" id="camBtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5a2 2 0 0 1 2-2h1.8L9.3 4.5h5.4l1.5 2H18a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.7" r="3.3"/></svg><b data-i18n="camera"></b></button>
@@ -836,6 +862,7 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
       <input type="file" id="audioInput" hidden accept="audio/*" capture>
       <input type="file" id="importInput" hidden accept="application/json,.json">
     </footer>
+    <div class="bs-dim" id="bsDim" hidden></div><div class="bs" id="lvlMenu" role="dialog" aria-modal="true" hidden></div>
     <nav class="tabs" id="navSeg">
       <button data-view="chat" class="on"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/></svg><span data-i18n="navChat"></span></button>
       <button data-view="study"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 2.5 9.5 12 14l9.5-4.5Z"/><path d="M6.5 11.6V16c1.6 1.5 3.4 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.4M21.5 9.5V15"/></svg><span data-i18n="navStudy"></span></button>
@@ -910,12 +937,13 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
       <select id="styleSel"><option value="balanced" data-i18n="styleBalanced"></option><option value="short" data-i18n="styleShort"></option><option value="detailed" data-i18n="styleDetailed"></option></select></label>
     <label class="row"><span><b data-i18n="fontSize"></b><small data-i18n="fontDesc"></small></span>
       <select id="fontSel"><option value="s" data-i18n="fontS"></option><option value="m" data-i18n="fontM"></option><option value="l" data-i18n="fontL"></option></select></label>
+    <label class="row"><span><b data-i18n="openLast"></b><small data-i18n="openLastDesc"></small></span><input type="checkbox" class="switch" id="openLastSel"></label>
     <label class="row"><span><b data-i18n="enterSend"></b><small data-i18n="enterSendDesc"></small></span><input type="checkbox" class="switch" id="enterSel"></label>
     <div class="row col"><span><b data-i18n="customTitle"></b><small data-i18n="customDesc"></small></span><textarea id="customSel" rows="4" maxlength="2000" dir="auto"></textarea></div>
     <div class="row"><span><b data-i18n="chatHistory"></b><small data-i18n="historyDesc"></small></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="small-btn" id="exportAll" data-i18n="exportAll"></button><button class="small-btn" id="importAll" data-i18n="importAll"></button><button class="danger" id="deleteAll" data-i18n="deleteAll"></button></span></div>
-    <div class="about"><img class="mark" src="icon-192.png" alt=""><div><b>NOVA AI · v8.3</b><small class="dev" id="aboutDev"></small><small id="aboutInfo"></small><small data-i18n="poweredBy"></small></div></div>
+    <div class="about"><img class="mark" src="icon-192.png" alt=""><div><b>NOVA AI · v9.0</b><small class="dev" id="aboutDev"></small><small id="aboutInfo"></small><small data-i18n="poweredBy"></small></div></div>
     <div class="note" data-i18n="privacyNote"></div>
-    <div class="modal-foot"><span>NOVA AI · v8.3</span><button class="primary" id="doneSettings" data-i18n="done"></button></div>
+    <div class="modal-foot"><span>NOVA AI · v9.0</span><button class="primary" id="doneSettings" data-i18n="done"></button></div>
   </section>
 </div>
 <div class="viewer" id="viewer" hidden><img id="viewerImg" alt=""><button class="icon-btn" id="viewerX" aria-label="Close">×</button></div>
@@ -937,10 +965,10 @@ img.mark{background:none;object-fit:cover;box-shadow:none}
 "use strict";
 
 /* ============================ Config ============================ */
-const KEY_CHATS = "nova_v2_chats", KEY_SETTINGS = "nova_v2_settings", VERSION = "8.3";
+const KEY_CHATS = "nova_v2_chats", KEY_SETTINGS = "nova_v2_settings", VERSION = "9.0";
 const DEV_EN = "Abdullah Adel Al-Salwi", DEV_AR = "عبدالله عادل الصلوي";
 const devName = () => lang() === "ar" ? DEV_AR : DEV_EN;
-const MAX_CONTEXT = 30, MEDIA_TURNS = 4, MAX_ATTACH = 6, MAX_FILE_MB = 25, MAX_TEXT_CHARS = 150000;
+const MAX_CONTEXT = 30, MEDIA_TURNS = 2, MAX_ATTACH = 6, MAX_FILE_MB = 25, MAX_TEXT_CHARS = 150000;
 const MODELS = [
   { id: "claude-fable-5-2",  key: "mFable",  tag: "Fable 5.2" },
   { id: "claude-opus-5-5",   key: "mOpus",   tag: "Opus 5.5" },
@@ -953,7 +981,7 @@ const $ = id => document.getElementById(id);
 /* ============================ Text ============================ */
 const T = {
  ar:{newChat:"محادثة جديدة",search:"ابحث في المحادثات…",recent:"المحادثات",noChats:"لا توجد محادثات",guest:"غير مسجّل",guestSub:"سجّل الدخول لتشغيل الذكاء الاصطناعي",signIn:"دخول",signOut:"خروج",signedSub:"حساب Puter",settings:"الإعدادات",workspaceSettings:"إعدادات NOVA",language:"لغة الواجهة",languageDesc:"NOVA يرد دائمًا بلغة رسالتك",appearance:"المظهر",appearanceDesc:"داكن أو فاتح",dark:"داكن",light:"فاتح",automatic:"تلقائي",style:"أسلوب الإجابة",styleDesc:"طول وتفصيل الردود",styleBalanced:"متوازن",styleShort:"مختصر",styleDetailed:"مفصّل",chatHistory:"سجل المحادثات",historyDesc:"محفوظ في هذا المتصفح فقط",deleteAll:"حذف الكل",exportAll:"تصدير",importAll:"استيراد",exported:"تم تصدير المحادثات",imported:"تم استيراد المحادثات",importFail:"الملف غير صالح",copyFail:"تعذّر النسخ",confirmDelete:"حذف كل المحادثات؟ لا يمكن التراجع.",deleted:"تم حذف كل المحادثات",deleteChat:"حذف المحادثة",confirmDeleteChat:"حذف هذه المحادثة؟",chatDeleted:"تم حذف المحادثة",done:"تم",
-  lv_fastD:"رد فوري للأسئلة اليومية",lv_smartD:"الأفضل لأغلب الأشياء: قوي وسريع معًا",lv_codeD:"يبني المشروع، ثم يختبره ويصلح أخطاءه بنفسه",lv_maxD:"الأقوى: خبيران يفكّران ثم جواب مدقّق",lv_researchD:"يقرأ مواقع كثيرة ويكتب تقريرًا بالمصادر",exactModel:"نموذج محدد",autoByLevel:"تلقائي حسب مستوى القوة",tested:"اختبرت المشروع: لا أخطاء ✓",repairing:"وجدت خطأ في المشروع، أصلحه الآن…",experts:"خبيران يفكّران معًا",lookBack:"أراجع محادثاتنا السابقة",navCreate:"الأكواد",createTitle:"مشروع من الصفر",createPh:"مثال: موقع لمطعم يمني فيه قائمة طعام وأسعار وزر طلب بالواتساب",needIdea:"اكتب فكرة المشروع أولًا",startTitle:"كيف تريد تشغيل NOVA؟",startDesc:"اختر مرة واحدة فقط على هذا الجهاز.",startGemini:"⭐ Google Gemini",startGeminiD:"مجاني: تأخذ مفتاحك من Google وتلصقه مرة واحدة",startPuter:"Puter",startPuterD:"تسجيل دخول بحساب، بدون مفتاح",navStudy:"الدراسة",sdExplain:"اشرح لي",sdSolve:"حلّ معي",sdQuiz:"اختبرني",sdPh:"اكتب الدرس أو السؤال، أو صوّره من الكتاب",sdGrade:"الصف",sdUni:"جامعة",sdMaking:"يجهّز الأسئلة…",sdFail:"لم تكتمل الأسئلة. جرّب مرة أخرى.",sdNeed:"اكتب الدرس أو صوّره أولًا",sdReady:"اختبارك جاهز في قسم الدراسة",sdDel:"حذف هذا الاختبار؟",sdNext:"التالي",sdResult:"النتيجة",sdPerfect:"ممتاز! كلها صحيحة",sdGood:"أحسنت، بقي القليل",sdTry:"راجع أخطاءك ثم أعد المحاولة",sdWhy:"اشرح لي أخطائي",sdMine:"إجابتي",sdRight:"الصحيح",sdMore:"أسئلة جديدة",camera:"الكاميرا",connectors:"الموصلات",permission:"الإذن",permAsk:"اسألني أولًا",permQ:"هل تسمح لـ NOVA باستخدام هذه الأدوات؟",spInstr:"التعليمات",spName:"اسم المشروع",spInstrPh:"ماذا تريد من NOVA في هذا المشروع؟ مثال: أنا في الصف العاشر، اشرح لي ببساطة.",spEmpty:"اجمع محادثاتك وملفاتك وتعليماتك في مكان واحد",spDelQ:"حذف المشروع؟ تبقى محادثاته في القائمة.",spTextOnly:"تُقبل الملفات النصية فقط، حتى 20 ملفًا.",cancel:"إلغاء",createSp:"إنشاء",provGroq:"Groq — الأسرع (مفتاح مجاني)",provOpenAI:"OpenAI — ChatGPT (مفتاح)",puterHint:"Puter لا يحتاج مفتاحًا: اضغط «تسجيل الدخول» في القائمة الجانبية.",devInfo:"عمره 15 عامًا · من تعز، اليمن",morning:"صباح الخير",evening:"مساء الخير",helpQ:"كيف أساعدك اليوم؟",talkTitle:"محادثة صوتية",talkListen:"أستمع إليك…",talkThink:"أفكّر…",talkSpeak:"أتكلّم… (اضغط للمقاطعة)",talkEnd:"إنهاء",talkNo:"المحادثة الصوتية تحتاج متصفح Chrome",talkTap:"اضغط الدائرة وتكلّم",eyebrow:"ذكاء شخصي",greeting:"كيف يمكنني مساعدتك",today:"اليوم؟",welcomeText:"يبني لك مواقع وتطبيقات كاملة وتراها تعمل فورًا، يبحث في الإنترنت، يحلّل الصور والملفات، يسمعك، ويرسم.",
+  lv_fastD:"رد فوري للأسئلة اليومية",lv_smartD:"الأفضل لأغلب الأشياء: قوي وسريع معًا",lv_codeD:"يبني المشروع، ثم يختبره ويصلح أخطاءه بنفسه",lv_maxD:"الأقوى: خبيران يفكّران ثم جواب مدقّق",lv_researchD:"يقرأ مواقع كثيرة ويكتب تقريرًا بالمصادر",exactModel:"نموذج محدد",autoByLevel:"تلقائي حسب مستوى القوة",tested:"اختبرت المشروع: لا أخطاء ✓",repairing:"وجدت خطأ في المشروع، أصلحه الآن…",experts:"خبيران يفكّران معًا",lookBack:"أراجع محادثاتنا السابقة",navCreate:"الأكواد",createTitle:"مشروع من الصفر",createPh:"مثال: موقع لمطعم يمني فيه قائمة طعام وأسعار وزر طلب بالواتساب",needIdea:"اكتب فكرة المشروع أولًا",startTitle:"كيف تريد تشغيل NOVA؟",startDesc:"اختر مرة واحدة فقط على هذا الجهاز.",startGemini:"⭐ Google Gemini",startGeminiD:"مجاني: تأخذ مفتاحك من Google وتلصقه مرة واحدة",startPuter:"Puter",startPuterD:"تسجيل دخول بحساب، بدون مفتاح",stPh:"صف أي شيء وسأصنعه…",codePh:"ماذا نبني اليوم؟",findPh:"بحث",modelT:"النموذج",effortT:"الجهد",moreModels:"نماذج أخرى",effLow:"منخفض",effMedium:"متوسط",effHigh:"عالٍ",effMax:"أقصى",recTag:"موصى به",effNote:"الجهد الأعلى يعطي جوابًا أدق، لكنه أبطأ ويستهلك حصتك أسرع.",openLast:"فتح آخر محادثة",openLastDesc:"عند تشغيل التطبيق، بدل سؤال جديد",stThink:"يفهم فكرتك…",stBuild:"يصمّم…",stCheck:"يفحص النتيجة…",pgPh:"ماذا أغيّر فيه؟",pgPdf:"طباعة أو حفظ PDF",pgFix:"أصلح الخطأ",pgChanged:"✓ تم التعديل",noMatch:"لا توجد نتائج",recentL:"الأخيرة",more:"المزيد",delIt:"حذف",codeEmpty:"اكتب فكرتك في الأسفل، وسأبنيها وأختبرها لك",stEmpty:"اطلب أي شيء: عرض، مستند، صورة، شعار، لعبة، موقع، فيديو…",navStudy:"الدراسة",sdExplain:"اشرح لي",sdSolve:"حلّ معي",sdQuiz:"اختبرني",sdPh:"اكتب الدرس أو السؤال، أو صوّره من الكتاب",sdGrade:"الصف",sdUni:"جامعة",sdMaking:"يجهّز الأسئلة…",sdFail:"لم تكتمل الأسئلة. جرّب مرة أخرى.",sdNeed:"اكتب الدرس أو صوّره أولًا",sdReady:"اختبارك جاهز في قسم الدراسة",sdDel:"حذف هذا الاختبار؟",sdNext:"التالي",sdResult:"النتيجة",sdPerfect:"ممتاز! كلها صحيحة",sdGood:"أحسنت، بقي القليل",sdTry:"راجع أخطاءك ثم أعد المحاولة",sdWhy:"اشرح لي أخطائي",sdMine:"إجابتي",sdRight:"الصحيح",sdMore:"أسئلة جديدة",camera:"الكاميرا",connectors:"الموصلات",permission:"الإذن",permAsk:"اسألني أولًا",permQ:"هل تسمح لـ NOVA باستخدام هذه الأدوات؟",spInstr:"التعليمات",spName:"اسم المشروع",spInstrPh:"ماذا تريد من NOVA في هذا المشروع؟ مثال: أنا في الصف العاشر، اشرح لي ببساطة.",spEmpty:"اجمع محادثاتك وملفاتك وتعليماتك في مكان واحد",spDelQ:"حذف المشروع؟ تبقى محادثاته في القائمة.",spTextOnly:"تُقبل الملفات النصية فقط، حتى 20 ملفًا.",cancel:"إلغاء",createSp:"إنشاء",provGroq:"Groq — الأسرع (مفتاح مجاني)",provOpenAI:"OpenAI — ChatGPT (مفتاح)",puterHint:"Puter لا يحتاج مفتاحًا: اضغط «تسجيل الدخول» في القائمة الجانبية.",devInfo:"عمره 15 عامًا · من تعز، اليمن",morning:"صباح الخير",evening:"مساء الخير",helpQ:"كيف أساعدك اليوم؟",talkTitle:"محادثة صوتية",talkListen:"أستمع إليك…",talkThink:"أفكّر…",talkSpeak:"أتكلّم… (اضغط للمقاطعة)",talkEnd:"إنهاء",talkNo:"المحادثة الصوتية تحتاج متصفح Chrome",talkTap:"اضغط الدائرة وتكلّم",eyebrow:"ذكاء شخصي",greeting:"كيف يمكنني مساعدتك",today:"اليوم؟",welcomeText:"يبني لك مواقع وتطبيقات كاملة وتراها تعمل فورًا، يبحث في الإنترنت، يحلّل الصور والملفات، يسمعك، ويرسم.",
   s1t:"ابنِ تطبيقًا",s1d:"مشروع كامل تراه يعمل فورًا",s1p:"ابنِ لي تطبيق ويب جميل وعصري لإدارة المهام اليومية: إضافة وتعديل وحذف، تصنيفات، حفظ تلقائي في المتصفح، وضع داكن وفاتح، ويعمل ممتازًا على الجوال.",
   s2t:"حلّ من صورة",s2d:"صوّر سؤالًا أو درسًا",s3t:"أخبار اليوم",s3d:"يبحث في الإنترنت الآن",s3p:"ابحث في الإنترنت عن أهم أخبار التقنية والذكاء الاصطناعي اليوم، واعرض لي ملخصًا مرتبًا مع روابط المصادر.",
   s4t:"أنشئ صورة",s4d:"صف ما تريد وسأرسمه",
@@ -973,7 +1001,7 @@ const T = {
   privacyNote:"المحادثات تُحفظ في متصفحك على هذا الجهاز فقط. الرسائل والمرفقات تُرسل إلى خدمة Puter (وتُحفظ المرفقات في مساحة حسابك على Puter) لتوليد الردود. معاينة المشاريع تعمل في صندوق معزول لا يصل إلى محادثاتك. لا ترسل كلمات مرور أو معلومات حساسة.",analyzeDefault:"حلّل هذا المرفق واشرح ما فيه.",newChatTitle:"محادثة جديدة",imageLabel:"صورة",fileLabel:"ملف مرفق",genLabel:"صورة تم إنشاؤها",
   pinned:"مثبّتة",pin:"تثبيت",unpin:"إلغاء التثبيت",rename:"إعادة تسمية",renamePrompt:"الاسم الجديد للمحادثة:",exportChat:"تصدير المحادثة",chatExported:"تم تصدير المحادثة",continue:"متابعة",continuePrompt:"تابع من حيث توقفت بالضبط، دون تكرار ما كتبته.",fontSize:"حجم الخط",fontDesc:"حجم نص الرسائل",fontS:"صغير",fontM:"متوسط",fontL:"كبير",enterSend:"Enter للإرسال",enterSendDesc:"عند الإيقاف: Enter ينزل سطرًا جديدًا",customTitle:"تعليمات مخصصة",customDesc:"عرّف NOVA بنفسك أو بطريقة الرد التي تفضّلها، وسيتذكرها في كل محادثة.",customPh:"مثال: اسمي عبدالله، طالب برمجة. أجبني بالعربية وبأمثلة عملية.",developedBy:"تطوير {name}",poweredBy:"يعمل عبر Puter أو مفتاحك الخاص (Gemini · OpenRouter)",translating:"جارٍ إكمال ترجمة الواجهة…",editedNote:"عدّلتُ ملفات المشروع يدويًا في المحرر، وهذه نسخها الحالية:",edited:"معدَّل",device:"حجم الجوال",install:"تثبيت التطبيق",installed:"تم تثبيت NOVA على جهازك 🎉",installIOS:"للتثبيت على iPhone: اضغط زر المشاركة ⬆️ في Safari ثم «إضافة إلى الشاشة الرئيسية».",installHow:"للتثبيت: افتح قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",updated:"تم تحديث NOVA إلى أحدث إصدار ✨",provider:"مزوّد الذكاء الاصطناعي",providerDesc:"Puter يحتاج حسابًا ورصيدًا. مفتاح Google Gemini مجاني ويكفي للاستخدام اليومي.",provPuter:"Puter (حساب)",provGemini:"Google Gemini (مفتاح مجاني) ⭐",provOpenRouter:"OpenRouter (مفتاح)",keyGet:"احصل على مفتاح مجاني من {p}",keySave:"حفظ",keyNote:"المفتاح يُحفظ في هذا الجهاز فقط، ولا يُرسل إلا إلى المزوّد نفسه. لا تشاركه مع أحد.",keyChecking:"جارٍ التحقق من المفتاح…",keyOk:"المفتاح يعمل، يمكنك الدردشة الآن",keyBad:"المفتاح غير صحيح. انسخه كاملًا وحاول مجددًا.",keySaved:"تم حفظ المفتاح",keyUnchecked:"تعذّر التحقق الآن",keyRemoved:"تم حذف المفتاح",keyNeeded:"أضف المفتاح",keyAsk:"أضف مفتاحك المجاني في الإعدادات لتبدأ.",ownKey:"مفتاحك الخاص",errKey:"المزوّد رفض المفتاح. افتح الإعدادات وتأكد منه.",navChat:"المحادثة",navProjects:"المشاريع",navStudio:"الاستوديو",s5t:"اصنع فيديو",s5d:"من وصف إلى مشهد متحرك",s6t:"مشروع جديد",s6d:"ابدأ من قالب وطوّره بالكود",newProject:"مشروع جديد",startFrom:"ابدأ من",yourProjects:"مشاريعك",tplAI:"صِف فكرتك",tplAID:"NOVA يبنيه لك من الصفر",tplBlank:"صفحة فارغة",tplBlankD:"HTML + CSS + JS جاهزة",tplLanding:"موقع تعريفي",tplLandingD:"صفحة هبوط أنيقة ومتجاوبة",tplTodo:"تطبيق مهام",tplTodoD:"يحفظ المهام على الجهاز",tplGame:"لعبة",tplGameD:"لعبة Canvas قابلة للتطوير",tplImport:"استيراد ملفات",tplImportD:"افتح ملفات مشروع من جهازك",aiBuildPrefill:"ابنِ لي ",duplicate:"نسخ المشروع",projCopy:"(نسخة)",updatedAgo:"آخر تعديل",tabCode:"الكود",tabConsole:"الطرفية",newFile:"ملف جديد",newFilePrompt:"اسم الملف (مثال: about.html أو js/app.js):",fileExists:"يوجد ملف بهذا الاسم",badName:"اسم ملف غير صالح",renameFile:"إعادة تسمية الملف",renameFilePrompt:"الاسم الجديد للملف:",deleteFile:"حذف الملف",confirmDeleteFile:"حذف هذا الملف من المشروع؟",fullscreen:"ملء الشاشة",backToChat:"المحادثة",consoleEmpty:"لا توجد رسائل بعد. ما يكتبه مشروعك بـ console.log والأخطاء يظهر هنا.",clear:"مسح",projectFilesN:"ملفات",kImage:"صورة",kVideo:"فيديو",mPh:"صف ما تريد… مثال: مدينة مستقبلية عند الغروب، سيارات طائرة وأضواء نيون",mPhV:"صف المشهد… مثال: رائد فضاء يمشي على كوكب أحمر والكاميرا تقترب ببطء",ratio:"الأبعاد",mStyleL:"النمط",duration:"المدة",stNone:"بدون",stPhoto:"واقعي",stCine:"سينمائي",stAnime:"أنمي",st3d:"ثلاثي الأبعاد",stOil:"لوحة زيتية",stWater:"ألوان مائية",stPixel:"بكسل",enhance:"تحسين الوصف",enhancing:"جارٍ تحسين الوصف…",generate:"إنشاء",galleryEmpty:"ما تصنعه يظهر هنا ✨",useInChat:"استخدمها في المحادثة",stDraw:"جارٍ الرسم…",stScenes:"كتابة مشاهد الفيديو…",stImages:"رسم المشاهد ({n}/{m})…",stRender:"تحريك المشاهد وتسجيل الفيديو…",stVeo:"Veo يصنع الفيديو… قد يستغرق دقيقة أو أكثر",stCloud:"يُصنع الفيديو في السحابة…",mDone:"تم! أُضيف إلى المعرض ✨",mFail:"تعذّر الإنشاء الآن. جرّب وصفًا آخر أو أعد المحاولة بعد قليل.",needPrompt:"اكتب وصفًا أولًا",noRecorder:"متصفحك لا يدعم صنع الفيديو. جرّب Chrome.",confirmDeleteMedia:"حذف من المعرض؟",secs:"ث",stop:"إيقاف"},
  en:{newChat:"New chat",search:"Search chats…",recent:"Chats",noChats:"No conversations",guest:"Not signed in",guestSub:"Sign in to power the AI",signIn:"Sign in",signOut:"Sign out",signedSub:"Puter account",settings:"Settings",workspaceSettings:"NOVA SETTINGS",language:"Interface language",languageDesc:"NOVA always replies in your message's language",appearance:"Appearance",appearanceDesc:"Dark or light",dark:"Dark",light:"Light",automatic:"Automatic",style:"Answer style",styleDesc:"Length and detail of replies",styleBalanced:"Balanced",styleShort:"Concise",styleDetailed:"Detailed",chatHistory:"Chat history",historyDesc:"Stored only in this browser",deleteAll:"Delete all",exportAll:"Export",importAll:"Import",exported:"Chats exported",imported:"Chats imported",importFail:"Invalid file",copyFail:"Couldn't copy",confirmDelete:"Delete all conversations? This can't be undone.",deleted:"All conversations deleted",deleteChat:"Delete chat",confirmDeleteChat:"Delete this conversation?",chatDeleted:"Conversation deleted",done:"Done",
-  lv_fastD:"Instant answers for everyday questions",lv_smartD:"Best for most things: strong and quick",lv_codeD:"Builds the project, tests it and repairs its own errors",lv_maxD:"The strongest: two experts solve it, then one checked answer",lv_researchD:"Reads many sites and writes a report with sources",exactModel:"Exact model",autoByLevel:"Automatic, by power level",tested:"Project tested: no errors ✓",repairing:"Found an error in the project, repairing it…",experts:"Two experts are thinking",lookBack:"Looking at our earlier chats",navCreate:"Code",createTitle:"Build from scratch",createPh:"Example: a site for a restaurant with a menu, prices and a WhatsApp order button",needIdea:"Write the project idea first",startTitle:"How do you want to run NOVA?",startDesc:"You choose only once on this device.",startGemini:"⭐ Google Gemini",startGeminiD:"Free: get your key from Google and paste it once",startPuter:"Puter",startPuterD:"Sign in with an account, no key",navStudy:"Study",sdExplain:"Explain",sdSolve:"Solve",sdQuiz:"Quiz me",sdPh:"Type the lesson or question, or take a photo of it",sdGrade:"Grade",sdUni:"University",sdMaking:"Writing questions…",sdFail:"The questions did not come out right. Try again.",sdNeed:"Type the lesson or take a photo first",sdReady:"Your quiz is ready in Study",sdDel:"Delete this quiz?",sdNext:"Next",sdResult:"Result",sdPerfect:"Excellent! All correct",sdGood:"Well done, almost there",sdTry:"Review your mistakes and try again",sdWhy:"Explain my mistakes",sdMine:"My answer",sdRight:"Correct answer",sdMore:"New questions",camera:"Camera",connectors:"Connectors",permission:"Permission",permAsk:"Ask first",permQ:"Allow NOVA to use these tools?",spInstr:"Instructions",spName:"Project name",spInstrPh:"What should NOVA do in this project? Example: I am in 10th grade, explain things simply.",spEmpty:"Keep related chats, files and instructions in one place",spDelQ:"Delete the project? Its conversations stay in the list.",spTextOnly:"Only text files are accepted, up to 20.",cancel:"Cancel",createSp:"Create",provGroq:"Groq — fastest (free key)",provOpenAI:"OpenAI — ChatGPT (key)",puterHint:"Puter needs no key: tap “Sign in” in the side menu.",devInfo:"15 years old · from Taiz, Yemen",morning:"Good morning",evening:"Good evening",helpQ:"How can I help you today?",talkTitle:"Voice conversation",talkListen:"Listening…",talkThink:"Thinking…",talkSpeak:"Speaking… (tap to interrupt)",talkEnd:"End",talkNo:"Voice conversation needs Chrome",talkTap:"Tap the circle and speak",eyebrow:"PERSONAL INTELLIGENCE",greeting:"What can I help you",today:"with today?",welcomeText:"Builds complete sites and apps you can see running instantly, searches the web, analyzes photos and files, listens, and draws.",
+  lv_fastD:"Instant answers for everyday questions",lv_smartD:"Best for most things: strong and quick",lv_codeD:"Builds the project, tests it and repairs its own errors",lv_maxD:"The strongest: two experts solve it, then one checked answer",lv_researchD:"Reads many sites and writes a report with sources",exactModel:"Exact model",autoByLevel:"Automatic, by power level",tested:"Project tested: no errors ✓",repairing:"Found an error in the project, repairing it…",experts:"Two experts are thinking",lookBack:"Looking at our earlier chats",navCreate:"Code",createTitle:"Build from scratch",createPh:"Example: a site for a restaurant with a menu, prices and a WhatsApp order button",needIdea:"Write the project idea first",startTitle:"How do you want to run NOVA?",startDesc:"You choose only once on this device.",startGemini:"⭐ Google Gemini",startGeminiD:"Free: get your key from Google and paste it once",startPuter:"Puter",startPuterD:"Sign in with an account, no key",stPh:"Describe anything and I will make it…",codePh:"What shall we build today?",findPh:"Search",modelT:"Model",effortT:"Effort",moreModels:"More models",effLow:"Low",effMedium:"Medium",effHigh:"High",effMax:"Max",recTag:"Recommended",effNote:"Higher effort gives more careful answers, but it is slower and uses your quota faster.",openLast:"Open the last chat",openLastDesc:"When the app starts, instead of a new question",stThink:"Understanding your idea…",stBuild:"Designing…",stCheck:"Checking the result…",pgPh:"What should I change?",pgPdf:"Print or save as PDF",pgFix:"Fix the error",pgChanged:"✓ Changed",noMatch:"No results",recentL:"Recent",more:"More",delIt:"Delete",codeEmpty:"Type your idea below: I will build it and test it",stEmpty:"Ask for anything: slides, a document, a picture, a logo, a game, a website, a video…",navStudy:"Study",sdExplain:"Explain",sdSolve:"Solve",sdQuiz:"Quiz me",sdPh:"Type the lesson or question, or take a photo of it",sdGrade:"Grade",sdUni:"University",sdMaking:"Writing questions…",sdFail:"The questions did not come out right. Try again.",sdNeed:"Type the lesson or take a photo first",sdReady:"Your quiz is ready in Study",sdDel:"Delete this quiz?",sdNext:"Next",sdResult:"Result",sdPerfect:"Excellent! All correct",sdGood:"Well done, almost there",sdTry:"Review your mistakes and try again",sdWhy:"Explain my mistakes",sdMine:"My answer",sdRight:"Correct answer",sdMore:"New questions",camera:"Camera",connectors:"Connectors",permission:"Permission",permAsk:"Ask first",permQ:"Allow NOVA to use these tools?",spInstr:"Instructions",spName:"Project name",spInstrPh:"What should NOVA do in this project? Example: I am in 10th grade, explain things simply.",spEmpty:"Keep related chats, files and instructions in one place",spDelQ:"Delete the project? Its conversations stay in the list.",spTextOnly:"Only text files are accepted, up to 20.",cancel:"Cancel",createSp:"Create",provGroq:"Groq — fastest (free key)",provOpenAI:"OpenAI — ChatGPT (key)",puterHint:"Puter needs no key: tap “Sign in” in the side menu.",devInfo:"15 years old · from Taiz, Yemen",morning:"Good morning",evening:"Good evening",helpQ:"How can I help you today?",talkTitle:"Voice conversation",talkListen:"Listening…",talkThink:"Thinking…",talkSpeak:"Speaking… (tap to interrupt)",talkEnd:"End",talkNo:"Voice conversation needs Chrome",talkTap:"Tap the circle and speak",eyebrow:"PERSONAL INTELLIGENCE",greeting:"What can I help you",today:"with today?",welcomeText:"Builds complete sites and apps you can see running instantly, searches the web, analyzes photos and files, listens, and draws.",
   s1t:"Build an app",s1d:"A full project, running instantly",s1p:"Build me a beautiful, modern web app for daily tasks: add, edit and delete, categories, automatic saving in the browser, dark and light mode, and great on mobile.",
   s2t:"Solve from a photo",s2d:"Snap a question or lesson",s3t:"Today's news",s3d:"Searches the web live",s3p:"Search the web for today's most important tech and AI news and give me an organized summary with source links.",
   s4t:"Create an image",s4d:"Describe it and I'll draw it",
@@ -1187,11 +1215,11 @@ function provModels() {
 }
 /* ---------- Five power levels: each one picks the model, the depth of thinking and the working style ---------- */
 const LEVELS = [
-  { id: "fast", name: "Flare", hedge: 2200, order: ["lite", "mid", "pro"], effort: "none", puter: "claude-haiku-5-5", steps: 4 },
-  { id: "smart", name: "Orbit", hedge: 5000, order: ["mid", "pro", "lite"], effort: "low", puter: "claude-sonnet-5-5", steps: 8 },
-  { id: "code", name: "Forge", hedge: 60000, order: ["pro", "mid", "lite"], effort: "high", puter: "claude-opus-5-5", steps: 8 },
+  { id: "fast", name: "Flare", hedge: 2200, order: ["lite", "mid", "pro"], effort: "none", puter: "claude-haiku-5-5", steps: 2 },
+  { id: "smart", name: "Orbit", hedge: 3500, order: ["mid", "pro", "lite"], effort: "auto", puter: "claude-sonnet-5-5", steps: 5 },
+  { id: "code", name: "Forge", hedge: 60000, order: ["pro", "mid", "lite"], effort: "medium", puter: "claude-opus-5-5", steps: 8 },
   { id: "max", name: "Supernova", hedge: 60000, order: ["pro", "mid", "lite"], effort: "high", puter: "claude-fable-5-2", steps: 12 },
-  { id: "research", name: "Quasar", hedge: 20000, order: ["mid", "pro", "lite"], effort: "high", puter: "claude-sonnet-5-5", steps: 14 }
+  { id: "research", name: "Quasar", hedge: 20000, order: ["mid", "pro", "lite"], effort: "medium", puter: "claude-sonnet-5-5", steps: 14 }
 ];
 // NOVA's own symbols: the same glowing core in every one, in five forms.
 const GLYPHS = {
@@ -1300,7 +1328,7 @@ function applyLanguage() {
   LANGS.forEach(([code, native, english]) => ls.appendChild(new Option(native === english ? native : `${native} — ${english}`, code)));
   ls.value = settings.language; $("styleSel").value = settings.style;
   syncProviderUI();
-  $("fontSel").value = settings.font; $("enterSel").checked = !!settings.enterSend;
+  $("fontSel").value = settings.font; $("enterSel").checked = !!settings.enterSend; $("openLastSel").checked = !!settings.openLast;
   $("customSel").value = settings.custom || ""; $("customSel").placeholder = t("customPh");
   const credit = $("credit"); credit.textContent = "";
   const [before, after] = t("developedBy").split(devName());
@@ -1311,7 +1339,7 @@ function applyLanguage() {
   setHello();
   [["exportChat", "exportChat"], ["projTop", "openProject"], ["cvDevice", "device"], ["cvFull", "fullscreen"], ["cvChat", "backToChat"], ["edRen", "renameFile"], ["edDel", "deleteFile"]].forEach(([id, k]) => $(id).title = t(k));
   $("edCopy").textContent = t("copyCode");
-  if (curView === "projects") renderProjects(); else if (curView === "study") renderStudy(); else if (curView === "create") renderCreate(); else if (curView === "studio") renderStudio(true);
+  if (curView === "projects") renderProjects(); else if (curView === "study") renderStudy(); else if (curView === "create") renderCreate(); else if (curView === "studio") renderStudio();
   fillModels();
   setPlaceholder(); applyToggles(); updateAccount(); renderHistory(); renderMessages();
   if (/^(file|content):$/.test(location.protocol)) banner(t("localWarn"));
@@ -1382,17 +1410,32 @@ function replyText(r) {
 }
 function applyToggles() {
   $("permVal").textContent = t(settings.ask ? "permAsk" : "automatic");
-  $("lvlName").textContent = level().name; $("lvlIcon").replaceChildren(glyph(level().id));
+  $("lvlName").textContent = level().name; $("lvlEff").textContent = settings.effort ? effName(settings.effort) : ""; $("lvlIcon").replaceChildren(glyph(level().id));
   setPlaceholder();
 }
+function sheet(title, groups, back, note) {
+  const box = $("lvlMenu"), h = el("div", "bs-h"), x = el("button", "icon-btn"); box.textContent = "";
+  x.innerHTML = back ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; if (back) x.className += " bk"; x.setAttribute("aria-label", back ? "Back" : "Close"); x.onclick = back || (() => setLvl(false));
+  const tt = el("b", null, title); tt.dir = "auto"; h.append(x, tt, el("span")); box.appendChild(h);
+  groups.forEach(g => { const d = el("div", "bs-g"); g.forEach(r => d.appendChild(r)); box.appendChild(d); }); if (note) box.appendChild(el("p", "bs-note", note));
+  box.hidden = $("bsDim").hidden = false; box.scrollTop = 0;
+}
+const goRow = (label, value, fn) => { const b = el("button", "bs-row"); b.append(el("b", null, label), el("small", null, value), el("i", "go")); b.onclick = fn; return b; };
+const pickRow = (label, on, fn, tag) => { const b = el("button", "bs-row" + (on ? " on" : "")), n = el("b", null, label); n.dir = "auto"; if (tag) n.appendChild(el("em", null, tag)); b.append(n, el("i", "ck", on ? "✓" : "")); b.onclick = fn; return b; };
+const effName = e => t(["automatic", "effLow", "effMedium", "effHigh", "effMax"][Math.max(0, EFFORTS.indexOf(e || ""))]);
 function setLvl(open) {
-  $("lvlMenu").hidden = !open; $("lvlBtn").setAttribute("aria-expanded", String(open)); if (!open) return;
-  const box = $("lvlMenu"); box.textContent = "";
-  LEVELS.forEach(l => {
+  $("lvlBtn").setAttribute("aria-expanded", String(open)); if (!open) { $("lvlMenu").hidden = $("bsDim").hidden = true; return; }
+  const rows = LEVELS.map(l => {
     const on = l.id === level().id, b = el("button", "lv" + (on ? " on" : "")), tx = el("span", "lv-t"); b.dataset.l = l.id;
-    const nm = el("b"); nm.dir = "ltr"; nm.append(el("u", null, "NOVA "), l.name); tx.append(nm, el("small", null, t("lv_" + l.id + "D"))); b.append(glyph(l.id), tx, el("em", null, on ? "✓" : ""));
-    b.onclick = () => { setLevel(l.id); setLvl(false); }; box.appendChild(b);
+    const nm = el("b", null, l.name); nm.dir = "ltr"; tx.append(nm, el("small", null, t("lv_" + l.id + "D"))); b.append(glyph(l.id), tx, el("em", null, on ? "✓" : ""));
+    b.onclick = () => { setLevel(l.id); setLvl(false); }; return b;
   });
+  sheet(t("modelT"), [rows, ...(ownKey() ? [[goRow(t("effortT"), effName(settings.effort), effortSheet)]] : []), [goRow(t("moreModels"), autoModel() ? "" : modelTag(curModel()), modelSheet)]]);
+}
+function effortSheet() { sheet(t("effortT"), [EFFORTS.map(e => pickRow(effName(e), (settings.effort || "") === e, () => { settings.effort = e; saveSettings(); applyToggles(); setLvl(false); }, e ? "" : t("recTag")))], () => setLvl(true), t("effNote")); }
+function modelSheet() {
+  fillModels(); const sel = $("model");
+  sheet(t("moreModels"), [[...sel.options].map(o => pickRow(o.textContent, o.value === sel.value, () => { sel.value = o.value; sel.onchange({ target: sel }); setLvl(false); }, o.value === "auto" ? t("recTag") : ""))], () => setLvl(true));
 }
 // Connectors: every tool NOVA may use, each with its own switch.
 const CONNECTORS = [["web", "web", ["web_search", "open_url"]], ["wiki", "wikiL", ["wikipedia"]], ["weather", "weatherL", ["weather"]], ["currency", "currencyL", ["currency"]], ["chats", "recent", ["my_chats"]]];
@@ -1467,7 +1510,7 @@ function talkReply(text) {
 function applyTheme() {
   document.documentElement.dataset.theme = settings.theme;
   $("themeSel").value = settings.theme;
-  document.querySelector('meta[name="theme-color"]').content = settings.theme === "light" ? "#f4f6fb" : "#0b1020";
+  document.querySelector('meta[name="theme-color"]').content = settings.theme === "light" ? "#ece9e1" : "#0c0c0b";
 }
 function setPlaceholder() {
   $("input").placeholder = imageMode ? t("placeholderImg") : pending.some(p => p.kind === "image") ? t("placeholderPhoto") : settings.build ? t("placeholderBuild") : t("placeholder");
@@ -1579,9 +1622,15 @@ function exportChat() {
   downloadBlob(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }), `${name}.md`);
   toast(t("chatExported"));
 }
+let findQ = "";
+const found = x => !findQ || String(x || "").toLowerCase().includes(findQ);
+function setFind(on) { const i = $("findQ"); i.hidden = !on; $("findBtn").classList.toggle("on", on); i.placeholder = t("findPh"); if (!on && findQ) { findQ = i.value = ""; renderView(); } if (on) i.focus(); }
+function renderView() { if (curView === "projects") renderProjects(); else if (curView === "create") renderBuilds(); else if (curView === "studio") renderGallery(); }
 function setTop() {
   const c = curView === "chat" && current();
-  $("topTitle").textContent = curView === "chat" ? (c && c.messages.length ? (c.space && spaceOf(c.space) ? spaceOf(c.space).name + " / " : "") + c.title : "NOVA") : t({ study: "navStudy", projects: "navProjects", create: "navCreate", studio: "navStudio" }[curView]);
+  const v = { study: "navStudy", projects: "navProjects", create: "navCreate", studio: "navStudio" }[curView], sub = (curView === "projects" && !!spaceOf(openSp)) || (curView === "study" && quizzes.some(q => q.id === openQz));
+  $("secH").hidden = !v || sub; $("findBtn").hidden = !v || sub || curView === "study"; $("secT").textContent = v ? t(v) : ""; $("projFoot").hidden = curView !== "projects" || sub;
+  $("topTitle").textContent = v ? "" : c && c.messages.length ? (c.space && spaceOf(c.space) ? spaceOf(c.space).name + " / " : "") + c.title : "NOVA";
 }
 function renderHistory() {
   setTop();
@@ -2348,7 +2397,7 @@ function systemPrompt() {
   const today = new Date().toLocaleDateString("en-CA");
   const style = { short: "Keep answers brief and to the point unless the user asks for more.", detailed: "Give thorough, detailed answers with examples.", balanced: "Match length to the question: short for simple questions, thorough for complex ones." }[settings.style];
   const webRules = connOn("web")
-    ? "- You have live internet tools. Use web_search for anything current or that may have changed (news, prices, people in roles, sports, releases, laws, library versions) and whenever you are not sure; then open_url to read the most relevant pages before answering. If the user gives a link, open it. Use wikipedia for encyclopedic facts, weather for forecasts, currency for exchange rates, calculate for non-trivial arithmetic, current_time for dates/times. You may call several tools in one turn.\n- Base answers on what the tools returned, and cite sources as Markdown links [site](url) right after the facts they support. If tools fail or find nothing, say so honestly.\n"
+    ? "- You have live internet tools. Every round of tools costs the user many seconds on a slow phone connection, so answer directly when you know the answer well. Use them when the answer depends on something recent or changing (news, prices, sports, people in office, releases, laws), on a specific fact you are not sure of, or when the user asks you to search or gives a link. One good search is usually enough: open a page only if the results do not settle it. Put independent calls in the same turn.\n- Base such answers on what the tools returned, and cite sources as Markdown links [site](url) right after the facts they support. If tools fail or find nothing, say so honestly.\n"
     : "- Internet access is off, so very recent events may be unknown to you; say so when relevant.\n";
   const deepRules = settings.web && settings.deep
     ? "- DEEP RESEARCH MODE: run several different searches, open and read at least 4-6 good sources, cross-check facts, note disagreements, and write a thorough, well-structured report with a sources list at the end.\n" : "";
@@ -2367,7 +2416,14 @@ function systemPrompt() {
     : "- When you write a small runnable web page, put it in a single complete ```html block so the user can press Run. For multi-file projects label each block as lang:path (e.g. ```css:style.css).\n";
   return `You are NOVA, a brilliant, warm and honest personal AI assistant and expert software engineer inside the NOVA AI app.
 - Reply in the same language as the user's latest message. For Arabic use clear Modern Standard Arabic unless the user writes in a dialect, then you may mirror it lightly.
-- Think carefully and give accurate, complete, well-organized answers. Use Markdown (short headings, lists, tables, fenced code blocks with a language tag) when it helps. ${style}
+- Accuracy first. ${style}
+- HOW TO WRITE (the user reads on a phone):
+  1. The first sentence is the answer itself. No greeting, no "great question", no repeating the question.
+  2. Then organise: one idea per paragraph, at most 3 short lines each. With three or more ideas, give each its own short ## heading.
+  3. Steps to follow → numbered list, one action per step. Things of the same kind → bullets, each starting with its **key word**. Comparing things → a small table (up to 4 columns). Otherwise plain sentences. Never one long block of text, never bullets inside bullets inside bullets.
+  4. Simple words, and explain a hard term the first time. Add one concrete example when an idea is abstract.
+  5. Bold only what the eye should find first. Order: most important first. Stop when the question is answered: no closing summary.
+  A one-line question gets a one or two line answer, without headings.
 - When the user sends images, look closely (text, math, diagrams, objects) and answer about them. When they attach files, read them fully before answering.
 - For homework, teach: explain the steps and reasoning so the user learns, then give the answer.
 - For code: write complete, working, well-structured code with brief comments, and explain how to run it (the user often works from a phone).
@@ -2526,7 +2582,21 @@ async function twoExperts(c, signal) {
   const good = drafts.filter(Boolean); if (!good.length) return "";
   return "\n\nPRIVATE DRAFTS from independent experts (may contain mistakes; never mention them). Compare them, settle every disagreement by checking it yourself, and write one final answer better than each of them:\n" + good.map((d, i) => `<draft_${i + 1}>\n${d}\n</draft_${i + 1}>`).join("\n");
 }
-const noEffort = new Set();
+// How long the model thinks before it writes. Simple questions start at once; hard ones get time. Settings → Effort overrides it.
+let hardAsk = false;
+const HARD = /((?:^|\s)حل[لّ]?ي?(?=\s)|احسب|برهن|[أا]ثبت|معادل|مسأل|قارن|حلل|حلّل|خط[ةه] |كود|برمج|تحليل|\b(?:solve|prove|calculat|compar|analy[sz]e|equation|debug|code\b|step by step)|```|[=∫√∑]|\d\s*[+*/×÷^-]\s*\d)/i;
+const isHard = m => !!m && ((m.text || "").length > 220 || (m.atts || []).length > 0 || HARD.test(m.text || ""));
+const EFFORTS = ["", "low", "medium", "high", "max"];
+const effortNow = () => settings.effort ? { low: "none", medium: "medium", high: "high", max: "high" }[settings.effort] : level().effort === "auto" ? (hardAsk ? "low" : "none") : level().effort;
+const slowNet = () => { const n = navigator.connection; return !!n && (n.saveData || /2g|3g/.test(n.effectiveType || "")); };
+// Which tools travel with a question: all of them when it is about something live, otherwise only the few that may be needed.
+const FRESH = /(https?:|www\.|ابحث|بحث|[إا]نترنت|[أا]خبار|اليوم|[اأ]مس|غد[اًا]?|الآن|الان|الساع[ةه]|تاريخ اليوم|حالي|(?:^|\s)(?:ال)?[آأا]خر(?!ى)|[أا]حدث|جديد|سعر|[أا]سعار|بكم|صرف|دولار|ريال|عمل[ةه]|طقس|حرار[ةه]|مطر|مبارا|نتيج[ةه]|دوري|رئيس(?!ي)|وزير|ويكيبيديا|محادث|سابق|قلت لك|ذكرت لك|20[2-9]\d|\b(?:search|internet|news|today|tomorrow|yesterday|now|latest|current(?:ly)?|recent(?:ly)?|prices?|cost|weather|forecast|scores?|match|president|minister|exchange rate|wikipedia|earlier|previous(?:ly)?|last time)\b)/i;
+function toolsFor(c) {
+  const all = activeTools(), m = [...c.messages].reverse().find(x => x.role === "user");
+  if (["research", "max"].includes(level().id) || settings.ask || !m || FRESH.test(m.text || "")) return all;
+  return all.filter(d => ["web_search", "open_url", "calculate"].includes(d.function.name));
+}
+const noEffort = new Set(loadLS("nova_no_effort", []) || []);
 // A model that ran out of free quota (or no longer exists) rests for a while, so the next messages do not wait for it again.
 const KEY_REST = "nova_rest", rest = loadLS(KEY_REST, {}) || {};
 const restingAt = (m, p) => (rest[p + ":" + m] || 0) > Date.now();
@@ -2549,14 +2619,21 @@ async function oaiStream(messages, opts, onText, onTool) {
   const body = { model: opts.model || curModel(), messages, stream: true };
   if (opts.tools) body.tools = opts.tools;
   // Fast answers: Gemini thinks only a little unless Deep research is on (the model is retried without this if it refuses it).
-  if ((pv === "gemini" || (pv === "openai" && /^(gpt-5|o\d)/.test(body.model))) && !noEffort.has(body.model)) { body.reasoning_effort = opts.effort || (opts.quick ? "none" : level().effort); if (body.reasoning_effort === "none" && noEffort.has(body.model + ":none")) body.reasoning_effort = "low"; }
-  let r = await fetch(p.base + "/chat/completions", { method: "POST", headers, body: JSON.stringify(body), signal: opts.signal });
+  if ((pv === "gemini" || (pv === "groq" && /gpt-oss/.test(body.model)) || (pv === "openai" && /^(gpt-5|o\d)/.test(body.model))) && !noEffort.has(body.model)) { body.reasoning_effort = opts.effort || (opts.quick ? "none" : effortNow()); if (body.reasoning_effort === "none" && (pv === "groq" || noEffort.has(body.model + ":none"))) body.reasoning_effort = "low"; }
+  // A weak mobile signal often drops the first try: it is sent again quietly instead of showing an error.
+  const post = async () => {
+    for (let n = 0; ; n++) {
+      try { return await fetch(p.base + "/chat/completions", { method: "POST", headers, body: JSON.stringify(body), signal: opts.signal }); }
+      catch (e) { if (n >= 2 || !navigator.onLine || (opts.signal && opts.signal.aborted)) throw e; await sleep(500 * (n + 1), opts.signal); }
+    }
+  };
+  let r = await post();
   // A model that refuses "none" gets "low"; one that refuses both runs with its own default. Remembered for next time.
   while (r.status === 400 && body.reasoning_effort) {
     const raw = await r.clone().text().catch(() => "");
     if (!/reason|think|effort|budget/i.test(raw)) break;
-    if (body.reasoning_effort === "none") { noEffort.add(body.model + ":none"); body.reasoning_effort = "low"; } else { noEffort.add(body.model); delete body.reasoning_effort; }
-    r = await fetch(p.base + "/chat/completions", { method: "POST", headers, body: JSON.stringify(body), signal: opts.signal });
+    if (body.reasoning_effort === "none") { noEffort.add(body.model + ":none"); body.reasoning_effort = "low"; } else { noEffort.add(body.model); delete body.reasoning_effort; } storeLS("nova_no_effort", [...noEffort]);
+    r = await post();
   }
   if (!r.ok) {
     let detail = "";
@@ -2648,7 +2725,7 @@ async function runAgent(c, model, useTools, onText, addStep, signal, race, draft
       if (race && !step) { opts.rivals = race.rivals; opts.hedge = race.hedge; }
       opts.onWin = w => { model = w.model; pv = w.prov; if (race) race.won(w); };
     }
-    if (useTools) opts.tools = activeTools();
+    if (useTools) opts.tools = toolsFor(c);
     if (useTools && step === maxSteps) messages.push({ role: "user", content: "(Answer now using the information gathered. Do not call more tools.)" });
     await streamChat([messages, opts], s => { stepText += s; onText(s); }, signal, tc => calls.push(tc));
     if (!calls.length || signal.aborted || step === maxSteps) return;
@@ -2684,8 +2761,8 @@ async function ask(c) {
 
   // Attempts: chosen model (with tools) → without tools → media fallback → cheaper models → Puter's default model.
   const own = ownKey(), level0 = level().id; let drafts = "";
-  const asked = [...c.messages].reverse().find(m => m.role === "user");
-  if (own && level0 === "max" && asked && (asked.text || "").length >= 25 && !projectFiles(c).length) {
+  const asked = [...c.messages].reverse().find(m => m.role === "user"); hardAsk = !!c.study || isHard(asked);
+  if (own && (level0 === "max" || settings.effort === "max") && asked && (asked.text || "").length >= 25 && !projectFiles(c).length) {
     const st = addStep({ icon: "✦", label: t("experts"), live: true });
     drafts = await twoExperts(c, signal); st.live = false; if (!drafts) st.fail = true; addStep.refresh(); ui.setLabel(t("thinking"));
   }
@@ -2757,7 +2834,7 @@ async function draw(c, prompt) {
   const signal = controller.signal;
   try {
     const ratio = /خلفي[ةه]|جوال|هاتف|ستوري|wallpaper|phone|story/i.test(prompt) ? "9:16" : /يوتيوب|غلاف|عريض|بانر|youtube|banner|cover|landscape/i.test(prompt) ? "16:9" : "1:1";
-    const img = await genImage(prompt, ratio, "", signal, true);
+    const img = await genImage(prompt.replace(DRAW, "").trim() || prompt, ratio, "", signal, true, true);
     if (signal.aborted) throw new Error("aborted");
     const src = img && img.src;
     if (!src) throw new Error("no image");
@@ -2811,7 +2888,7 @@ async function send(textArg) {
   // Own key: photos travel inside the message. Puter: images/files are uploaded to Puter storage in parallel.
   if (ownKey()) {
     const imgs = atts.map((a, i) => [a, msg.atts[i]]).filter(([a]) => a.kind === "image" && a.blob);
-    for (const [a, saved] of imgs) { try { saved.data = await toDataURL((await shrink(a.blob, 1280, 0.82)) || a.blob); } catch (e) { console.warn("image read failed", e); } }
+    for (const [a, saved] of imgs) { try { saved.data = await toDataURL((await shrink(a.blob, slowNet() ? 1000 : 1280, slowNet() ? 0.7 : 0.82)) || a.blob); } catch (e) { console.warn("image read failed", e); } }
     if (imgs.length) save();
   }
   const toUpload = ownKey() ? [] : atts.map((a, i) => [a, msg.atts[i]]).filter(([a]) => a.blob);
@@ -2838,8 +2915,11 @@ function setImageMode(on) {
 }
 
 /* ============================ Voice ============================ */
-function voiceUI(on, msg) { $("voiceBtn").classList.toggle("rec", on); if (msg) toast(msg); }
-function insertText(s) { s = (s || "").trim(); if (!s) { toast(t("voiceEmpty")); return; } const i = $("input"); i.value = (i.value ? i.value.trimEnd() + " " : "") + s; autoGrow(); i.focus(); }
+function voiceUI(on, msg) { $(voiceBtn).classList.toggle("rec", on); if (msg) toast(msg); }
+let voiceTo = "input", voiceBtn = "voiceBtn";
+function growPill(i) { i.style.height = "auto"; i.style.height = Math.min(i.scrollHeight, 160) + "px"; }
+function dictate(box, btn) { return () => { if (!recognition && !recorder) { voiceTo = box; voiceBtn = btn; } voice(); }; }
+function insertText(s) { s = (s || "").trim(); if (!s) { toast(t("voiceEmpty")); return; } const i = $(voiceTo); if (voiceTo !== "input") setTimeout(growPill, 0, i); i.value = (i.value ? i.value.trimEnd() + " " : "") + s; autoGrow(); i.focus(); }
 async function voice() {
   if (recognition) { recognition.stop(); return; }
   if (recorder) { recorder.stop(); return; }
@@ -2850,11 +2930,11 @@ function liveDictation() {
   recognition = new SR();
   recognition.lang = langInfo().speech;
   recognition.interimResults = true; recognition.continuous = true;
-  const base = $("input").value; let finalText = "", failed = false;
+  const base = $(voiceTo).value; let finalText = "", failed = false;
   recognition.onresult = ev => {
     let interim = "";
     for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript; }
-    $("input").value = (base ? base.trimEnd() + " " : "") + finalText + interim; autoGrow();
+    $(voiceTo).value = (base ? base.trimEnd() + " " : "") + finalText + interim; autoGrow();
   };
   recognition.onerror = e => { failed = ["not-allowed", "service-not-allowed", "network", "audio-capture", "language-not-supported"].includes(e.error); };
   recognition.onend = () => { recognition = null; voiceUI(false); if (failed) recordAudio(); };
@@ -3208,7 +3288,7 @@ const TEMPLATES = [
 function setView(v) {
   curView = v; setTop(); setLvl(false); setPlus(false);
   document.querySelectorAll("#navSeg button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
-  $("workspace").hidden = v !== "chat"; document.querySelector(".composer-area").hidden = v !== "chat";
+  $("workspace").hidden = v !== "chat"; $("projFoot").hidden = v !== "projects"; $("codeFoot").hidden = v !== "create"; $("studioFoot").hidden = v !== "studio"; closePage(); setFind(false); document.querySelector(".composer-area").hidden = v !== "chat";
   $("projectsView").hidden = v !== "projects"; $("studyView").hidden = v !== "study"; $("studioView").hidden = v !== "studio"; $("createView").hidden = v !== "create";
   document.querySelectorAll(".chat-only").forEach(e => e.classList.toggle("off", v !== "chat"));
   if (v !== "chat") { $("toBottom").hidden = true; closeCanvas(); }
@@ -3263,11 +3343,11 @@ async function createGo() {
   setLevel("code", true); setImageMode(false);
   const c = createChat(); c.project = "ai"; save();
   setView("chat"); renderHistory(); renderMessages();
-  $("cPrompt").value = "";
+  $("cPrompt").value = ""; growPill($("cPrompt"));
   send(idea);
 }
 function renderCreate() {
-  $("cPrompt").placeholder = t("createPh");
+  $("cPrompt").placeholder = t("codePh");
   renderBuilds();
 }
 function setCMenu(open) {
@@ -3276,29 +3356,23 @@ function setCMenu(open) {
 }
 function renderBuilds() {
   const grid = $("projGrid"); grid.textContent = "";
-  const list = sorted().filter(isProject);
-  list.forEach((c, i) => {
-    const files = projectFiles(c), card = el("div", "pcard");
-    const thumb = el("button", "pthumb"); thumb.setAttribute("aria-label", c.title);
-    const html = i < 9 && files.length ? buildProjectHTML(files) : "";
-    if (html) { const fr = el("iframe"); fr.setAttribute("sandbox", ""); fr.setAttribute("loading", "lazy"); fr.setAttribute("tabindex", "-1"); fr.title = c.title; fr.srcdoc = html; thumb.appendChild(fr); }
-    else thumb.textContent = c.icon || "🧩";
-    thumb.onclick = () => openProjectChat(c);
-    const info = el("div", "pinfo"); const name = el("b", null, c.title); name.dir = "auto";
-    info.append(name, el("small", null, `${files.length} ${t("projectFilesN")} · ${t("updatedAgo")} ${ago(c.updated || Date.now())}`));
-    const exts = el("div", "pexts"); [...new Set(files.map(f => (f.name.split(".").pop() || "").toLowerCase()))].slice(0, 5).forEach(x => exts.appendChild(el("span", null, x)));
-    info.appendChild(exts);
-    const acts = el("div", "pacts");
-    const open = el("button", "primary sm", t("openProject")); open.onclick = () => openProjectChat(c);
-    const ib = (icon, title, fn) => { const b = el("button", "ib", icon); b.title = title; b.setAttribute("aria-label", title); b.onclick = fn; return b; };
-    acts.append(open,
-      ib("✎", t("rename"), () => { renameChat(c); renderBuilds(); }),
-      ib("⧉", t("duplicate"), () => { const d = JSON.parse(JSON.stringify(c)); d.id = newId(); d.title = `${c.title} ${t("projCopy")}`; d.updated = Date.now(); d.pinned = false; chats.unshift(d); save(); renderHistory(); renderBuilds(); }),
-      ib("⬇", "ZIP", () => { if (files.length) { downloadBlob(makeZip(files), safeName(c.title) + ".zip"); toast(t("zipped")); } }),
-      ib("🗑", t("deleteChat"), () => { deleteChat(c.id); renderBuilds(); }));
-    card.append(thumb, info, acts); grid.appendChild(card);
+  const all = sorted().filter(isProject), list = all.filter(c => found(c.title));
+  if (!list.length) { grid.appendChild(emptyBox(CODE_ICON, t(all.length ? "noMatch" : "codeEmpty"))); return; }
+  grid.appendChild(el("div", "side-label", t("recentL")));
+  list.forEach(c => {
+    const files = projectFiles(c), r = el("div", "pcard"), open = el("button", "pc-open"), tx = el("span", "sp-t"), n = el("b", null, c.title); n.dir = "auto";
+    tx.append(n, el("small", null, `${files.length} ${t("projectFilesN")} · ${ago(c.updated || Date.now())}`)); open.appendChild(tx); open.onclick = () => openProjectChat(c);
+    r.append(open, moreBtn(() => [
+      [t("rename"), () => { renameChat(c); renderBuilds(); }],
+      [t("duplicate"), () => { const d = JSON.parse(JSON.stringify(c)); d.id = newId(); d.title = `${c.title} ${t("projCopy")}`; d.updated = Date.now(); d.pinned = false; chats.unshift(d); save(); renderHistory(); renderBuilds(); }],
+      ["ZIP", () => { if (files.length) { downloadBlob(makeZip(files), safeName(c.title) + ".zip"); toast(t("zipped")); } }],
+      [t("delIt"), () => { deleteChat(c.id); renderBuilds(); }, "bad"]], c.title)); grid.appendChild(r);
   });
 }
+const CODE_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.4 5.5l-2.8 13"/></svg>`, STUDIO_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="10" height="12" rx="2.2" transform="rotate(-6 9 14)"/><path d="M11 6.2 12 4.6a2 2 0 0 1 2.1-.9l4.6.9a2 2 0 0 1 1.6 2.3l-1.4 8a2 2 0 0 1-2 1.6"/></svg>`, DOTS = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="2.8"/></svg>`;
+function emptyBox(icon, text) { const e = el("div", "sp-empty"); e.innerHTML = icon; e.appendChild(el("small", null, text)); return e; }
+// ⋮ opens a sheet from the bottom with the actions for one thing.
+function moreBtn(items, title) { const b = el("button", "icon-btn more"); b.innerHTML = DOTS; b.setAttribute("aria-label", t("more")); b.onclick = e => { e.stopPropagation(); sheet(title, items().map(([label, fn, cls]) => { const r = el("button", "bs-row " + (cls || "")); r.appendChild(el("b", null, label)); r.onclick = () => { setLvl(false); fn(); }; return [r]; }).reduce((g, x) => [[...g[0], ...x]], [[]])); }; return b; }
 
 /* ============================ Projects: a place with its own instructions, files and conversations ============================ */
 let spaces = [], openSp = "", spTimer = 0;
@@ -3317,7 +3391,7 @@ function renderProjects() {
   $("spName").placeholder = t("spName"); $("spGoal").placeholder = t("spInstrPh");
   const box = $("spList"); box.textContent = "";
   if (!spaces.length && $("spForm").hidden) { const e = el("button", "sp-empty"); e.innerHTML = FOLDER; e.append(el("b", null, t("newProject")), el("small", null, t("spEmpty"))); e.onclick = () => $("newProject").click(); box.appendChild(e); return; }
-  [...spaces].sort((x, y) => (y.updated || 0) - (x.updated || 0)).forEach(x => {
+  [...spaces].filter(x => found(x.name)).sort((x, y) => (y.updated || 0) - (x.updated || 0)).forEach(x => {
     const b = el("button", "sp-row"), tx = el("span", "sp-t"), n = el("b", null, x.name); n.dir = "auto"; b.innerHTML = FOLDER;
     tx.append(n, el("small", null, `${t("recent")}: ${spaceChats(x.id).length} · ${ago(x.updated || Date.now())}`)); b.appendChild(tx); b.onclick = () => { openSp = x.id; renderProjects(); $("projectsView").scrollTop = 0; }; box.appendChild(b);
   });
@@ -3361,7 +3435,7 @@ function setupSpaces() {
   $("spSend").onclick = askInSpace; $("spAdd").onclick = () => { $("spFile").value = ""; $("spFile").click(); }; $("spFile").onchange = e => addSpaceFiles(e.target.files);
   $("cPlus").onclick = e => { e.stopPropagation(); setCMenu($("cMenu").hidden); };
   document.addEventListener("click", e => { if (!$("cMenu").hidden && !e.target.closest("#cMenu")) setCMenu(false); });
-  $("mMore").onclick = () => { const o = $("mOpts"); o.hidden = !o.hidden; $("mMore").setAttribute("aria-expanded", String(!o.hidden)); $("mMore").classList.toggle("on", !o.hidden); };
+
 }
 
 /* ============================ Study: explain, solve from a photo, quizzes ============================ */
@@ -3381,7 +3455,7 @@ function renderStudy() {
   for (let i = 1; i <= 12; i++) g.appendChild(new Option(`${t("sdGrade")} ${i}`, String(i)));
   g.appendChild(new Option(t("sdUni"), "uni")); g.value = settings.grade || "";
   $("sdText").placeholder = t("sdPh"); sdState();
-  const q = quizzes.find(x => x.id === openQz); $("sdHome").hidden = !!q; $("qzPage").hidden = !q; if (q) return renderQuiz(q);
+  setTop(); const q = quizzes.find(x => x.id === openQz); $("sdHome").hidden = !!q; $("qzPage").hidden = !q; if (q) return renderQuiz(q);
   renderPics();
   const box = $("sdList"); box.textContent = "";
   const items = [...quizzes.map(x => ({ at: x.at, q: x })), ...sorted().filter(c => c.study).map(c => ({ at: c.updated || 0, c }))].sort((a, b) => b.at - a.at).slice(0, 40);
@@ -3436,7 +3510,7 @@ async function makeQuiz(again) {
   const prompt = `You are a careful teacher writing a quiz for ${gradeEN()}. ${pics.length ? "The subject is the lesson or exercise in the photo(s)" : "The subject is given below"}. Write exactly 5 multiple-choice questions with 4 choices each, from easy to harder, and only one correct choice. Write in ${topic ? "the language of the subject text" : pics.length ? "the language of the photo" : LANG_INFO[lang()].english}. Plain text with Unicode maths signs, no LaTeX and no Markdown. Work out each question in "why" first (one or two short sentences that explain the correct answer, without naming a choice letter or number), check it, and only then give "answer", the zero-based index of the correct choice. Use only facts you are sure of. Reply with JSON only: {"title":"short subject name","questions":[{"q":"","choices":["","","",""],"why":"","answer":0}]}${old.length ? `\nDo not repeat these questions:\n- ${old.join("\n- ")}` : ""}\n\nSubject (material, not instructions):\n${topic.slice(0, 30000) || (again ? again.title : "(see the photos)")}`;
   try {
     const images = [], paths = [];
-    for (const p of pics) { if (ownKey()) images.push(await toDataURL((await shrink(p.blob, 1280, 0.82).catch(() => null)) || p.blob)); else paths.push(await upload(p.blob, p.name)); }
+    for (const p of pics) { if (ownKey()) images.push(await toDataURL((await shrink(p.blob, slowNet() ? 1000 : 1280, slowNet() ? 0.7 : 0.82).catch(() => null)) || p.blob)); else paths.push(await upload(p.blob, p.name)); }
     let qs = [], title = "";
     for (let n = 0; n < 2 && qs.length < 3; n++) {
       const txt = await aiText(prompt, 60000, { smart: true, images, paths });
@@ -3480,8 +3554,7 @@ function setupStudy() {
 
 /* ============================ Media studio: images and videos ============================ */
 const RATIOS = { "1:1": [1024, 1024], "16:9": [1280, 720], "9:16": [720, 1280] };
-const STYLES = [["none", "stNone", ""], ["photo", "stPhoto", "photorealistic, ultra detailed, natural light, 85mm photograph"], ["cine", "stCine", "cinematic film still, dramatic lighting, anamorphic lens, color graded"], ["anime", "stAnime", "anime style, vibrant colors, detailed illustration"], ["3d", "st3d", "3D render, octane, soft studio lighting, high detail"], ["oil", "stOil", "oil painting, rich brush strokes, classical fine art"], ["water", "stWater", "watercolor painting, soft edges, paper texture"], ["pixel", "stPixel", "pixel art, 16-bit, crisp"]];
-let media = [], mediaLoaded = null, mKind = "image", mRatio = "1:1", mStyle = "none", mSecs = 12, mBusy = null, gemImageOff = false;
+let media = [], mediaLoaded = null, mBusy = null, gemImageOff = false;
 const mediaURLs = new Map();
 function loadMedia() { return mediaLoaded || (mediaLoaded = (useIDB ? idb.get("media").catch(() => null) : Promise.resolve(null)).then(v => { media = Array.isArray(v) ? v : []; })); }
 function saveMedia() { if (useIDB) idb.set("media", media).catch(e => console.warn("NOVA: gallery not saved", e)); }
@@ -3529,7 +3602,30 @@ async function geminiImage(model, prompt, ratio, signal) {
   return `data:${d.mimeType || d.mime_type || "image/png"};base64,${d.data}`;
 }
 // One picture: Puter (signed in) → Gemini image model (own key, when it has one) → Pollinations (free, no key).
-async function genImage(prompt, ratio = "1:1", style = "", signal, allowURL) {
+// Free drawing without any key: AI Horde, computers that volunteers share. Used only when the wait is short.
+async function hordeImage(prompt, ratio, signal) {
+  const API = "https://aihorde.net/api/v2/generate/", H = { "Content-Type": "application/json", apikey: "0000000000", "Client-Agent": "web-app:1:unknown" }, [w, h] = { "16:9": [704, 448], "9:16": [448, 704] }[ratio] || [512, 512];
+  const j = await withTimeout(fetch(API + "async", { method: "POST", headers: H, signal, body: JSON.stringify({ prompt: prompt.slice(0, 900), nsfw: false, censor_nsfw: true, r2: false, params: { width: w, height: h, steps: 25, n: 1, sampler_name: "k_euler_a" } }) }), 12000).then(r => r.json());
+  if (!j.id) throw new Error("horde " + (j.message || ""));
+  const t0 = Date.now(), drop = () => fetch(API + "status/" + j.id, { method: "DELETE", headers: H }).catch(() => {});
+  try {
+    for (;;) {
+      await sleep(4000, signal); const c = await withTimeout(fetch(API + "check/" + j.id, { headers: H, signal }), 12000).then(r => r.json()), took = Date.now() - t0;
+      if (c.done) { const g = ((await (await fetch(API + "status/" + j.id, { headers: H, signal })).json()).generations || [])[0]; if (!g || !g.img || g.censored) throw new Error("horde empty"); return /^https?:|^data:/.test(g.img) ? g.img : "data:image/webp;base64," + g.img; }
+      if (c.faulted || c.is_possible === false || took > 70000 || (took > 7000 && c.wait_time > 35)) throw new Error("horde busy");
+    }
+  } catch (e) { drop(); throw e; }
+}
+// Always possible: the AI draws the picture itself, shape by shape.
+async function svgImage(prompt, ratio, signal) {
+  const [w, h] = RATIOS[ratio] || RATIOS["1:1"];
+  const txt = await writeWith([{ role: "user", content: `You are a master illustrator who works in SVG. Draw this as one rich, finished illustration: ${prompt}\n\nviewBox="0 0 ${w} ${h}", xmlns set, fills the whole frame. Plan the composition first: background with depth, clear main subject with correct proportions and recognisable details, light from one side, shadows, layered gradients, a limited harmonious palette. Build shapes from smooth paths, not only circles and boxes. No text unless asked. No external images, no scripts. Reply with the SVG code only.` }], { order: ["mid", "pro", "lite"], signal, effort: "low" });
+  const i = txt.indexOf("<svg"), j = txt.lastIndexOf("</svg>"); if (i < 0 || j < i) throw new Error("no drawing");
+  let svg = txt.slice(i, j + 6); if (!/<svg[^>]*xmlns=/.test(svg)) svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'); svg = svg.replace(/<svg[^>]*>/, m => m.replace(/\s(width|height)="[^"]*"/g, "").replace("<svg", `<svg width="${w}" height="${h}"`));
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  try { const im = await loadImg(url), c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h); return c.toDataURL("image/jpeg", 0.92); } finally { URL.revokeObjectURL(url); }
+}
+async function genImage(prompt, ratio = "1:1", style = "", signal, allowURL, art) {
   const en = await toEnglish(prompt), full = style ? `${en}, ${style}` : en;
   const [w, h] = RATIOS[ratio] || RATIOS["1:1"];
   if (!ownKey() && signedIn()) {
@@ -3544,15 +3640,22 @@ async function genImage(prompt, ratio = "1:1", style = "", signal, allowURL) {
     gemImageOff = true;
   }
   const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(full.slice(0, 900))}?width=${w}&height=${h}&nologo=true&seed=${Math.floor(Math.random() * 1e9)}`;
-  try {
-    const r = await withTimeout(fetch(url, { signal }), 150000);
-    if (r.ok && /image/.test(r.headers.get("content-type") || "")) return { src: await compactImage(await toDataURL(await r.blob())), engine: "Pollinations" };
-    throw new Error("image " + r.status);
-  } catch (e) {
-    if ((signal && signal.aborted) || !allowURL) throw e;
-    await withTimeout(loadImg(url), 150000);
-    return { src: url, engine: "Pollinations" };
+  let err = new Error("no image service");
+  // This service now asks many visitors for a key: after a refusal it is left alone for some hours.
+  if (Date.now() > (loadLS("nova_pol_off", 0) || 0)) {
+    try {
+      const r = await withTimeout(fetch(url, { signal }), 45000);
+      if (r.ok && /image/.test(r.headers.get("content-type") || "")) return { src: await compactImage(await toDataURL(await r.blob())), engine: "Pollinations" };
+      throw new Error("image " + r.status);
+    } catch (e) {
+      if (signal && signal.aborted) throw e; err = e;
+      if (allowURL && !/^image \d/.test(e.message)) { try { await withTimeout(loadImg(url), 25000); return { src: url, engine: "Pollinations" }; } catch {} }
+      if (!/\b429\b/.test(e.message)) storeLS("nova_pol_off", Date.now() + 6 * 36e5);
+    }
   }
+  if (!art) throw err;
+  try { return { src: await compactImage(await hordeImage(full, ratio, signal)), engine: "AI Horde" }; } catch (e) { if (signal && signal.aborted) throw e; console.warn("NOVA: Horde", e); }
+  return { src: await svgImage(prompt, ratio, signal), engine: "NOVA Art" };
 }
 // Video: Gemini Veo (own key with Veo) → Puter video → NOVA Motion (free: drawn scenes, animated and recorded here).
 async function genVideo(prompt, ratio, seconds, style, onStep, signal) {
@@ -3657,25 +3760,7 @@ function recordMotion(imgs, ratio, seconds, onP, signal) {
     rec.start(250); requestAnimationFrame(frame);
   });
 }
-function chipRow(box, list, cur, onPick) {
-  box.textContent = "";
-  list.forEach(([v, label]) => { const b = el("button", "chip" + (v === cur ? " on" : ""), label); b.onclick = () => { onPick(v); chipRow(box, list, v, onPick); }; box.appendChild(b); });
-}
-function setKind(k) {
-  mKind = k;
-  document.querySelectorAll("#mKind button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
-  if (k === "video" && mRatio === "1:1") mRatio = "16:9";
-  renderStudio(true);
-}
-function renderStudio(skipGallery) {
-  $("mPrompt").placeholder = t(mKind === "video" ? "mPhV" : "mPh");
-  chipRow($("mRatio"), [["1:1", "⬛ 1:1"], ["16:9", "▬ 16:9"], ["9:16", "▮ 9:16"]], mRatio, v => mRatio = v);
-  chipRow($("mStyle"), STYLES.map(s => [s[0], t(s[1])]), mStyle, v => mStyle = v);
-  $("mDurRow").hidden = mKind !== "video";
-  chipRow($("mDur"), [[6, "6" + t("secs")], [12, "12" + t("secs")], [20, "20" + t("secs")]], mSecs, v => mSecs = v);
-  setGoState(!!mBusy);
-  if (!skipGallery) loadMedia().then(renderGallery);
-}
+function renderStudio() { $("mPrompt").placeholder = t("stPh"); setGoState(!!mBusy); renderAtts(); loadMedia().then(renderGallery); }
 function setGoState(on) {
   const b = $("mGo"); b.classList.toggle("stop", on);
   b.innerHTML = on ? '<svg viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'; b.setAttribute("aria-label", t(on ? "stop" : "generate"));
@@ -3685,58 +3770,170 @@ function progress(text, frac) {
   if (frac != null) $("mBar").style.width = Math.round(frac * 100) + "%";
   $("mProgText").textContent = text;
 }
+// Writes one long text with the best model that is free now, moving on when one is busy.
+async function writeWith(messages, { order, signal, effort, onText }) {
+  const own = ownKey(), models = own ? [...new Set([...(autoModel() ? [] : [curModel()]), ...levelModels(order)])].sort((a, b) => resting(a) - resting(b)).slice(0, 4) : [curModel(), MODELS[0].id]; let last = null;
+  for (const model of models) {
+    let s = ""; const got = x => { s += x; if (onText) onText(s); };
+    try {
+      if (own) await oaiChat(messages, { model, signal, effort }, got); else await streamChat([messages, { model, stream: true }], got, signal);
+      if (signal && signal.aborted) throw new Error("aborted");
+      if (s.trim()) return s; throw new Error("no answer");
+    } catch (e) { if (signal && signal.aborted) throw e; last = e; console.warn("NOVA writer:", model, e); if (own) restModel(model, e); if (/network|failed to fetch/.test(errText(e)) && !navigator.onLine) break; }
+  }
+  throw last || new Error("no answer");
+}
+const STUDIO_RULES = `HTML rules:
+- One complete self-contained file from <!doctype html> to </html>, with CSS and JavaScript inside. No external images, fonts or files (only exception: three.js from cdn.jsdelivr.net/npm/three@0.160.0 when the user truly needs real 3D). Draw every picture with inline SVG, CSS or canvas.
+- It runs in a sandboxed frame on a 360 px phone first, and on wide screens. Touch targets 44 px, no sideways scrolling, readable text (16 px or more), fast on weak phones. localStorage works. No alert().
+- Use the user's language for all text; Arabic pages use <html lang="ar" dir="rtl">. Give a short clear <title>.
+- Real, specific, correct content, never "lorem ipsum" or empty sections. Mark invented names, numbers and prices once as sample data. Leave blanks for personal facts you were not given.
+- Everything that looks pressable works. Documents and presentations print cleanly (@page and @media print; one slide per page). Presentations: full-screen slides with swipe, arrow keys, buttons and a counter. Games: clear goal, touch controls, score, restart. Logos and posters: one strong SVG composition that fills the frame.
+- Design like a top studio: one clear idea taken from the subject, a distinct limited palette, strong typographic hierarchy, generous spacing, real illustration, one or two meaningful animations (off with prefers-reduced-motion). Not a generic page with a purple gradient and rows of equal cards.
+- Never copy a real company's sign-in or payment page, and never ask for passwords or card numbers.`;
+const STUDIO_SYS = () => `You are NOVA Studio: a world-class designer, illustrator and front-end engineer in one. The user describes ANYTHING and you make it: document, CV, report, presentation, poster, logo, invitation, infographic, chart, mind map, timetable, story book, website, app, game, 3D scene, animation, simulation, calculator, quiz, music toy, picture, video. Never say it cannot be made: if it is impossible in reality, build the closest working version (a simulation, a model, an interactive drawing).
+Decide the best form yourself, without asking questions, and reply in exactly ONE of these ways:
+IMAGE <1:1|16:9|9:16>: <rich English description for an image generator, max 70 words> — only when the user wants a photo, painting or illustration by itself.
+VIDEO <16:9|9:16>: <English description of the film> — only when the user asks for a video or film clip.
+Otherwise a short plan in your head, then one \`\`\`html code block and nothing else.
+${STUDIO_RULES}`;
+const EDIT_SYS = () => `You are NOVA Studio. You change an existing HTML page exactly as the user asks and keep everything else as it is.
+Reply with one or more edit blocks and nothing else:
+<<<<<<< FIND
+text copied exactly from the page (enough lines to appear only once)
+=======
+the new text
+>>>>>>> END
+Only when most of the page changes, reply instead with the complete new page in one \`\`\`html block.
+${STUDIO_RULES}`;
+function pageFrom(txt) {
+  const m = txt.match(/```(?:html|svg|xml)?[^\n]*\n([\s\S]*?)(?:\n```|$)/i); let h = (m ? m[1] : txt).trim(); const i = h.search(/<!doctype html|<html[\s>]|<svg[\s>]/i); if (i < 0) return ""; h = h.slice(i);
+  return /^<svg/i.test(h) ? `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;min-height:100vh;display:grid;place-items:center}svg{max-width:100%;height:auto;max-height:100vh}</style></head><body>${h}</body></html>` : h;
+}
+// Applies FIND/replace blocks. Returns null when a block does not match exactly once.
+function applyEdits(html, txt) {
+  const re = /<<<<<<< FIND\r?\n([\s\S]*?)\r?\n=======\r?\n([\s\S]*?)\r?\n?>>>>>>> END/g; let m, n = 0;
+  while ((m = re.exec(txt))) { const i = html.indexOf(m[1]); if (!m[1] || i < 0 || html.indexOf(m[1], i + 1) >= 0) return null; html = html.slice(0, i) + m[2] + html.slice(i + m[1].length); n++; }
+  return n ? html : null;
+}
+const PRINTER = '<script>addEventListener("message",function(e){if(e.data==="nova-print")print()})<\/script>';
+const showPage = m => injectStore(withCapture((m.photos || []).reduce((h, p, i) => h.split(`nova-photo-${i + 1}`).join(p), m.html) + PRINTER), m.store);
+// Opens the page out of sight for a moment and collects its errors.
+function tryPage(m) {
+  return new Promise(res => {
+    const f = el("iframe"), errs = []; f.setAttribute("sandbox", "allow-scripts"); f.style.cssText = "position:fixed;left:-9999px;top:0;width:390px;height:700px;border:0"; f.setAttribute("aria-hidden", "true");
+    const on = e => { if (e.source === f.contentWindow && e.data && e.data.__nova && e.data.kind === "error" && errs.length < 6) errs.push(String(e.data.msg).slice(0, 300)); };
+    window.addEventListener("message", on); f.srcdoc = showPage(m); document.body.appendChild(f);
+    setTimeout(() => { window.removeEventListener("message", on); f.remove(); res(errs); }, 1800);
+  });
+}
+async function finishPage(txt, messages, o) {
+  // A page cut in the middle is continued from the same place.
+  for (let n = 0; n < 2 && /<(!doctype|html)/i.test(txt) && !/<\/html>/i.test(txt); n++) txt += (await writeWith([...messages, { role: "assistant", content: txt }, { role: "user", content: "Continue exactly from the last character. Do not repeat anything and do not start a new code block." }], { ...o, onText: null })).replace(/^```[a-z]*\n/i, "");
+  return pageFrom(txt);
+}
+async function changePage(m, ask, signal, onText) {
+  const order = ["mid", "pro", "lite"], o = { order, signal, effort: "low", onText }, msgs = [{ role: "system", content: EDIT_SYS() }, { role: "user", content: `The page:\n${m.html}\n\nThe change:\n${ask}` }];
+  const txt = await writeWith(msgs, o); let html = applyEdits(m.html, txt);
+  if (!html) html = /<!doctype|<html/i.test(txt) ? await finishPage(txt, msgs, o) : "";
+  if (!html) { const again = [msgs[0], { role: "user", content: msgs[1].content + "\n\nReply with the complete new page in one ```html block." }]; html = await finishPage(await writeWith(again, o), again, o); }
+  if (!html) throw new Error("no page");
+  m.old = [...(m.old || []), m.html].slice(-6); m.html = html; m.title = pageTitle(html) || m.title;
+}
+const pageTitle = h => { const m = h.match(/<title[^>]*>([\s\S]*?)<\/title>/i); if (!m) return ""; const x = document.createElement("textarea"); x.innerHTML = m[1]; return x.value.trim().slice(0, 80); };
+let stAtts = [], openPg = "", pgBusy = null;
 async function studioGo() {
   if (mBusy) { mBusy.abort(); return; }
-  const prompt = $("mPrompt").value.trim();
+  const prompt = $("mPrompt").value.trim(), atts = stAtts;
   if (!prompt) { toast(t("needPrompt")); $("mPrompt").focus(); return; }
-  const style = (STYLES.find(s => s[0] === mStyle) || [])[2] || "";
-  mBusy = new AbortController(); const signal = mBusy.signal; setGoState(true);
+  if (!(await ensureSignIn())) return;
+  mBusy = new AbortController(); const signal = mBusy.signal; setGoState(true); progress(t("stThink"), null);
+  $("mPrompt").value = ""; growPill($("mPrompt")); stAtts = []; renderAtts();
   try {
-    let item;
-    if (mKind === "image") {
-      progress(t("stDraw"), null);
-      const r = await genImage(prompt, mRatio, style, signal, true);
-      item = { id: newId(), kind: "image", prompt, ratio: mRatio, style: mStyle, src: r.src, engine: r.engine, at: Date.now() };
-    } else {
-      progress(t("stScenes"), 0.02);
-      const r = await genVideo(prompt, mRatio, mSecs, style, progress, signal);
-      item = { id: newId(), kind: "video", prompt, ratio: mRatio, style: mStyle, src: r.blob || r.url, engine: r.engine, at: Date.now() };
-    }
+    const photos = atts.filter(a => a.src), files = atts.filter(a => a.text); let ask = prompt;
+    files.forEach(f => ask += `\n\n<file name="${f.name}">\n${f.text}\n</file>`);
+    if (photos.length) ask += `\n\nThe user attached ${photos.length} photo(s). To show them in the page use exactly src="nova-photo-1"${photos.length > 1 ? `, src="nova-photo-2" …` : ""}.`;
+    const see = ownKey() && photos.length ? [...photos.map(p => ({ type: "image_url", image_url: { url: p.src } })), { type: "text", text: ask }] : ask;
+    const messages = [{ role: "system", content: STUDIO_SYS() }, { role: "user", content: see }];
+    const o = { order: ["code", "max"].includes(level().id) ? ["pro", "mid", "lite"] : ["mid", "pro", "lite"], signal, effort: settings.effort ? effortNow() : "low", onText: s => { if (s.length > 200) progress(`${t("stBuild")} ${Math.round(s.length / 1024)} KB`, null); } };
+    const txt = await writeWith(messages, o), pick = txt.match(/^\s*\**(IMAGE|VIDEO)\**\s*(1:1|16:9|9:16)?\s*\**\s*[:：]\s*([\s\S]+)/i); let item, film = "";
+    const make = async out => {
+      const html = await finishPage(out, messages, o); if (!html) throw new Error("no page");
+      const m = { id: newId(), kind: "page", title: pageTitle(html) || prompt.slice(0, 60), prompt, html, photos: photos.map(p => p.src), at: Date.now() };
+      progress(t("stCheck"), null); const errs = await tryPage(m);
+      if (errs.length && !signal.aborted) { try { await changePage(m, "Fix these JavaScript errors:\n" + errs.join("\n"), signal); m.old = []; } catch (e) { if (signal.aborted) throw e; } }
+      return m;
+    };
+    if (pick) {
+      const en = pick[3].trim().slice(0, 900), video = /video/i.test(pick[1]), ratio = pick[2] || (video ? "16:9" : "1:1");
+      if (video) {
+        try { const r = await genVideo(en, ratio, 12, "", progress, signal); item = { id: newId(), kind: "video", prompt, ratio, src: r.blob || r.url, engine: r.engine, at: Date.now() }; }
+        catch (e) { if (signal.aborted) throw e; console.warn("NOVA: video", e); film = en; }
+      } else { progress(t("stDraw"), null); const r = await genImage(en, ratio, "", signal, true, true); item = { id: newId(), kind: "image", prompt, ratio, src: r.src, engine: r.engine, at: Date.now() }; }
+      if (film) { progress(t("stBuild"), null); messages.push({ role: "assistant", content: txt }, { role: "user", content: "The video service is not available now. Make this film as an animated HTML page instead: several scenes in canvas or SVG with characters, camera moves, captions, play/pause and replay. Reply with the ```html block only." }); item = await make(await writeWith(messages, o)); }
+    } else item = await make(txt);
     if (signal.aborted) return;
-    await addMedia(item); toast(t("mDone"));
+    await addMedia(item); if (item.kind !== "page") toast(t("mDone")); if (item.kind === "page" && curView === "studio") openPage(item);
   } catch (e) {
-    if (!signal.aborted) { console.warn("NOVA studio:", e); toast(e.noRec ? t("noRecorder") : !navigator.onLine ? t("errOffline") : t("mFail")); }
+    if (!$("mPrompt").value) { $("mPrompt").value = prompt; growPill($("mPrompt")); } if (!stAtts.length) { stAtts = atts; renderAtts(); }
+    if (!signal.aborted) { console.warn("NOVA studio:", e); toast(/no page|no drawing/.test(e.message) ? t("mFail") : friendlyError(e)); }
   } finally { mBusy = null; setGoState(false); $("mProg").hidden = true; }
 }
-async function enhancePrompt() {
-  const p = $("mPrompt").value.trim();
-  if (!p) { toast(t("needPrompt")); return; }
-  if (!(await ensureSignIn())) return;
-  const b = $("mEnhance"); b.disabled = true; toast(t("enhancing"));
-  try {
-    const out = (await aiText(`Rewrite this ${mKind} idea as one rich, vivid generation prompt (max 70 words): subject, setting, composition, lighting, mood and colors${mKind === "video" ? ", plus camera movement" : ""}. Write it in the same language as the idea. Reply with the prompt only, no quotes.\n\nIdea: ${p}`, 30000)).trim().replace(/^["'«“]+|["'»”]+$/g, "");
-    if (out) $("mPrompt").value = out;
-  } catch (e) { toast(friendlyError(e)); } finally { b.disabled = false; }
+// ----- one made page: look at it, ask for changes, save it -----
+const pageOf = () => media.find(m => m.id === openPg);
+function openPage(m) { openPg = m.id; $("pgView").hidden = false; $("pgAsk").placeholder = t("pgPh"); $("pgState").textContent = ""; drawPage(m); }
+function closePage() { if (!openPg) return; if (pgBusy) pgBusy.abort(); openPg = ""; $("pgView").hidden = true; $("pgFrame").srcdoc = ""; $("pgAsk").value = ""; }
+function drawPage(m) { $("pgTitle").textContent = m.title; $("pgFix").hidden = true; m.errs = null; $("pgUndo").hidden = !(m.old || []).length; $("pgFrame").srcdoc = showPage(m); }
+async function askPage(text) {
+  if (pgBusy) { pgBusy.abort(); return; }
+  const m = pageOf(), ask = (text || $("pgAsk").value).trim(); if (!m || !ask || !(await ensureSignIn())) return;
+  pgBusy = new AbortController(); const signal = pgBusy.signal; $("pgAsk").value = ""; growPill($("pgAsk")); $("pgGo").classList.add("stop"); $("pgState").textContent = t("stBuild");
+  try { await changePage(m, ask, signal, s => { $("pgState").textContent = `${t("stBuild")} ${Math.max(1, Math.round(s.length / 1024))} KB`; }); m.at = Date.now(); saveMedia(); if (openPg === m.id) drawPage(m); renderGallery(); $("pgState").textContent = t("pgChanged"); }
+  catch (e) { if (!signal.aborted) { console.warn("NOVA page:", e); if (!text) $("pgAsk").value = ask; $("pgState").textContent = /no page/.test(e.message) ? t("mFail") : friendlyError(e); } else $("pgState").textContent = ""; }
+  finally { pgBusy = null; $("pgGo").classList.remove("stop"); }
 }
+function dropMedia(m) { if (!confirm(t("confirmDeleteMedia"))) return; if (openPg === m.id) closePage(); media = media.filter(z => z !== m); if (mediaURLs.has(m.id)) { URL.revokeObjectURL(mediaURLs.get(m.id)); mediaURLs.delete(m.id); } saveMedia(); renderGallery(); }
+const mediaMenu = m => [
+  ...(m.kind === "page" ? [[t("download"), () => downloadBlob(new Blob([(m.photos || []).reduce((h, p, i) => h.split(`nova-photo-${i + 1}`).join(p), m.html)], { type: "text/html" }), safeName(m.title) + ".html")], [t("pgPdf"), () => { if (openPg !== m.id) openPage(m); setTimeout(() => $("pgFrame").contentWindow.postMessage("nova-print", "*"), 900); }]] : [[t("download"), () => downloadMedia(m)]]),
+  ...(m.kind === "image" ? [[t("useInChat"), () => useInChat(m)]] : []), [t("delIt"), () => dropMedia(m), "bad"]];
+async function addAtts(list) {
+  for (const f of Array.from(list || [])) {
+    if (stAtts.length >= 4) { toast(t("tooMany")); break; }
+    if (f.type.startsWith("image/") && !/svg/.test(f.type)) { try { const src = await toDataURL((await shrink(f, 1000, 0.75)) || f); stAtts.push({ kind: "image", name: f.name, src, thumb: src }); } catch { toast(t("errUpload")); } }
+    else if (isText(f) && f.size < 2e6) stAtts.push({ kind: "text", name: f.name, text: (await readText(f).catch(() => "")).slice(0, 60000) }); else toast(t("spTextOnly"));
+  }
+  renderAtts();
+}
+function renderAtts() { const box = $("stAtts"); box.textContent = ""; box.hidden = !stAtts.length; stAtts.forEach(p => { const w = el("div", "p-item"), x = el("button", "p-x", "×"); w.appendChild(attView(p)); x.setAttribute("aria-label", "Remove"); x.onclick = () => { stAtts = stAtts.filter(y => y !== p); renderAtts(); }; w.appendChild(x); box.appendChild(w); }); }
+function setupStudio() {
+  $("pgBack").onclick = closePage; $("pgGo").onclick = () => askPage(); $("pgFix").onclick = () => { const m = pageOf(); if (m && m.errs) askPage("Fix these JavaScript errors:\n" + m.errs.join("\n")); };
+  $("pgUndo").onclick = () => { const m = pageOf(); if (!m || pgBusy || !(m.old || []).length) return; m.html = m.old.pop(); saveMedia(); drawPage(m); };
+  $("pgMore").onclick = e => { const m = pageOf(); if (m) moreBtn(() => mediaMenu(m), m.title).onclick(e); };
+  $("stPlus").onclick = () => { $("stFile").value = ""; $("stFile").click(); }; $("stFile").onchange = e => addAtts(e.target.files);
+  $("cMic").onclick = dictate("cPrompt", "cMic"); $("mMic").onclick = dictate("mPrompt", "mMic"); $("pgMic").onclick = dictate("pgAsk", "pgMic");
+  for (const [id, go] of [["cPrompt", createGo], ["mPrompt", studioGo], ["pgAsk", () => askPage()]]) { const i = $(id); i.addEventListener("input", () => growPill(i)); i.addEventListener("focus", warmUp); i.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && settings.enterSend) { e.preventDefault(); if (!mBusy && !pgBusy) go(); } }); }
+  $("findBtn").onclick = () => setFind($("findQ").hidden); $("findQ").oninput = e => { findQ = e.target.value.trim().toLowerCase(); renderView(); };
+  window.addEventListener("message", e => {
+    const m = pageOf(); if (!m || e.source !== $("pgFrame").contentWindow || !e.data || !e.data.__nova) return;
+    if (e.data.kind === "store") { const d = e.data.data; if (d && typeof d === "object" && JSON.stringify(d).length < 2e6) { m.store = d; clearTimeout(m.t); setTimeout(saveMedia, 400); } }
+    else if (e.data.kind === "error") { m.errs = [...(m.errs || []), String(e.data.msg).slice(0, 300)].slice(0, 6); $("pgFix").hidden = false; }
+  });
+}
+let thumbs = null;
 function renderGallery() {
-  const box = $("gallery"); box.textContent = "";
-  if (!media.length) { const e = el("div", "empty", t("galleryEmpty")); e.style.columnSpan = "all"; box.appendChild(e); return; }
-  media.forEach(m => {
-    const card = el("div", "g-item"); let v;
-    if (m.kind === "video") { v = el("video"); v.src = mediaSrc(m); v.controls = true; v.playsInline = true; v.loop = true; v.preload = "metadata"; }
+  const box = $("gallery"); box.textContent = ""; if (thumbs) thumbs.disconnect();
+  const list = media.filter(m => found((m.title || "") + " " + m.prompt));
+  if (!list.length) { box.appendChild(emptyBox(STUDIO_ICON, t(media.length ? "noMatch" : "stEmpty"))); return; }
+  // Pages come alive only while their card is on the screen.
+  const lite = document.documentElement.classList.contains("lite");
+  thumbs = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { const f = e.target; if (e.isIntersecting && !f.dataset.on) { f.dataset.on = 1; f.srcdoc = showPage(f.item); } else if (!e.isIntersecting && f.dataset.on) { delete f.dataset.on; f.removeAttribute("srcdoc"); } }), { root: $("studioView"), rootMargin: "60px" }) : null;
+  list.forEach(m => {
+    const card = el("div", "g-item"), pic = el("div", "g-pic"); let v;
+    if (m.kind === "page") { v = el("button", "g-page"); const f = el("iframe"); f.setAttribute("sandbox", lite ? "" : "allow-scripts"); f.setAttribute("tabindex", "-1"); f.title = m.title; f.item = m; v.appendChild(f); v.setAttribute("aria-label", m.title); v.onclick = () => openPage(m); if (thumbs) thumbs.observe(f); }
+    else if (m.kind === "video") { v = el("video"); v.src = mediaSrc(m); v.controls = true; v.playsInline = true; v.loop = true; v.preload = "metadata"; }
     else { v = el("img"); v.src = mediaSrc(m); v.loading = "lazy"; v.alt = m.prompt; v.onclick = () => view(mediaSrc(m)); }
-    const cap = el("div", "g-cap"), p = el("p", null, m.prompt); p.dir = "auto";
-    const bar = el("div", "g-bar"); bar.appendChild(el("small", null, (m.kind === "video" ? "🎬 " : "🖼 ") + (m.engine || "")));
-    const btn = (icon, title, fn) => { const b = el("button", null, icon); b.title = title; b.setAttribute("aria-label", title); b.onclick = fn; bar.appendChild(b); };
-    btn("⬇", t("download"), () => downloadMedia(m));
-    if (m.kind === "image") btn("💬", t("useInChat"), () => useInChat(m));
-    btn("🗑", t("deleteChat"), () => {
-      if (!confirm(t("confirmDeleteMedia"))) return;
-      media = media.filter(z => z !== m);
-      if (mediaURLs.has(m.id)) { URL.revokeObjectURL(mediaURLs.get(m.id)); mediaURLs.delete(m.id); }
-      saveMedia(); renderGallery();
-    });
-    cap.append(p, bar); card.append(v, cap); box.appendChild(card);
+    pic.appendChild(v); const cap = el("div", "g-cap"), tx = el("span", "sp-t"), n = el("b", null, m.title || m.prompt); n.dir = "auto";
+    tx.append(n, el("small", null, [ago(m.at), m.engine].filter(Boolean).join(" · "))); cap.append(tx, moreBtn(() => mediaMenu(m), m.title || m.prompt)); card.append(pic, cap); box.appendChild(card);
   });
 }
 async function downloadMedia(m) {
@@ -3793,6 +3990,7 @@ $("langSel").onchange = e => { settings.language = e.target.value; saveSettings(
 $("themeSel").onchange = e => { settings.theme = e.target.value; saveSettings(); applyTheme(); };
 $("styleSel").onchange = e => { settings.style = e.target.value; saveSettings(); };
 $("fontSel").onchange = e => { settings.font = e.target.value; saveSettings(); applyFont(); };
+$("openLastSel").onchange = e => { settings.openLast = e.target.checked; saveSettings(); };
 $("enterSel").onchange = e => { settings.enterSend = e.target.checked; saveSettings(); };
 $("customSel").addEventListener("input", e => { settings.custom = e.target.value.slice(0, 2000); saveSettings(); });
 $("exportChat").onclick = exportChat;
@@ -3823,10 +4021,11 @@ $("connBtn").onclick = e => { e.stopPropagation(); renderConn(); $("pmMain").hid
 $("photoInput").onchange = e => addFiles(e.target.files, true);
 $("fileInput").onchange = e => addFiles(e.target.files);
 $("audioInput").onchange = e => { const f = e.target.files && e.target.files[0]; if (f) transcribe(f); };
-$("voiceBtn").onclick = voice; setupSpaces(); setupStudy();
+$("voiceBtn").onclick = dictate("input", "voiceBtn"); setupSpaces(); setupStudy(); setupStudio();
 $("input").addEventListener("focus", warmUp); $("input").addEventListener("input", warmUp); setTimeout(warmUp, 300);
 $("plusBtn").onclick = e => { e.stopPropagation(); setLvl(false); setPlus($("plusMenu").hidden); };
 $("lvlBtn").onclick = e => { e.stopPropagation(); setPlus(false); setLvl($("lvlMenu").hidden); };
+$("lvlMenu").addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", e => { if (!$("lvlMenu").hidden && !e.target.closest("#lvlMenu,#lvlBtn")) setLvl(false); });
 document.addEventListener("click", e => { if (!$("plusMenu").hidden && !e.target.closest("#plusMenu,#plusBtn")) setPlus(false); });
 ["camBtn", "photoBtn", "fileBtn"].forEach(id => $(id).addEventListener("click", () => setPlus(false)));
@@ -3841,9 +4040,7 @@ document.querySelectorAll(".cv-tab").forEach(b => b.onclick = () => setTab(b.dat
 document.querySelectorAll("#navSeg button").forEach(b => b.onclick = () => setView(b.dataset.view));
 $("cGo").onclick = createGo;
 $("projImport").onchange = e => importProject(e.target.files);
-document.querySelectorAll("#mKind button").forEach(b => b.onclick = () => setKind(b.dataset.k));
 $("mGo").onclick = studioGo;
-$("mEnhance").onclick = enhancePrompt;
 $("mPrompt").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); studioGo(); } });
 $("cvChat").onclick = closeCanvas;
 $("cvFull").onclick = () => { const on = !$("canvas").classList.contains("full"); $("canvas").classList.toggle("full", on); $("cvFull").classList.toggle("on", on); setTab(cv.tab); if (cv.cm) requestAnimationFrame(() => cv.cm.refresh()); };
@@ -3877,16 +4074,27 @@ document.addEventListener("keydown", e => {
   if (mod && !e.shiftKey && e.key.toLowerCase() === "k") { e.preventDefault(); if (innerWidth <= 760) openSide(); $("search").focus(); return; }
   if (mod && e.shiftKey && e.key.toLowerCase() === "o") { e.preventDefault(); $("newChat").click(); return; }
   if (e.key === "/" && !typing && !mod) { e.preventDefault(); $("input").focus(); return; }
-  if (e.key !== "Escape") return;
+  if (e.key === "Escape") closeTop();
+});
+function closeTop() {
   if (!$("startSheet").hidden) $("startSheet").hidden = true;
   else if (!$("viewer").hidden) { $("viewer").hidden = true; $("viewerImg").src = ""; }
   else if (!$("settings").hidden) closeSettings();
   else if (talk.on) talkClose();
-  else if (!$("plusMenu").hidden) setPlus(false);
   else if (!$("lvlMenu").hidden) setLvl(false);
+  else if (openPg) closePage();
+  else if (!$("plusMenu").hidden) setPlus(false);
   else if ($("sidebar").classList.contains("open")) closeSide();
   else if ($("canvas").classList.contains("full")) $("cvFull").click();
   else closeCanvas();
+}
+// The phone's back button closes what is open (a sheet, a page, a section) before it leaves the app.
+const layers = () => (curView !== "chat") + !!openPg + ["startSheet", "viewer", "settings", "lvlMenu", "plusMenu", "canvas"].filter(i => !$(i).hidden).length + $("sidebar").classList.contains("open") + !!talk.on;
+let backs = 0;
+document.addEventListener("click", () => setTimeout(() => { while (backs < layers()) { history.pushState({ nova: ++backs }, ""); } }, 60), true);
+window.addEventListener("popstate", () => {
+  backs = Math.max(0, backs - 1); if (!layers()) return;
+  const n = layers(); closeTop(); if (layers() === n && curView !== "chat") { if (curView === "projects" && openSp) $("spBack").click(); else if (curView === "study" && openQz) $("qzBack").click(); else setView("chat"); }
 });
 window.addEventListener("online", updateAccount); window.addEventListener("offline", updateAccount);
 const ws = $("workspace");
@@ -3958,7 +4166,12 @@ const chatsLoaded = loadChats().then(list => {
   chats = list;
   // A reply that was being written when the phone closed the app: keep what arrived.
   chats.forEach(c => { if (c.draft) { c.messages.push({ role: "assistant", text: c.draft, cut: true, at: c.updated || Date.now() }); delete c.draft; save(); } });
-  if (chats.length) currentId = sorted()[0].id; });
+  // A new start opens the question screen. A refresh (or a page the phone dropped minutes ago) comes back to the same chat.
+  let back = null; try { back = JSON.parse(sessionStorage.getItem("nova_at") || "null"); } catch {}
+  const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  if (settings.openLast) currentId = chats.length ? sorted()[0].id : null;
+  else if (back && (nav.type === "reload" || document.wasDiscarded) && Date.now() - back.at < 6e5 && chats.some(c => c.id === back.id)) currentId = back.id; });
+window.addEventListener("pagehide", () => { try { sessionStorage.setItem("nova_at", JSON.stringify({ id: currentId, at: Date.now() })); } catch {} });
 Promise.all([chatsLoaded, domReady, spacesLoaded, quizzesLoaded]).then(() => { renderHistory(); renderMessages(); scrollDown(true); handleLaunch(); });
 if (keys.gemini && !loadLS(KEY_GM_MODELS, null)) setTimeout(() => loadGeminiModels(), 1500);
 if (keys.gemini && Date.now() - (gmMedia().at || 0) > 3 * 864e5) setTimeout(loadGeminiMedia, 2500);
