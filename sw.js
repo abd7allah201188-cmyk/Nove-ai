@@ -1,14 +1,19 @@
 /* NOVA AI service worker: opens instantly from the saved copy, works without internet, updates quietly.
    A new index.html is noticed in the background and the page is told, so nobody waits for a download. */
-const CACHE = "nova-app-v13";
+const CACHE = "nova-app-v13.1";
 const PAGE = "./index.html";
 const SHELL = [PAGE, "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 const LIBS = /^https:\/\/cdn\.jsdelivr\.net\/npm\/codemirror@/; // the code editor: fixed version, safe to keep
 
+const isNova = t => t.length > 100000 && t.includes("NOVA AI") && t.trimEnd().endsWith("</html>");
+
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.add(new Request(PAGE, { cache: "no-cache" }));
+    // While index.html is missing on the server, GitHub shows another page there: keep the copy this phone already has.
+    const res = await fetch(new Request(PAGE, { cache: "no-cache" })).catch(() => null);
+    if (res && res.ok && isNova(await res.clone().text())) await cache.put(PAGE, res);
+    else { const old = await caches.match(PAGE); if (!old || !isNova(await old.clone().text())) throw new Error("NOVA page not found"); await cache.put(PAGE, old); }
     // A missing icon must not stop the app from installing.
     await Promise.all(SHELL.slice(1).map(u => cache.add(new Request(u, { cache: "no-cache" })).catch(() => {})));
     await self.skipWaiting();
@@ -28,6 +33,7 @@ async function refreshPage(notify) {
   if (!res.ok) return res;
   const cache = await caches.open(CACHE), old = await cache.match(PAGE);
   const fresh = await res.clone().text();
+  if (!isNova(fresh)) return res;
   if (old && (await old.text()) === fresh) return res;
   await cache.put(PAGE, res.clone());
   if (old && notify) for (const c of await self.clients.matchAll({ type: "window" })) c.postMessage({ type: "nova-update" });
