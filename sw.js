@@ -1,6 +1,6 @@
 /* NOVA AI service worker: opens instantly from the saved copy, works without internet, updates quietly.
    A new index.html is noticed in the background and the page is told, so nobody waits for a download. */
-const CACHE = "nova-app-v13.1";
+const CACHE = "nova-app-v13.2";
 const PAGE = "./index.html";
 const SHELL = [PAGE, "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 const LIBS = /^https:\/\/cdn\.jsdelivr\.net\/npm\/codemirror@/; // the code editor: fixed version, safe to keep
@@ -27,9 +27,21 @@ self.addEventListener("activate", event => {
   })());
 });
 
+// A question has the line for itself: a download of the new version stops and starts again when the answer is there.
+let busyTill = 0, loading = null;
+self.addEventListener("message", e => { if (!e.data || e.data.k !== "busy") return; busyTill = e.data.on ? Date.now() + 90000 : 0; if (e.data.on && loading) loading.abort(); });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function refreshQuietly() {
+  for (let n = 0; n < 4; n++) {
+    for (let k = 0; k < 45 && Date.now() < busyTill; k++) await wait(2000);
+    loading = new AbortController();
+    try { return await refreshPage(true, loading.signal); } catch (e) { if (e.name !== "AbortError") throw e; await wait(3000); } finally { loading = null; }
+  }
+}
+
 // Asks the server for the page; "no-cache" costs almost nothing when it has not changed.
-async function refreshPage(notify) {
-  const res = await fetch(PAGE, { cache: "no-cache" });
+async function refreshPage(notify, signal) {
+  const res = await fetch(PAGE, { cache: "no-cache", signal, priority: notify ? "low" : "auto" });
   if (!res.ok) return res;
   const cache = await caches.open(CACHE), old = await cache.match(PAGE);
   const fresh = await res.clone().text();
@@ -51,7 +63,7 @@ self.addEventListener("fetch", event => {
       event.respondWith((async () => {
         const hit = await (await caches.open(CACHE)).match(PAGE);
         if (!hit) return refreshPage(false);
-        event.waitUntil(new Promise(r => setTimeout(r, 1500)).then(() => refreshPage(true)).catch(() => {}));
+        event.waitUntil(wait(6000).then(refreshQuietly).catch(() => {}));
         return hit;
       })());
       return;
