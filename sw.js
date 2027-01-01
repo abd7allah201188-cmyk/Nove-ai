@@ -1,6 +1,6 @@
 /* NOVA AI service worker: opens instantly from the saved copy, works without internet, updates quietly.
    A new index.html is noticed in the background and the page is told, so nobody waits for a download. */
-const CACHE = "nova-app-v13.7";
+const CACHE = "nova-app-v13.8";
 const PAGE = "./index.html";
 const SHELL = [PAGE, "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 const LIBS = /^https:\/\/cdn\.jsdelivr\.net\/npm\/codemirror@/; // the code editor: fixed version, safe to keep
