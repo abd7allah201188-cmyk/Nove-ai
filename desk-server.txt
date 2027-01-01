@@ -1,0 +1,164 @@
+/* NOVA Desk 2: complaints, suggestions, the user count, subscribers and their library, kept in your own Google sheet.
+   1) Run "setup" once (Run button). 2) The password appears in the log. 3) Deploy → New deployment → Web app. */
+var ZONE = "Asia/Aden", LIMIT = { perUser: 5, perDay: 300, newUsers: 3000, text: 1500 };
+var HEAD = {
+  users: ["id", "first", "last", "days", "version", "phone", "lang"],
+  messages: ["mid", "id", "at", "type", "text", "contact", "version", "phone", "status", "reply", "replyAt", "vip"],
+  days: ["day", "active", "new", "messages"],
+  subs: ["sid", "code", "name", "plan", "start", "end", "state", "ids", "seats", "brand", "color", "note", "seen"],
+  pays: ["pid", "sid", "at", "days", "amount", "note"],
+  lib: ["lid", "at", "title", "kind", "body", "plan"]
+};
+
+function setup() {
+  var p = PropertiesService.getScriptProperties();
+  if (!p.getProperty("sheet")) {
+    var file = SpreadsheetApp.create("NOVA Desk"), first = file.getSheets()[0];
+    Object.keys(HEAD).forEach(function (n) { var s = file.insertSheet(n); s.getRange(1, 1, 1, HEAD[n].length).setValues([HEAD[n]]); s.getRange(1, 1, s.getMaxRows(), HEAD[n].length).setNumberFormat("@"); s.setFrozenRows(1); });
+    file.deleteSheet(first); p.setProperty("sheet", file.getId());
+  }
+  if (!p.getProperty("pass")) p.setProperty("pass", Utilities.getUuid().replace(/-/g, "").slice(0, 16));
+  Logger.log("كلمة السر: " + p.getProperty("pass"));
+}
+// Forgot the password or someone saw it? Run this: a new one appears in the log.
+function newPassword() { PropertiesService.getScriptProperties().deleteProperty("pass"); setup(); }
+
+function doGet() { return out({ ok: true, app: "NOVA Desk" }); }
+function doPost(e) {
+  var q; try { q = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: "bad request" }); }
+  if (!q || typeof q !== "object") return out({ ok: false, error: "bad request" });
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); } catch (x) { return out({ ok: false, error: "busy" }); }
+  try {
+    if (q.k === "admin") return out(admin(q));
+    if (!/^[\w-]{16,80}$/.test(String(q.id || ""))) return out({ ok: false, error: "bad id" });
+    if (q.k === "hi") return out(hello(q));
+    if (q.k === "msg") return out(message(q));
+    if (q.k === "plans") return out({ ok: true, prices: prices() });
+    if (q.k === "sub") return out(check(q));
+    if (q.k === "lib") return out(library(q));
+    if (q.k === "mine") return out({ ok: true, list: rows("messages").filter(function (m) { return m.id === q.id; }).slice(-10).reverse().map(function (m) { return { type: m.type, text: m.text, at: m.at, status: m.status, reply: m.reply }; }) });
+    return out({ ok: false, error: "bad request" });
+  } catch (x) { console.error(x); return out({ ok: false, error: "server" }); } finally { lock.releaseLock(); }
+}
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+var book_ = null;
+function sheet(n) {
+  if (!book_) book_ = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("sheet")); var s = book_.getSheetByName(n);
+  // A page that an older version did not have is made by itself.
+  if (!s) { s = book_.insertSheet(n); s.getRange(1, 1, s.getMaxRows(), HEAD[n].length).setNumberFormat("@"); s.getRange(1, 1, 1, HEAD[n].length).setValues([HEAD[n]]); s.setFrozenRows(1); }
+  return s;
+}
+function rows(n) {
+  var s = sheet(n), last = s.getLastRow(); if (last < 2) return [];
+  return s.getRange(2, 1, last - 1, HEAD[n].length).getValues().map(function (r, i) { var o = { row: i + 2 }; HEAD[n].forEach(function (h, c) { o[h] = String(r[c]); }); return o; });
+}
+// Text from strangers is never run as a formula.
+function safe(x, max) { x = String(x == null ? "" : x).slice(0, max); return /^[=+\-@'\t\r]/.test(x) ? "'" + x : x; }
+function add(n, list) { var s = sheet(n); s.getRange(s.getLastRow() + 1, 1, 1, list.length).setValues([list]); }
+function put(n, row, name, v) { sheet(n).getRange(row, HEAD[n].indexOf(name) + 1).setValue(v); }
+function today() { return Utilities.formatDate(new Date(), ZONE, "yyyy-MM-dd"); }
+function now() { return Utilities.formatDate(new Date(), ZONE, "yyyy-MM-dd HH:mm"); }
+function bump(name) {
+  var d = today(), r = rows("days").filter(function (x) { return x.day === d; })[0];
+  if (!r) { add("days", [d, "0", "0", "0"]); r = rows("days").filter(function (x) { return x.day === d; })[0]; }
+  put("days", r.row, name, String(Number(r[name]) + 1));
+}
+function dayOf(name) { var d = today(), r = rows("days").filter(function (x) { return x.day === d; })[0]; return r ? Number(r[name]) : 0; }
+
+function hello(q) {
+  var d = today(), u = rows("users").filter(function (x) { return x.id === q.id; })[0];
+  if (!u) {
+    if (dayOf("new") >= LIMIT.newUsers) return { ok: false, error: "limit" };
+    add("users", [safe(q.id, 80), d, d, "1", safe(q.v, 10), safe(q.phone, 40), safe(q.lang, 8)]); bump("new"); bump("active");
+  } else if (u.last !== d) {
+    put("users", u.row, "last", d); put("users", u.row, "days", String(Number(u.days) + 1)); put("users", u.row, "version", safe(q.v, 10)); put("users", u.row, "phone", safe(q.phone, 40)); bump("active");
+  }
+  return { ok: true, replies: rows("messages").filter(function (m) { return m.id === q.id && m.reply; }).length };
+}
+function message(q) {
+  var text = String(q.text || "").trim(), d = today(); if (text.length < 5) return { ok: false, error: "short" };
+  var all = rows("messages").filter(function (m) { return m.at.slice(0, 10) === d; });
+  if (all.length >= LIMIT.perDay || all.filter(function (m) { return m.id === q.id; }).length >= LIMIT.perUser) return { ok: false, error: "limit" };
+  add("messages", [Utilities.getUuid(), safe(q.id, 80), now(), ["idea", "sub"].indexOf(q.type) >= 0 ? q.type : "complaint", safe(text, LIMIT.text), safe(q.contact, 80), safe(q.v, 10), safe(q.phone, 40), "new", "", "", q.code && find(q).sub ? "1" : ""]); bump("messages");
+  return { ok: true };
+}
+/* ===== Subscribers =====
+   The code opens the library and the school name. Both stay here and are only given to a code that is still valid, so the page cannot be tricked. */
+var PLANS = { person: 2, school: 30 }, ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function prices() { var p = PropertiesService.getScriptProperties(); return { person: p.getProperty("pr_person") || "", school: p.getProperty("pr_school") || "", cur: p.getProperty("pr_cur") || "" }; }
+function stamp(d) { var x = String(d).split("-"); return Date.UTC(Number(x[0]), Number(x[1]) - 1, Number(x[2])); }
+function plus(d, n) { return new Date(stamp(d) + n * 864e5).toISOString().slice(0, 10); }
+function left(end) { return Math.round((stamp(end) - stamp(today())) / 864e5); }
+function whole(x, min, max) { x = Math.round(Number(x)); return isFinite(x) ? Math.max(min, Math.min(max, x)) : min; }
+function clean(code) { code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return code.length === 16 && code.slice(0, 4) === "NOVA" ? code.slice(4) : code; }
+function newCode() {
+  var used = rows("subs").map(function (x) { return x.code; }), c;
+  do { var hex = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, "").replace(/^(.{12}).(.{3})./, "$1$2"); c = ""; for (var i = 0; c.length < 12 && i + 2 <= hex.length; i += 2) { var n = parseInt(hex.slice(i, i + 2), 16); if (n < 248) c += ABC.charAt(n % 31); } } while (c.length < 12 || used.indexOf(c) >= 0);
+  return c;
+}
+function show(c) { return "NOVA-" + c.slice(0, 4) + "-" + c.slice(4, 8) + "-" + c.slice(8); }
+// Who is asking, with which code? A phone that is not on the list yet may join while a seat is free.
+function find(q, join) {
+  var c = clean(q.code), cache = CacheService.getScriptCache(), key = "bad_" + String(q.id).slice(0, 80), bad = Number(cache.get(key) || 0); if (bad >= 10) return { error: "wait" };
+  var s = c.length === 12 ? rows("subs").filter(function (x) { return x.code === c; })[0] : null; if (!s) { cache.put(key, String(bad + 1), 3600); return { error: "code" }; }
+  var ids = s.ids ? s.ids.split(",") : [], mine = ids.indexOf(q.id) >= 0;
+  if (s.state !== "on") return { error: "paused", old: mine ? s : null }; if (left(s.end) < 0) return { error: "ended", old: mine ? s : null };
+  if (!mine) { if (!join) return { error: "phone" }; if (ids.length >= Number(s.seats)) return { error: "seats" }; ids.push(q.id); put("subs", s.row, "ids", safe(ids.join(","), 20000)); }
+  return { sub: s };
+}
+function check(q) {
+  var f = find(q, q.join === true), s = f.sub; if (!s) return { ok: false, error: f.error, end: f.old ? f.old.end : "" };
+  if (s.seen !== today()) put("subs", s.row, "seen", today());
+  return { ok: true, sub: { plan: s.plan, start: s.start, end: s.end, left: left(s.end), brand: s.brand, color: s.color, code: show(s.code) }, lib: items(s.plan).map(function (x) { return { lid: x.lid, at: x.at, title: x.title, kind: x.kind }; }) };
+}
+function items(plan) { return rows("lib").filter(function (x) { return x.plan !== "school" || plan === "school"; }).reverse(); }
+function library(q) {
+  var f = find(q); if (!f.sub) return { ok: false, error: f.error }; var x = items(f.sub.plan).filter(function (i) { return i.lid === q.lid; })[0];
+  return x ? { ok: true, item: { title: x.title, kind: x.kind, body: x.body } } : { ok: false, error: "missing" };
+}
+function paid(sid, days, q) { add("pays", [Utilities.getUuid(), sid, now(), String(days), safe(whole(q.amount, 0, 1e9), 12), safe(q.paynote, 120)]); }
+function desk(q) {
+  if (q.do === "sub-new") {
+    var name = String(q.name || "").trim(), plan = q.plan === "school" ? "school" : "person", days = whole(q.days, 1, 730); if (!name) return { ok: false, error: "name" };
+    var c = newCode(), sid = Utilities.getUuid(); add("subs", [sid, c, safe(name, 80), plan, today(), plus(today(), days), "on", "", String(whole(q.seats || PLANS[plan], 1, 300)), safe(q.brand, 60), /^#[0-9a-f]{6}$/i.test(q.color || "") ? q.color : "", safe(q.note, 300), ""]); paid(sid, days, q);
+    // The code goes back to the person who asked, inside NOVA.
+    var m = q.mid && rows("messages").filter(function (x) { return x.mid === q.mid; })[0]; if (m) { put("messages", m.row, "reply", "تم تفعيل اشتراكك. رمزك: " + show(c)); put("messages", m.row, "replyAt", now()); put("messages", m.row, "status", "done"); }
+    return { ok: true, code: show(c) };
+  }
+  if (q.do === "prices") { var p = PropertiesService.getScriptProperties(); ["person", "school", "cur"].forEach(function (k) { p.setProperty("pr_" + k, String(q[k] || "").trim().slice(0, 30)); }); return { ok: true }; }
+  if (q.do === "lib-save") {
+    var title = String(q.title || "").trim(), kind = q.kind === "link" ? "link" : "text", body = String(q.body || "").trim(); if (!title || !body) return { ok: false, error: "empty" }; if (kind === "link" && !/^https:\/\/[^\s]+$/.test(body)) return { ok: false, error: "link" };
+    var old = q.lid && rows("lib").filter(function (x) { return x.lid === q.lid; })[0], v = [old ? old.lid : Utilities.getUuid(), today(), safe(title, 120), kind, safe(body, 40000), q.plan === "school" ? "school" : "all"];
+    if (old) sheet("lib").getRange(old.row, 1, 1, v.length).setValues([v]); else add("lib", v); return { ok: true };
+  }
+  if (q.do === "lib-delete") { var l = rows("lib").filter(function (x) { return x.lid === q.lid; })[0]; if (!l) return { ok: false, error: "missing" }; sheet("lib").deleteRow(l.row); return { ok: true }; }
+  var s = rows("subs").filter(function (x) { return x.sid === q.sid; })[0]; if (!s) return { ok: false, error: "missing" };
+  if (q.do === "sub-renew") { var n = whole(q.days, 1, 730); put("subs", s.row, "end", plus(left(s.end) < 0 ? today() : s.end, n)); put("subs", s.row, "state", "on"); paid(s.sid, n, q); }
+  else if (q.do === "sub-state") put("subs", s.row, "state", q.state === "pause" ? "pause" : "on");
+  else if (q.do === "sub-phones") put("subs", s.row, "ids", "");
+  else if (q.do === "sub-code") { put("subs", s.row, "code", newCode()); put("subs", s.row, "ids", ""); }
+  else if (q.do === "sub-edit") { if (!String(q.name || "").trim()) return { ok: false, error: "name" }; put("subs", s.row, "name", safe(String(q.name).trim(), 80)); put("subs", s.row, "brand", safe(q.brand, 60)); put("subs", s.row, "color", /^#[0-9a-f]{6}$/i.test(q.color || "") ? q.color : ""); put("subs", s.row, "note", safe(q.note, 300)); put("subs", s.row, "seats", String(whole(q.seats, 1, 300))); }
+  else if (q.do === "pay-delete") { var y = rows("pays").filter(function (x) { return x.pid === q.pid && x.sid === s.sid; })[0]; if (!y) return { ok: false, error: "missing" }; sheet("pays").deleteRow(y.row); put("subs", s.row, "end", plus(s.end, -Number(y.days))); }
+  else if (q.do === "sub-delete") { sheet("subs").deleteRow(s.row); rows("pays").filter(function (x) { return x.sid === s.sid; }).reverse().forEach(function (x) { put("pays", x.row, "note", safe("(محذوف) " + s.name + " " + x.note, 120)); }); }
+  else return { ok: false, error: "bad request" };
+  return { ok: true };
+}
+function admin(q) {
+  var pass = PropertiesService.getScriptProperties().getProperty("pass");
+  if (!pass || String(q.pass || "") !== pass) return { ok: false, error: "password" };
+  if (q.do === "list") {
+    var us = rows("users"), d = today(), week = Utilities.formatDate(new Date(Date.now() - 6 * 864e5), ZONE, "yyyy-MM-dd"), count = function (key) { var o = {}; us.forEach(function (u) { o[u[key]] = (o[u[key]] || 0) + 1; }); return o; };
+    return { ok: true, desk: 2, prices: prices(), lib: rows("lib").reverse().map(function (x) { return { lid: x.lid, at: x.at, title: x.title, kind: x.kind, body: x.body, plan: x.plan }; }), pays: rows("pays").slice(-1500).reverse().map(function (x) { return { pid: x.pid, sid: x.sid, at: x.at, days: Number(x.days), amount: Number(x.amount) || 0, note: x.note }; }),
+      subs: rows("subs").reverse().map(function (x) { return { sid: x.sid, code: show(x.code), name: x.name, plan: x.plan, start: x.start, end: x.end, left: left(x.end), state: x.state, phones: x.ids ? x.ids.split(",").length : 0, seats: Number(x.seats), brand: x.brand, color: x.color, note: x.note, seen: x.seen }; }), total: us.length, today: us.filter(function (u) { return u.last === d; }).length, week: us.filter(function (u) { return u.last >= week; }).length, back: us.filter(function (u) { return Number(u.days) > 1; }).length, versions: count("version"), phones: count("phone"), day: d,
+      days: rows("days").slice(-14).map(function (x) { return { day: x.day, active: Number(x.active), fresh: Number(x["new"]) }; }),
+      list: rows("messages").slice(-400).reverse().map(function (m) { return { mid: m.mid, at: m.at, type: m.type, text: m.text, contact: m.contact, version: m.version, phone: m.phone, status: m.status, reply: m.reply, vip: m.vip === "1" }; }) };
+  }
+  if (/^(sub|pay|lib)-|^prices$/.test(String(q.do))) return desk(q);
+  var m = rows("messages").filter(function (x) { return x.mid === q.mid; })[0]; if (!m) return { ok: false, error: "missing" };
+  if (q.do === "status") put("messages", m.row, "status", q.status === "done" ? "done" : "new");
+  else if (q.do === "reply") { put("messages", m.row, "reply", safe(String(q.reply || "").trim(), LIMIT.text)); put("messages", m.row, "replyAt", now()); }
+  else if (q.do === "delete") sheet("messages").deleteRow(m.row);
+  else return { ok: false, error: "bad request" };
+  return { ok: true };
+}
