@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0c0c0b"><title>NOVA Desk</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%23191918%22/%3E%3Ccircle cx=%2230%22 cy=%2235%22 r=%2217%22 fill=%22%231f9d8c%22/%3E%3Cpath d=%22M34 12h18a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H43l-6 5v-5h-3a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z%22 fill=%22%23ff8f6b%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../Nove-ai/apple-touch-icon.png">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+51CvsVV/Hs3Pf8anQs74sgFzJ3Eswxwrcpe1JF+HzI='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#0c0c0b"><title>NOVA Desk</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2215%22 fill=%22%23191918%22/%3E%3Ccircle cx=%2230%22 cy=%2235%22 r=%2217%22 fill=%22%231f9d8c%22/%3E%3Cpath d=%22M34 12h18a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H43l-6 5v-5h-3a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z%22 fill=%22%23ff8f6b%22/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="../Nove-ai/apple-touch-icon.png">
 <style>
 :root{--top:#0c0c0b;--bg:#191918;--panel:#232322;--panel2:#30302e;--line:#363633;--text:#f3f1ea;--muted:#a9a69b;--sel:#4fd0b8;--bad:#ff8f87;--ok:#5ee0ad}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--text);font:16px/1.65 system-ui,"Noto Sans Arabic",sans-serif}[hidden]{display:none!important}
@@ -19,11 +19,12 @@ header h1{font-size:19px;white-space:nowrap}header>div{display:flex}header butto
 .step img{display:block;width:100%;height:auto;border-radius:24px;border:6px solid #3a3a37;background:#191918}figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
 .safe{background:var(--panel);border-radius:24px;padding:22px 20px;margin:10px 0 34px}.safe h2{margin:0 0 8px}#login{max-width:440px;margin:0 auto}#login h2{margin-top:0}button.go{background:var(--sel);color:#06231e}@media(prefers-color-scheme:light){button.go{color:#fff}}#days i{background:var(--sel)}
 @media(max-width:620px){.step,.step:nth-of-type(even){display:block}.step figure,.step:nth-of-type(even) figure{width:min(270px,80vw);margin:20px auto 0}}
-#nav{position:sticky;top:0;z-index:3;display:flex;background:var(--bg);padding:8px 0;margin:0 0 14px;border-bottom:1px solid var(--line)}#nav button{flex:1;padding:0 4px;background:none;color:var(--muted);font-size:15px;white-space:nowrap}#nav button[aria-pressed=true]{background:var(--panel2);color:var(--text);font-weight:600}#nav em{font-style:normal;color:var(--sel);font-weight:600}
+#nav{position:sticky;top:0;z-index:3;display:flex;background:var(--bg);padding:8px 0;margin:0 0 14px;border-bottom:1px solid var(--line)}#nav button{flex:1 1 auto;padding:0 3px;background:none;color:var(--muted);font-size:15px;white-space:nowrap}#nav button[aria-pressed=true]{background:var(--panel2);color:var(--text);font-weight:600}#nav em{font-style:normal;color:var(--sel);font-weight:600}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}.cards div{background:var(--panel);border-radius:18px;padding:12px 16px}.cards b{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}@media(min-width:620px){.cards{grid-template-columns:repeat(4,1fr)}}
 .wide{width:100%}.sub h3,.lib h3{margin:0;font-size:18px;overflow-wrap:anywhere}.sub .row,.lib .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.pill{flex:none;font-size:14px;font-weight:600}.pill.on{color:var(--ok)}.pill.soon{color:#ffc46b}.pill.off{color:var(--bad)}.bar{height:6px;border-radius:3px;background:var(--panel2);margin:10px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sel);border-radius:3px}.bar.soon i{background:#ffc46b}.code{display:block;width:100%;direction:ltr;text-align:center;font-family:ui-monospace,monospace;font-size:17px;margin:8px 0}
 .form{scroll-margin-top:76px;background:var(--panel);border-radius:18px;padding:16px;margin:10px 0}.form input,.form textarea,.form select{background:var(--bg)}.form label{display:block}.form h3{margin:0 0 10px}select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:6px 0 14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}input[type=color]{height:46px;padding:5px}details{margin-top:8px}summary{min-height:40px;line-height:40px;cursor:pointer;color:var(--muted)}.pay{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:4px 0;font-size:15px}.pay button{min-height:40px;padding:0 10px;font-size:14px}.sub2 .kind{color:var(--ok)}.vip{color:#ffc46b;font-weight:600}.warn{background:var(--panel);border-radius:18px;padding:16px;margin-bottom:14px}#okmsg{position:fixed;bottom:18px;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 16px;text-align:center;z-index:9}@media(prefers-color-scheme:light){.pill.soon,.vip{color:#8a5a00}.bar.soon i{background:#c98500}}
 @media(prefers-reduced-motion:no-preference){.moon{animation:fl 5s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-7px)}}}
+@media(max-width:350px){#nav button{font-size:13px;padding:0 1px}header button{padding:0 8px;margin-inline-start:4px;font-size:14px}}@media(prefers-color-scheme:light){#nav em{color:#075e50}}
 </style></head><body><main>
 <section id="gate"><div class="top"><b>NOVA Desk</b><button id="toLogin" type="button">دخول</button></div>
 <div class="hero"><svg viewBox="0 0 320 230" role="img" aria-label="كوكب NOVA Desk تدور حوله رسائل المستخدمين"><defs><radialGradient id="g" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#e9fff9"/><stop offset=".28" stop-color="#7fe3cf"/><stop offset=".62" stop-color="#1f8d80"/><stop offset="1" stop-color="#0c3340"/></radialGradient></defs><g fill="none" stroke="#4fd0b8" stroke-width="2"><path d="M38 152C20 128 92 82 176 66s120-2 112 22" opacity=".45"/></g><circle cx="160" cy="116" r="62" fill="url(#g)"/><path d="M288 88c-8 26-72 62-146 76S46 166 38 152" fill="none" stroke="#4fd0b8" stroke-width="2.5"/><g class="moon"><path d="M212 26h66a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14h-40l-15 13v-13h-11a14 14 0 0 1-14-14V40a14 14 0 0 1 14-14z" fill="#ff8f6b"/><path d="M216 45h58M216 59h36" stroke="#4a1a0a" stroke-width="5" stroke-linecap="round"/></g><path d="M36 150h62a13 13 0 0 1 13 13v22a13 13 0 0 1-13 13H74l-14 13v-13H36a13 13 0 0 1-13-13v-22a13 13 0 0 1 13-13z" style="fill:var(--text)"/><path d="M42 174l10 10 20-20" fill="none" style="stroke:var(--bg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -37,13 +38,21 @@ header h1{font-size:19px;white-space:nowrap}header>div{display:flex}header butto
 <form id="login"><h2>دخول المطوّر</h2><label>رابط الخادم<input id="url" dir="ltr" autocomplete="off" inputmode="url" placeholder="https://script.google.com/…/exec" required></label><label>كلمة السر<input id="pass" dir="ltr" type="password" autocomplete="current-password" required></label><button class="go" id="enter">دخول</button><p class="err" id="gerr" role="alert"></p></form></section>
 <section id="app" hidden><header><h1>NOVA Desk</h1><div><button id="help">الشرح</button><button id="again">تحديث</button><button id="leave">خروج</button></div></header>
 <p class="err" id="aerr" role="alert"></p><nav id="nav" aria-label="الأقسام"></nav>
-<div data-p="subs"><div class="warn" id="oldsrv" hidden><b>الخادم قديم</b><p>قسم المشتركين والمكتبة يحتاجان كود الخادم الجديد. الرسائل والأرقام تعمل كما كانت.</p><ol><li>اضغط «نسخ الكود الجديد».</li><li>افتح مشروعك في Google Apps Script، امسح الكود القديم كله، والصق الجديد، ثم احفظ.</li><li>اضغط Deploy ثم Manage deployments ثم علامة القلم.</li><li>في Version اختر New version ثم اضغط Deploy.</li><li>ارجع إلى هنا واضغط «تحديث».</li></ol><div class="acts"><button class="go" id="srvCopy" type="button" disabled>نسخ الكود الجديد</button><button id="srvOpen" type="button">فتح Apps Script</button></div></div><div id="subsIn"><div class="cards" id="subNums"></div><button class="go wide" id="subNew" type="button">مشترك جديد</button><div id="subForm"></div><input id="find" type="search" placeholder="ابحث بالاسم أو الرمز" aria-label="ابحث بالاسم أو الرمز" style="margin-top:14px"><div class="tabs" id="subTabs"></div><div id="subList"></div><details id="priceBox"><summary>أسعار الاشتراك</summary><div id="priceIn"></div></details></div></div>
+<div data-p="subs"><div class="warn" id="oldsrv" hidden><b>الخادم يحتاج الكود الجديد</b><p>الأسعار والأنواع الجديدة تحتاج كود الخادم الجديد. لا يضيع شيء: الرسائل والمشتركون باقون.</p><ol><li>اضغط «نسخ الكود الجديد».</li><li>افتح مشروعك في Google Apps Script، امسح الكود القديم كله، والصق الجديد، ثم احفظ.</li><li>اضغط Deploy ثم Manage deployments ثم علامة القلم.</li><li>في Version اختر New version ثم اضغط Deploy.</li><li>ارجع إلى هنا واضغط «تحديث».</li></ol><div class="acts"><button class="go" id="srvCopy" type="button" disabled>نسخ الكود الجديد</button><button id="srvOpen" type="button">فتح Apps Script</button></div></div><div id="subsIn"><div class="cards" id="subNums"></div><button class="go wide" id="subNew" type="button">مشترك جديد</button><div id="subForm"></div><input id="find" type="search" placeholder="ابحث بالاسم أو الرمز" aria-label="ابحث بالاسم أو الرمز" style="margin-top:14px"><div class="tabs" id="subTabs"></div><div id="subList"></div><details id="priceBox"><summary>أسعار الاشتراك</summary><div id="priceIn"></div></details></div></div>
 <div data-p="msgs" hidden><div class="tabs" id="tabs"></div><div id="list"></div></div>
-<div data-p="lib" hidden><p class="muted">ما تضيفه هنا يظهر للمشتركين فقط. أضف ما كتبته أنت أو ما عندك إذن بنشره.</p><button class="go wide" id="libNew" type="button" style="margin-top:12px">إضافة إلى المكتبة</button><div id="libForm"></div><div id="libList"></div></div>
+<div data-p="lib" hidden><p class="muted">ما تضيفه هنا يظهر لمشتركي Max والمعاهد فقط. أضف ما كتبته أنت أو ما عندك إذن بنشره.</p><button class="go wide" id="libNew" type="button" style="margin-top:12px">إضافة إلى المكتبة</button><div id="libForm"></div><div id="libList"></div></div>
 <div data-p="nums" hidden><div class="lead"><b id="total">0</b><span>مستخدم حتى الآن</span></div><div class="facts" id="facts"></div>
 <h2>من فتح NOVA كل يوم</h2><table id="days"><tbody></tbody></table>
-<h2>الهواتف والمتصفحات</h2><div id="phones"></div></div><div id="okmsg" role="status" hidden></div></section></main>
-<script>(() => {
+<h2>الهواتف والمتصفحات</h2><div id="phones"></div></div><div data-p="safe" hidden><div class="warn"><b>وضع الطوارئ: <span id="gState"></span></b><p class="muted">شغّله إذا وصلك إزعاج كثير. تتوقف الرسائل والأجهزة الجديدة، ويبقى مشتركوك كما هم.</p><div class="acts"><button id="gBtn" type="button"></button></div></div>
+<div class="warn"><b>الهواتف الداخلة إلى دسك: <span id="inN"></span></b><p class="muted">إذا شككت أن أحدًا دخل، أخرج الجميع ثم ادخل بكلمة السر.</p><div class="acts"><button id="outAll" class="del" type="button">إخراج كل الهواتف</button></div></div>
+<div class="warn"><b>نسخة احتياطية</b><p class="muted">ملف فيه المشتركون والمدفوعات والمكتبة والرسائل. احفظه عندك ولا ترسله لأحد، ففيه الرموز.</p><div class="acts"><button id="bkp" class="go" type="button">تنزيل النسخة</button></div></div>
+<h2>المحذوفات</h2><div id="bin"></div><h2>سجل الأمان</h2><div id="diary"></div></div><div id="okmsg" role="status" hidden></div></section></main>
+<script>
+(() => {
+  if (window.top !== window.self) {
+    document.body.textContent = "";
+    return;
+  }
   const $ = (i) => document.getElementById(i), el = (n, c, x) => {
     const e = document.createElement(n);
     if (c) e.className = c;
@@ -63,13 +72,28 @@ header h1{font-size:19px;white-space:nowrap}header>div{display:flex}header butto
     }
   } };
   const OK = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,200}\/exec$/;
-  let url = store.get("desk_url"), pass = store.get("desk_pass"), data = null, tab = "new";
-  const WHY = { password: "كلمة السر غير صحيحة.", busy: "الخادم مشغول، حاول بعد ثوانٍ.", missing: "هذا لم يعد موجودًا. اضغط تحديث.", name: "اكتب الاسم أولًا.", empty: "اكتب العنوان والمحتوى.", link: "الرابط يجب أن يبدأ بـ https://", "bad request": "الخادم قديم. ضع كود الخادم الجديد أولًا.", server: "خطأ في الخادم. تأكد أنك شغّلت setup مرة." };
+  let url = store.get("desk_url"), pass = store.get("desk_pass"), tok = store.get("desk_tok"), data = null, tab = "new";
+  const WHY = { password: "كلمة السر غير صحيحة.", locked: "محاولات خاطئة كثيرة. الدخول مقفل ساعة واحدة.", closed: "وضع الطوارئ يعمل.", slow: "طلبات كثيرة، انتظر 10 دقائق.", owner: "استرجع المشترك أولًا، ثم دفعته.", busy: "الخادم مشغول، حاول بعد ثوانٍ.", missing: "هذا لم يعد موجودًا. اضغط تحديث.", name: "اكتب الاسم أولًا.", empty: "اكتب العنوان والمحتوى.", link: "الرابط يجب أن يبدأ بـ https://", "bad request": "الخادم قديم. ضع كود الخادم الجديد أولًا.", server: "خطأ في الخادم. تأكد أنك شغّلت setup مرة." };
+  const kind = (navigator.userAgent.match(/Android|iPhone|iPad|Windows|Mac|Linux/) || ["?"])[0] + " · " + (/Chrome/.test(navigator.userAgent) ? "Chrome" : "متصفح آخر");
+  async function enter() {
+    if (tok || !pass) return;
+    try {
+      const j = await call({ do: "login" });
+      if (j.tok) {
+        tok = j.tok;
+        pass = "";
+        store.set("desk_tok", tok);
+        store.set("desk_pass", "");
+      }
+    } catch (e) {
+      if (e.code !== "missing" && e.code !== "bad request") throw e;
+    }
+  }
   async function call(o) {
     let r, j;
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 4e4);
     try {
-      r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ k: "admin", pass }, o)), signal: ctl.signal });
+      r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ k: "admin", phone: kind }, tok ? { tok } : { pass }, o)), signal: ctl.signal });
       j = await r.json();
     } catch {
       throw new Error("لم يرد الخادم. تأكد من الإنترنت، ومن أن الرابط منشور للجميع (Anyone).");
@@ -87,14 +111,19 @@ header h1{font-size:19px;white-space:nowrap}header>div{display:flex}header butto
     $("again").disabled = $("enter").disabled = true;
     $("aerr").textContent = $("gerr").textContent = "";
     try {
+      await enter();
       data = await call({ do: "list" });
       store.set("desk_url", url);
       store.set("desk_pass", pass);
+      $("pass").value = "";
       $("gate").hidden = true;
       $("app").hidden = false;
       draw();
     } catch (e) {
-      if (e.code === "password") {
+      if (e.code === "password" || e.code === "locked") {
+        if (tok && e.code === "password") e.message = "انتهى الدخول على هذا الهاتف. اكتب كلمة السر.";
+        tok = pass = "";
+        store.set("desk_tok", "");
         store.set("desk_pass", "");
         $("gate").hidden = false;
         $("app").hidden = true;
@@ -125,6 +154,7 @@ header h1{font-size:19px;white-space:nowrap}header>div{display:flex}header butto
       prompt("انسخ النص:", x);
     }
   };
+  const days = (n) => "بقي " + (n === 1 ? "يوم واحد" : n === 2 ? "يومان" : n % 100 > 2 && n % 100 < 11 ? n + " أيام" : n + " يومًا");
   const field = (label, type, val, o = {}) => {
     const l = el("label", "", label), i = el(type === "area" ? "textarea" : type === "select" ? "select" : "input");
     if (type === "select") o.list.forEach(([v, n]) => i.appendChild(new Option(n, v)));
@@ -155,8 +185,8 @@ header h1{font-size:19px;white-space:nowrap}header>div{display:flex}header butto
       b.disabled = false;
     }
   };
-  const DAYS = [["30", "شهر (30 يومًا)"], ["7", "تجربة أسبوع"], ["14", "تجربة أسبوعين"], ["90", "3 أشهر"], ["180", "6 أشهر"], ["365", "سنة"]], PLAN = { person: "فرد", school: "معهد أو مدرسة" }, money = (n) => `${Number(n).toLocaleString("en-US")} ${(data.prices || {}).cur || ""}`.trim();
-  const stateOf = (x) => x.state !== "on" ? ["off", "موقوف"] : x.left < 0 ? ["off", "انتهى"] : x.left <= 3 ? ["soon", x.left ? `بقي ${x.left} يوم` : "آخر يوم"] : ["on", `بقي ${x.left} يومًا`];
+  const DAYS = [["30", "شهر (30 يومًا)"], ["7", "تجربة أسبوع"], ["14", "تجربة أسبوعين"], ["90", "3 أشهر"], ["180", "6 أشهر"], ["365", "سنة"]], PLAN = { super: "Supernova", deep: "Quasar · البحث القوي", max: "Max · كل شيء", school: "معهد أو مدرسة", person: "المكتبة فقط" }, SEATS = { super: 2, deep: 2, max: 5, school: 30, person: 2 }, PLANS = Object.entries(PLAN).filter((p) => p[0] !== "person"), money = (n) => `${Number(n).toLocaleString("en-US")} ${(data.prices || {}).cur || ""}`.trim();
+  const stateOf = (x) => x.state !== "on" ? ["off", "موقوف"] : x.left < 0 ? ["off", "انتهى"] : x.left <= 3 ? ["soon", x.left ? days(x.left) : "آخر يوم"] : ["on", days(x.left)];
   const STABS = [["all", "الكل", () => true], ["on", "نشط", (x) => x.state === "on" && x.left >= 0], ["soon", "قرب ينتهي", (x) => x.state === "on" && x.left >= 0 && x.left <= 3], ["off", "انتهى أو موقوف", (x) => x.state !== "on" || x.left < 0]];
   const letter = (x) => `أهلًا ${x.name}، اشتراكك في NOVA جاهز.
 
@@ -179,7 +209,7 @@ ${x.code}
   function drawNav() {
     const wait = data.list.filter((m) => m.status !== "done").length, n = $("nav");
     n.textContent = "";
-    [["subs", "المشتركون"], ["msgs", "الرسائل", wait], ["lib", "المكتبة"], ["nums", "الأرقام"]].forEach(([v, l, c]) => {
+    [["subs", "المشتركون"], ["msgs", "الرسائل", wait], ["lib", "المكتبة"], ["nums", "الأرقام"], ["safe", "الأمان"]].forEach(([v, l, c]) => {
       const b = el("button", "", l);
       b.dataset.v = v;
       if (c) {
@@ -189,14 +219,14 @@ ${x.code}
       b.onclick = () => go(v);
       n.appendChild(b);
     });
-    go(data.desk || view !== "lib" ? view : "subs");
+    go(data.desk >= 4 || !["lib", "safe"].includes(view) ? view : "subs");
   }
   function subForm(from) {
     const box = $("subForm");
     box.textContent = "";
     go("subs");
-    const f = el("form", "form"), m = from || {}, [a, name] = field("الاسم (يكفي الاسم الأول أو اسم المعهد)", "text", m.name || "", { max: 80 }), [b, plan] = field("النوع", "select", m.plan || "person", { list: Object.entries(PLAN) }), [c, days] = field("المدة", "select", "30", { list: DAYS }), [d, amount] = field("المبلغ الذي وصل", "number", "0"), [e, brand] = field("اسم المعهد كما يظهر في NOVA", "text", "", { max: 60 }), [g, color] = field("لونه", "color", "#6fa8ff"), [h, seats] = field("عدد الهواتف", "number", "2", { min: 1 }), [i, note] = field("ملاحظة لك (اختياري)", "text", "", { max: 300 });
-    const two = el("div", "two"), school = el("div"), bt = el("button", "go", "إنشاء الاشتراك"), no = el("button", "", "إلغاء"), acts = el("div", "acts");
+    const f = el("form", "form"), m = from || {}, [a, name] = field("الاسم (يكفي الاسم الأول أو اسم المعهد)", "text", m.name || "", { max: 80 }), [b, plan] = field("النوع", "select", PLANS.some((p) => p[0] === m.plan) ? m.plan : "super", { list: PLANS }), [c, days2] = field("المدة", "select", "30", { list: DAYS }), [d, amount] = field("المبلغ الذي وصل", "number", "0"), [e, brand] = field("اسم المعهد كما يظهر في NOVA", "text", "", { max: 60 }), [g, color] = field("لونه", "color", "#6fa8ff"), [h, seats] = field("عدد الهواتف", "number", "2", { min: 1 }), [i, note] = field("ملاحظة لك (اختياري)", "text", "", { max: 300 });
+    const cost = el("p", "muted"), two = el("div", "two"), school = el("div"), bt = el("button", "go", "إنشاء الاشتراك"), no = el("button", "", "إلغاء"), acts = el("div", "acts");
     no.type = "button";
     no.onclick = () => {
       box.textContent = "";
@@ -206,11 +236,13 @@ ${x.code}
     acts.append(bt, no);
     const sync = () => {
       school.hidden = plan.value !== "school";
-      seats.value = plan.value === "school" ? 30 : 2;
+      seats.value = SEATS[plan.value];
+      const pr = (data.prices || {})[plan.value];
+      cost.textContent = pr ? `السعر المكتوب: ${pr} ${data.prices.cur} في الشهر` : "";
     };
     plan.onchange = sync;
     sync();
-    f.append(el("h3", "", "مشترك جديد"), a, b, two, h, school, i, el("p", "muted", "اكتب المبلغ بعد أن يتأكد ولي أمرك من وصوله. للتجربة اتركه صفرًا."), acts);
+    f.append(el("h3", "", "مشترك جديد"), a, b, cost, two, h, school, i, el("p", "muted", "اكتب المبلغ بعد أن يتأكد ولي أمرك من وصوله. للتجربة اتركه صفرًا."), acts);
     f.onsubmit = (ev) => {
       ev.preventDefault();
       if (!name.value.trim()) {
@@ -219,7 +251,7 @@ ${x.code}
         return;
       }
       const sch = plan.value === "school";
-      act2(bt, { do: "sub-new", name: name.value, plan: plan.value, days: days.value, amount: amount.value, seats: seats.value, brand: sch ? brand.value : "", color: sch ? color.value : "", note: note.value, mid: m.mid || "" }, () => {
+      act2(bt, { do: "sub-new", name: name.value, plan: plan.value, days: days2.value, amount: amount.value, seats: seats.value, brand: sch ? brand.value : "", color: sch ? color.value : "", note: note.value, mid: m.mid || "" }, () => {
         box.textContent = "";
         sTab = "all";
         q = $("find").value = "";
@@ -261,12 +293,12 @@ ${x.code}
     }, slot = el("div");
     act("تجديد", "go", () => {
       slot.textContent = "";
-      const f = el("form", "form"), [c, days] = field("المدة", "select", "30", { list: DAYS }), [d, amount] = field("المبلغ الذي وصل", "number", "0"), two = el("div", "two"), b = el("button", "go", "تأكيد التجديد");
+      const f = el("form", "form"), [c, days2] = field("المدة", "select", "30", { list: DAYS }), [d, amount] = field("المبلغ الذي وصل", "number", "0"), two = el("div", "two"), b = el("button", "go", "تأكيد التجديد");
       two.append(c, d);
       f.append(two, b);
       f.onsubmit = (e) => {
         e.preventDefault();
-        act2(b, { do: "sub-renew", sid: x.sid, days: days.value, amount: amount.value }, () => say("تم التجديد"));
+        act2(b, { do: "sub-renew", sid: x.sid, days: days2.value, amount: amount.value }, () => say("تم التجديد"));
       };
       slot.appendChild(f);
     });
@@ -284,13 +316,22 @@ ${x.code}
     });
     act("تعديل", "", () => {
       slot.textContent = "";
-      const f = el("form", "form"), sch = x.plan === "school", [a1, name] = field("الاسم", "text", x.name, { max: 80 }), [a2, brand] = field("اسم المعهد كما يظهر في NOVA", "text", x.brand, { max: 60 }), [a3, color] = field("لونه", "color", x.color || "#6fa8ff"), [a4, seats] = field("عدد الهواتف", "number", x.seats, { min: 1 }), [a5, note] = field("ملاحظة", "text", x.note, { max: 300 }), b = el("button", "go", "حفظ");
-      f.append(a1);
-      if (sch) f.append(a2, a3);
+      const f = el("form", "form"), sch = true, [a0, plan] = field("النوع", "select", x.plan, { list: Object.entries(PLAN) }), [a1, name] = field("الاسم", "text", x.name, { max: 80 }), [a2, brand] = field("اسم المعهد كما يظهر في NOVA", "text", x.brand, { max: 60 }), [a3, color] = field("لونه", "color", x.color || "#6fa8ff"), [a4, seats] = field("عدد الهواتف", "number", x.seats, { min: 1 }), [a5, note] = field("ملاحظة", "text", x.note, { max: 300 }), b = el("button", "go", "حفظ");
+      const both = el("div");
+      both.append(a2, a3);
+      const see = () => {
+        both.hidden = plan.value !== "school";
+      };
+      plan.onchange = () => {
+        see();
+        seats.value = SEATS[plan.value];
+      };
+      see();
+      f.append(a1, a0, both);
       f.append(a4, a5, b);
       f.onsubmit = (e) => {
         e.preventDefault();
-        act2(b, { do: "sub-edit", sid: x.sid, name: name.value, brand: sch ? brand.value : "", color: sch ? color.value : "", seats: seats.value, note: note.value }, () => say("حُفظ"));
+        act2(b, { do: "sub-edit", sid: x.sid, plan: plan.value, name: name.value, brand: plan.value === "school" ? brand.value : "", color: plan.value === "school" ? color.value : "", seats: seats.value, note: note.value }, () => say("حُفظ"));
       };
       slot.appendChild(f);
     }, m2);
@@ -309,10 +350,10 @@ ${x.code}
     return a;
   }
   function drawSubs() {
-    const old = !data.desk;
+    const old = !(data.desk >= 4);
     $("oldsrv").hidden = !old;
     if (old && !srv) fetch("../Nove-ai/desk-server.txt", { cache: "no-cache" }).then((r) => r.ok ? r.text() : "").then((x) => {
-      if (/NOVA Desk 2/.test(x)) {
+      if (/NOVA Desk 4/.test(x)) {
         srv = x;
         $("srvCopy").disabled = false;
       }
@@ -342,19 +383,23 @@ ${x.code}
     box.textContent = "";
     if (!show.length) box.appendChild(el("p", "muted", subs.length ? "لا يوجد مشترك هنا." : "لا يوجد مشتركون بعد. ابدأ بمشترك تجربة لمدة أسبوع."));
     show.forEach((x) => box.appendChild(subCard(x)));
-    const pb = $("priceIn"), pr = data.prices, f = el("form", "form"), [a1, one] = field("سعر الفرد في الشهر", "text", pr.person, { max: 30, ph: "مثال: 2" }), [a2, sch] = field("سعر المعهد في الشهر", "text", pr.school, { max: 30, ph: "مثال: 15" }), [a3, cur] = field("العملة", "text", pr.cur, { max: 30, ph: "مثال: $ أو ريال" }), b = el("button", "go", "حفظ الأسعار");
+    const pb = $("priceIn"), pr = data.prices, f = el("form", "form"), ins = [...PLANS.map(([k, n2]) => [k, "سعر " + n2.split(" · ")[0] + " في الشهر"]), ["cur", "العملة"]].map(([k, l]) => {
+      const [a, i] = field(l, "text", pr[k], { max: 30 });
+      f.appendChild(a);
+      return [k, i];
+    }), b = el("button", "go", "حفظ الأسعار");
     pb.textContent = "";
-    f.append(a1, a2, a3, b);
+    f.append(b);
     f.onsubmit = (e) => {
       e.preventDefault();
-      act2(b, { do: "prices", person: one.value, school: sch.value, cur: cur.value }, () => say("حُفظت الأسعار"));
+      act2(b, Object.assign({ do: "prices" }, ...ins.map(([k, i]) => ({ [k]: i.value }))), () => say("حُفظت الأسعار"));
     };
     pb.appendChild(f);
   }
   function libForm(x) {
     const box = $("libForm"), o = x || {};
     box.textContent = "";
-    const f = el("form", "form"), [a, title] = field("العنوان", "text", o.title || "", { max: 120 }), [b, kind] = field("النوع", "select", o.kind || "text", { list: [["text", "نص: درس أو ملخص أو أسئلة"], ["link", "رابط ملف أو صفحة"]] }), [c, body] = field("المحتوى", "area", o.body || "", { max: 4e4 }), [d, plan] = field("لمن؟", "select", o.plan || "all", { list: [["all", "كل المشتركين"], ["school", "المعاهد والمدارس فقط"]] }), bt = el("button", "go", x ? "حفظ" : "إضافة"), no = el("button", "", "إلغاء"), acts = el("div", "acts");
+    const f = el("form", "form"), [a, title] = field("العنوان", "text", o.title || "", { max: 120 }), [b, kind2] = field("النوع", "select", o.kind || "text", { list: [["text", "نص: درس أو ملخص أو أسئلة"], ["link", "رابط ملف أو صفحة"]] }), [c, body] = field("المحتوى", "area", o.body || "", { max: 4e4 }), [d, plan] = field("لمن؟", "select", o.plan || "all", { list: [["all", "كل المشتركين"], ["school", "المعاهد والمدارس فقط"]] }), bt = el("button", "go", x ? "حفظ" : "إضافة"), no = el("button", "", "إلغاء"), acts = el("div", "acts");
     body.rows = 8;
     no.type = "button";
     no.onclick = () => {
@@ -364,7 +409,7 @@ ${x.code}
     f.append(a, b, c, d, acts);
     f.onsubmit = (e) => {
       e.preventDefault();
-      act2(bt, { do: "lib-save", lid: o.lid || "", title: title.value, kind: kind.value, body: body.value, plan: plan.value }, () => {
+      act2(bt, { do: "lib-save", lid: o.lid || "", title: title.value, kind: kind2.value, body: body.value, plan: plan.value }, () => {
         box.textContent = "";
         say("حُفظ. يراه المشتركون الآن");
       });
@@ -376,7 +421,7 @@ ${x.code}
   function drawLib() {
     const box = $("libList");
     box.textContent = "";
-    if (!data.desk) return;
+    if (!(data.desk >= 4)) return;
     if (!data.lib.length) box.appendChild(el("p", "muted", "المكتبة فارغة."));
     data.lib.forEach((x) => {
       const a = el("article", "lib"), top = el("div", "row"), h = el("h3", "", x.title), p = el("p", "muted", x.body.slice(0, 140) + (x.body.length > 140 ? "…" : "")), acts = el("div", "acts"), e = el("button", "", "تعديل"), d = el("button", "del", "حذف");
@@ -395,6 +440,7 @@ ${x.code}
     drawNav();
     drawSubs();
     drawLib();
+    drawSafe();
     $("total").textContent = data.total;
     const f = $("facts");
     f.textContent = "";
@@ -437,6 +483,45 @@ ${x.code}
       ph.appendChild(d);
     });
   }
+  function drawSafe() {
+    if (!(data.desk >= 4)) return;
+    $("gState").textContent = data.guard ? "يعمل" : "متوقف";
+    $("gBtn").textContent = data.guard ? "إيقاف وضع الطوارئ" : "تشغيل وضع الطوارئ";
+    $("inN").textContent = data.phonesIn;
+    const line = (a, b, x) => {
+      const r = el("div", "pay"), s = el("span", "", a), m = el("small", "", "⁦" + b + "⁩");
+      s.dir = "auto";
+      const l = el("div");
+      l.append(s, el("br"), m);
+      r.appendChild(l);
+      if (x) r.appendChild(x);
+      return r;
+    };
+    const bin = $("bin");
+    bin.textContent = "";
+    if (!data.trash.length) bin.appendChild(el("p", "muted", "لا شيء محذوف."));
+    data.trash.forEach((x) => {
+      const b = el("button", "", "استرجاع");
+      b.onclick = () => act2(b, { do: "restore", tid: x.tid }, () => say("رجع كما كان"));
+      bin.appendChild(line({ subs: "مشترك: ", lib: "درس: ", pays: "دفعة: " }[x.kind] + x.name, x.at, b));
+    });
+    const d = $("diary");
+    d.textContent = "";
+    if (!data.log.length) d.appendChild(el("p", "muted", "السجل فارغ."));
+    data.log.forEach((x) => d.appendChild(line(x.what, x.at + " · " + x.phone)));
+  }
+  $("gBtn").onclick = () => act2($("gBtn"), { do: "guard", on: !data.guard }, () => say(data.guard ? "وضع الطوارئ يعمل" : "رجع كل شيء كما كان"));
+  $("outAll").onclick = () => {
+    if (confirm("إخراج كل الهواتف، ومنها هاتفك؟ ستحتاج كلمة السر للدخول.")) act2($("outAll"), { do: "logout-all" });
+  };
+  $("bkp").onclick = () => {
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+    a.download = "nova-desk-" + data.day + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
+    say("نُزّلت النسخة");
+  };
   function card(m) {
     const a = el("article", (m.type === "sub" ? "sub2" : m.type) + (m.status === "done" ? " done" : ""));
     const h = el("div");
@@ -481,7 +566,7 @@ ${x.code}
       go("subs");
       scrollTo(0, 0);
     });
-    else if (m.type === "sub" && data.desk && m.status !== "done") act("إنشاء اشتراك له", "go", () => subForm({ mid: m.mid, name: m.contact, plan: /\[school\]/.test(m.text) ? "school" : "person" }));
+    else if (m.type === "sub" && data.desk && m.status !== "done") act("إنشاء اشتراك له", "go", () => subForm({ mid: m.mid, name: m.contact, plan: (m.text.match(/\[(\w+)\]/) || [])[1] }));
     act(m.status === "done" ? "إرجاعها جديدة" : "تم الحل", "", (b) => {
       const st = m.status === "done" ? "new" : "done";
       run(b, { do: "status", status: st }, () => {
@@ -523,6 +608,7 @@ ${x.code}
     e.preventDefault();
     url = $("url").value.trim();
     pass = $("pass").value.trim();
+    tok = "";
     if (!OK.test(url)) {
       $("gerr").textContent = "الرابط يجب أن يبدأ بـ script.google.com وينتهي بـ /exec";
       return;
@@ -545,8 +631,11 @@ ${x.code}
   };
   $("again").onclick = load;
   $("leave").onclick = () => {
+    if (tok) call({ do: "logout" }).catch(() => {
+    });
+    store.set("desk_tok", "");
     store.set("desk_pass", "");
-    pass = "";
+    tok = pass = "";
     data = null;
     $("pass").value = "";
     $("list").textContent = "";
@@ -556,7 +645,7 @@ ${x.code}
     $("back").hidden = true;
   };
   $("url").value = url;
-  if (url && pass) load();
+  if (url && (pass || tok)) load();
   else if (!url) fetch("../Nove-ai/look.json", { cache: "no-cache" }).then((r) => r.json()).then((l) => {
     if (l && OK.test(l.desk || "") && !$("url").value) $("url").value = l.desk;
   }).catch(() => {
